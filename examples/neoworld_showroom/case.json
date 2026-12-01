@@ -1,0 +1,510 @@
+{
+  "schema": "simscene.neoworld_showroom.v1",
+  "schema_version": 1,
+  "mode": "driven",
+  "steps": 540,
+  "seed": 42,
+  "physics_dt_s": 0.016666666666666666,
+  "physics_device": "cpu",
+  "component_cases": {
+    "drawer": {
+      "schema_version": 1,
+      "mode": "driven",
+      "physics_dt_s": 0.016666666666666666,
+      "physics_device": "cpu",
+      "schema": "simscene.articulated_asset_smoke.v1",
+      "objects": {
+        "drawer": {
+          "prepared_manifest_sha256": "${drawer.manifest_sha256}",
+          "source_ref": "${drawer.source_ref}",
+          "initial_position": 0.0,
+          "min_travel": 0.185,
+          "limit_tolerance": 0.009,
+          "anchor_tolerance_m": 0.003,
+          "joint_path": "/World/drawer/Asset/Native/Joints/j0",
+          "parent_body": "/World/drawer/Asset/Native/fixed_housing",
+          "child_body": "/World/drawer/Asset/Native/drawer_link",
+          "limits": [
+            0.0,
+            0.25999999046325684
+          ],
+          "position_unit": "m",
+          "joint_id": "main",
+          "waypoints": [
+            {
+              "command_step": 90,
+              "target_position": 0.205,
+              "by_step": 290,
+              "tolerance": 0.01
+            },
+            {
+              "command_step": 325,
+              "target_position": 0.007,
+              "by_step": 505,
+              "tolerance": 0.01
+            }
+          ],
+          "required_contact_actors": [
+            "/World/payload"
+          ]
+        }
+      }
+    },
+    "scissors": {
+      "schema_version": 1,
+      "mode": "driven",
+      "physics_dt_s": 0.016666666666666666,
+      "physics_device": "cpu",
+      "schema": "simscene.articulated_asset_smoke.v1",
+      "objects": {
+        "scissors": {
+          "prepared_manifest_sha256": "${scissors.manifest_sha256}",
+          "source_ref": "${scissors.source_ref}",
+          "initial_position": 0.0,
+          "min_travel": 0.59,
+          "limit_tolerance": 0.037,
+          "anchor_tolerance_m": 0.002,
+          "joint_path": "/World/scissors/Asset/Native/Joints/j0",
+          "parent_body": "/World/scissors/Asset/Native/lower_assembly",
+          "child_body": "/World/scissors/Asset/Native/upper_assembly",
+          "limits": [
+            0.0,
+            1.0471975511965976
+          ],
+          "position_unit": "rad",
+          "joint_id": "main",
+          "waypoints": [
+            {
+              "command_step": 40,
+              "target_position": 0.75,
+              "by_step": 165,
+              "tolerance": 0.065
+            },
+            {
+              "command_step": 215,
+              "target_position": 0.045,
+              "by_step": 395,
+              "tolerance": 0.07
+            }
+          ]
+        }
+      }
+    },
+    "microwave": {
+      "schema_version": 1,
+      "mode": "driven",
+      "physics_dt_s": 0.016666666666666666,
+      "physics_device": "cpu",
+      "schema": "simscene.articulated_asset_two_joint.v1",
+      "objects": {
+        "microwave": {
+          "prepared_manifest_sha256": "${microwave.manifest_sha256}",
+          "source_ref": "${microwave.source_ref}",
+          "joints": {
+            "joint0": {
+              "joint_path": "/World/microwave/Asset/Native/Joints/j0",
+              "parent_body": "/World/microwave/Asset/Native/chassis",
+              "child_body": "/World/microwave/Asset/Native/door_link",
+              "type": "revolute",
+              "axis": "X",
+              "limits": [
+                0.0,
+                1.5707963267948966
+              ],
+              "position_unit": "rad",
+              "initial_position": 0.0,
+              "initial_tolerance": 0.001,
+              "coordinate_tolerance": 0.001,
+              "velocity_tolerance": 0.05,
+              "anchor_tolerance_m": 0.003,
+              "angular_tolerance_rad": 0.02
+            },
+            "joint1": {
+              "joint_path": "/World/microwave/Asset/Native/Joints/j1",
+              "parent_body": "/World/microwave/Asset/Native/chassis",
+              "child_body": "/World/microwave/Asset/Native/selector_link",
+              "type": "revolute",
+              "axis": "X",
+              "limits": [
+                0.0,
+                1.5707963267948966
+              ],
+              "position_unit": "rad",
+              "initial_position": 0.0,
+              "initial_tolerance": 0.001,
+              "coordinate_tolerance": 0.001,
+              "velocity_tolerance": 0.05,
+              "anchor_tolerance_m": 0.003,
+              "angular_tolerance_rad": 0.02
+            }
+          },
+          "phases": [
+            {
+              "joint_id": "joint0",
+              "command_step": 0,
+              "by_step": 225,
+              "target_position": 0.67,
+              "target_tolerance": 0.055,
+              "min_travel": 0.48,
+              "other_target_position": 0,
+              "other_target_tolerance": 0.045,
+              "max_other_drift": 0.045,
+              "stiffness": 180.0,
+              "damping": 18.0,
+              "max_effort": 20.0,
+              "hold_command": {
+                "stiffness": 0.2,
+                "damping": 0.006,
+                "max_effort": 0.065
+              }
+            },
+            {
+              "joint_id": "joint1",
+              "command_step": 265,
+              "by_step": 480,
+              "target_position": 0.67,
+              "target_tolerance": 0.045,
+              "min_travel": 0.49,
+              "other_target_position": 0.67,
+              "other_target_tolerance": 0.045,
+              "max_other_drift": 0.045,
+              "stiffness": 0.2,
+              "damping": 0.006,
+              "max_effort": 0.065,
+              "hold_command": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "source_runs": {
+    "drawer": {
+      "input_scene_sha256": "7fe476c44539b51164ad03c3238c7ddfe47e4f0d68af1d47b46deadc386378bd",
+      "component_case_sha256": "136733047731576da2e11761a77f79ea2afa73dcb6815855fcdc3701697b9c60",
+      "component_trial_sha256": "2477cb210eafb27f38fbe8d0fbc69640512486be0e3e5708f749771eb5479561",
+      "prior_job_id": "ba993ab881cb4e269021a6aafda6d825",
+      "prior_actual_steps": 540,
+      "prior_result_sha256": "a8e0481d2bcc1c1cee46447dfa79622e29dc3af36f62014132803bfed9ea2a7f"
+    },
+    "scissors": {
+      "input_scene_sha256": "0b4b9adb3ba50707d0062b662f5d09f77d48d844fe289779e2f1030c4e68a0a4",
+      "component_case_sha256": "a508a2a9f8dd8e0a727bd66ee3e96c6b23aa9fd4eda9066cb53337caaf882316",
+      "component_trial_sha256": "6d1c37bb46c1270fcf1f6b322fdc55033b8045df4a7c74b8a08a949a0ae389fa",
+      "prior_job_id": "69453dadc67e4b358931905665b6ec52",
+      "prior_actual_steps": 420,
+      "prior_result_sha256": "384ca523a9285cd1c7b2e7f373d8e9dc185bf3a75110fc0c75c7b4f45be8028d"
+    },
+    "microwave": {
+      "input_scene_sha256": "cd8bed719faaf0cb407b0a64591099ea7634975717561d92468dc39caed98bb7",
+      "component_case_sha256": "5030529f006b10c02cb39f686f7a5e948f59f9fd06f65ffde867d835743fef84",
+      "component_trial_sha256": "dcd44be76872e26e7bcd7a35f1badf55b01aaee2da66d21ed6484b3994bceb2f",
+      "prior_job_id": "bf1e22ef81b14d058920132c1a902bb9",
+      "prior_actual_steps": 510,
+      "prior_result_sha256": "05c6a848309ad6025967737604a8a3c6a8edd9cc9eccd9b8bb4e82cb31a7becf"
+    }
+  },
+  "mechanisms": {
+    "drawer": {
+      "commands": {
+        "commands": [
+          {
+            "joint_id": "main",
+            "trigger": {
+              "type": "at_step",
+              "physics_step": 90
+            },
+            "target_position": 0.205,
+            "position_unit": "m",
+            "stiffness": 34.0,
+            "damping": 19.0,
+            "max_effort": 14.0
+          },
+          {
+            "joint_id": "main",
+            "trigger": {
+              "type": "at_step",
+              "physics_step": 325
+            },
+            "target_position": 0.007,
+            "position_unit": "m",
+            "stiffness": 34.0,
+            "damping": 19.0,
+            "max_effort": 14.0
+          }
+        ]
+      },
+      "position": [
+        -1.4,
+        0.0,
+        0.002
+      ]
+    },
+    "scissors": {
+      "commands": {
+        "commands": [
+          {
+            "joint_id": "main",
+            "trigger": {
+              "type": "at_step",
+              "physics_step": 40
+            },
+            "target_position": 0.75,
+            "position_unit": "rad",
+            "stiffness": 0.85,
+            "damping": 0.025,
+            "max_effort": 0.15
+          },
+          {
+            "joint_id": "main",
+            "trigger": {
+              "type": "at_step",
+              "physics_step": 215
+            },
+            "target_position": 0.045,
+            "position_unit": "rad",
+            "stiffness": 0.85,
+            "damping": 0.025,
+            "max_effort": 0.15
+          }
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.403
+      ]
+    },
+    "microwave": {
+      "commands": {
+        "commands": [
+          {
+            "joint_id": "joint0",
+            "trigger": {
+              "type": "at_step",
+              "physics_step": 0
+            },
+            "target_position": 0.67,
+            "position_unit": "rad",
+            "stiffness": 180.0,
+            "damping": 18.0,
+            "max_effort": 20.0
+          },
+          {
+            "joint_id": "joint1",
+            "trigger": {
+              "type": "at_step",
+              "physics_step": 0
+            },
+            "target_position": 0,
+            "position_unit": "rad",
+            "stiffness": 0.2,
+            "damping": 0.006,
+            "max_effort": 0.065
+          },
+          {
+            "joint_id": "joint1",
+            "trigger": {
+              "type": "at_step",
+              "physics_step": 265
+            },
+            "target_position": 0.67,
+            "position_unit": "rad",
+            "stiffness": 0.2,
+            "damping": 0.006,
+            "max_effort": 0.065
+          }
+        ]
+      },
+      "position": [
+        1.45,
+        0.0,
+        0.003
+      ]
+    }
+  },
+  "translations_m": {
+    "drawer": [
+      -1.4,
+      0.0,
+      0.0
+    ],
+    "scissors": [
+      0.0,
+      0.0,
+      0.4
+    ],
+    "microwave": [
+      1.45,
+      0.0,
+      0.0
+    ]
+  },
+  "drawer_payload": {
+    "object": {
+      "size": [
+        0.032,
+        0.032,
+        0.032
+      ],
+      "position": [
+        0.055,
+        -0.125,
+        0.048
+      ],
+      "mass_kg": 0.04
+    },
+    "collider_bounds_local": {
+      "min": [
+        -0.016,
+        -0.016,
+        -0.016
+      ],
+      "max": [
+        0.016,
+        0.016,
+        0.016
+      ]
+    },
+    "support_bounds_local": {
+      "min": [
+        -0.12,
+        0.025,
+        -0.069
+      ],
+      "max": [
+        0.14,
+        0.24,
+        0.004
+      ]
+    },
+    "opening_world_axis": [
+      0,
+      -1,
+      0
+    ],
+    "motion_steps": [
+      90,
+      290
+    ],
+    "min_drawer_travel_m": 0.185,
+    "min_payload_fraction": 0.8,
+    "min_moving_contact_steps": 8,
+    "geometry_basis": "The selected position is above the front part of drawer_link/Colliders/Hull_008 measured in the pinned native model. It fits below the closed housing ceiling. No attachment or existing rigid pose follower is used."
+  },
+  "furniture": {
+    "armchair": {
+      "profile_id": "visual_prop_v1",
+      "source_ref": "${armchair.source_ref}",
+      "prepared_manifest_sha256": "${armchair.manifest_sha256}",
+      "role": "visual_only"
+    },
+    "side_table": {
+      "profile_id": "visual_prop_v1",
+      "source_ref": "${side_table.source_ref}",
+      "prepared_manifest_sha256": "${side_table.manifest_sha256}",
+      "role": "visual_only"
+    }
+  },
+  "minimum_station_x_clearance_m": 0.1,
+  "prior_swept_world_bounds_m": {
+    "drawer": {
+      "min": [
+        -1.6732968819233107,
+        -0.40531365991288015,
+        -0.0010503250145070253
+      ],
+      "max": [
+        -1.1269936400563225,
+        0.20200825969033587,
+        0.15200000689178705
+      ]
+    },
+    "scissors": {
+      "min": [
+        -0.10916084386350515,
+        -0.06598563228706905,
+        0.39790271237093516
+      ],
+      "max": [
+        0.11158388855894785,
+        0.09624599636225147,
+        0.4120500004589558
+      ]
+    },
+    "microwave": {
+      "min": [
+        1.1737959787838212,
+        -0.3957060176176335,
+        -8.250877078802565e-05
+      ],
+      "max": [
+        1.7267522842098473,
+        0.20993228642218573,
+        0.38900000739097595
+      ]
+    }
+  },
+  "prior_transformed_initial_bounds_m": {
+    "drawer": {
+      "min": [
+        -1.6730000019073485,
+        -0.20499999821186066,
+        0.002
+      ],
+      "max": [
+        -1.1269999980926513,
+        0.20200000703334808,
+        0.15200000689178705
+      ]
+    },
+    "payload": {
+      "min": [
+        -1.361,
+        -0.14100000000000001,
+        0.032
+      ],
+      "max": [
+        -1.329,
+        -0.109,
+        0.064
+      ]
+    },
+    "scissors": {
+      "min": [
+        -0.10738249868154526,
+        -0.04725639522075653,
+        0.40354999980703
+      ],
+      "max": [
+        0.10231785476207733,
+        0.04725639522075653,
+        0.4120500004589558
+      ]
+    },
+    "scissors_shelf": {
+      "min": [
+        -0.8881546881033732,
+        -0.8881546881033732,
+        0.375
+      ],
+      "max": [
+        0.8881546881033732,
+        0.8881546881033732,
+        0.4
+      ]
+    },
+    "microwave": {
+      "min": [
+        1.173800003528595,
+        -0.2524999678134918,
+        0.005000004053115847
+      ],
+      "max": [
+        1.72674999833107,
+        0.20925000309944153,
+        0.38900000739097595
+      ]
+    }
+  }
+}

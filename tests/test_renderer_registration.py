@@ -81,6 +81,26 @@ class RendererRegistrationTests(unittest.TestCase):
             render.use_preview_surfaces(stage)
         self.assertTrue(output.GetAttr().GetConnections())
 
+    def test_preview_surface_fails_before_edits_if_a_target_material_is_an_instance_proxy(self):
+        from pxr import Usd, UsdShade
+
+        stage = Usd.Stage.CreateInMemory()
+        material = UsdShade.Material.Define(stage, '/Asset/Material')
+        preview = UsdShade.Shader.Define(stage, '/Asset/Material/Preview')
+        preview.CreateIdAttr('UsdPreviewSurface')
+        material.CreateSurfaceOutput().ConnectToSource(preview.ConnectableAPI(), 'surface')
+        shader = UsdShade.Shader.Define(stage, '/Asset/Material/MaterialX')
+        shader.CreateIdAttr('ND_open_pbr_surface_surfaceshader')
+        output = material.CreateSurfaceOutput('mtlx')
+        output.ConnectToSource(shader.ConnectableAPI(), 'surface')
+        copy = stage.OverridePrim('/PlacedAsset')
+        copy.GetReferences().AddInternalReference('/Asset')
+        copy.SetInstanceable(True)
+        self.assertTrue(stage.GetPrimAtPath('/PlacedAsset/Material').IsInstanceProxy())
+        with self.assertRaisesRegex(RuntimeError, 'instance proxy'):
+            render.use_preview_surfaces(stage)
+        self.assertTrue(output.GetAttr().GetConnections())
+
     def test_delayed_native_registration_is_awaited_without_partial_writes(self):
         settings = Settings()
         del settings.values[DOF]

@@ -322,7 +322,8 @@ class NeoWorldProvider(HFManifestProvider):
         prefilter = replace(request, required_capabilities=(), max_acquire_bytes=None)
         candidates = [record for record in unreviewed if record.physics['joint_count']['value'] > 0
                       and constraint_decision(record, prefilter)['include']]
-        ledger = []
+        ledger = self.ledger
+        probe_start = len(ledger)
         remaining = min(PROBE_METADATA_BYTES, self.max_index_bytes-page.bytes_read)
         deadline = min(self.deadline-.15, time.monotonic()+PROBE_SECONDS)
         warnings = [*page.warnings, 'neoworld_interaction_shortlist_bounded']
@@ -349,9 +350,8 @@ class NeoWorldProvider(HFManifestProvider):
                                                     estimate=selected.availability['estimated_download_bytes'])
             checked.append(candidate)
             matched += constraint_decision(candidate, request)['include']
-        self.ledger.extend(ledger)
         return replace(page, items=tuple(checked), warnings=tuple(dict.fromkeys(warnings)),
-                       bytes_read=page.bytes_read+sum(entry['bytes'] for entry in ledger))
+                       bytes_read=page.bytes_read+sum(entry['bytes'] for entry in ledger[probe_start:]))
 
     def resolve(self, ref):
         if (self.source.state not in {'audited', 'enabled'} or

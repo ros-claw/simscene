@@ -1,0 +1,287 @@
+{
+  "schema": "simscene.neoworld_showroom_evidence.v1",
+  "scope": "Measured combined positive trials in Isaac Sim 6.2.0-rc.14 / OpenUSD 0.25.11 using CPU PhysX. The evidence concerns these prepared assets and commanded schedules.",
+  "steps": 540,
+  "physics_dt_s": 0.016666666666666666,
+  "seed": 42,
+  "camera_free": {
+    "job_id": "547a7ebe9ec14b6f8b1f9249a927014d",
+    "run_id": "57a9e0be17d24c7bbab34f10ea0f12cb",
+    "frozen_acceptance_case_sha256": "1c0b482b05b3d96a1815556aafc4ed78ed6d05cf6ec996510f442954df0a4260",
+    "geometry_check_sha256": "32f240828a008afe06ff4860b329f9b03551199e102a57a9a9f1fdee34cafe70",
+    "verification_sha256": "5d8d1d9264a621e8bd0a84550de786f81e5cf55aa5ea12848a923d836081a96d",
+    "checks": {
+      "case_pinned": true,
+      "verifier_pinned": true,
+      "input_lock": true,
+      "evidence_lock": true,
+      "physics_config": true,
+      "native_bindings_pinned": true,
+      "drawer_selection_commands_and_pose_pinned": true,
+      "drawer_original_motion_case_passed": true,
+      "scissors_selection_commands_and_pose_pinned": true,
+      "scissors_original_motion_case_passed": true,
+      "microwave_selection_commands_and_pose_pinned": true,
+      "microwave_original_motion_case_passed": true,
+      "armchair_visual_selection_pinned": true,
+      "side_table_visual_selection_pinned": true,
+      "observed_station_x_separation": true,
+      "no_recorded_cross_station_or_furniture_contacts": true,
+      "independent_drawer_payload": true
+    },
+    "reported_swept_x_gaps_m": {
+      "drawer:scissors": 1.0178369207673499,
+      "drawer:microwave": 2.3007868835053014,
+      "scissors:microwave": 1.0622026639636846
+    },
+    "drawer": {
+      "drawer_travel_m": 0.19511394621804357,
+      "box_projected_travel_m": 0.19505149126052856,
+      "moving_contact_count": 105,
+      "in_region_samples": 201,
+      "motion_samples": 201,
+      "housing_world_drift_m": 0.0004333407301705168
+    },
+    "scissors": {
+      "observed_range": [
+        1.1226575225009583e-10,
+        0.728959948828976
+      ],
+      "final_position": 0.07288524885722314,
+      "max_anchor_error_m": 2.5194530228646893e-08
+    },
+    "microwave": {
+      "phases": [
+        {
+          "joint_id": "joint0",
+          "command_step": 0,
+          "by_step": 225,
+          "final_position": 0.6438556909561157,
+          "max_other_drift": 1.5742561421117074e-10
+        },
+        {
+          "joint_id": "joint1",
+          "command_step": 265,
+          "by_step": 480,
+          "final_position": 0.6424387693405151,
+          "max_other_drift": 0.000715792179107666
+        }
+      ]
+    }
+  },
+  "geometry_only_overview": {
+    "job_id": "9c22c5d75f5c4f8aaf0d78a571ad2156",
+    "run_id": "90608c7dc69c47ee8f67d4a3591c73bb",
+    "frozen_acceptance_case_sha256": "1c0b482b05b3d96a1815556aafc4ed78ed6d05cf6ec996510f442954df0a4260",
+    "geometry_check_sha256": "32f240828a008afe06ff4860b329f9b03551199e102a57a9a9f1fdee34cafe70",
+    "verification_sha256": "5d8d1d9264a621e8bd0a84550de786f81e5cf55aa5ea12848a923d836081a96d",
+    "checks": {
+      "case_pinned": true,
+      "verifier_pinned": true,
+      "input_lock": true,
+      "evidence_lock": true,
+      "physics_config": true,
+      "native_bindings_pinned": true,
+      "drawer_selection_commands_and_pose_pinned": true,
+      "drawer_original_motion_case_passed": true,
+      "scissors_selection_commands_and_pose_pinned": true,
+      "scissors_original_motion_case_passed": true,
+      "microwave_selection_commands_and_pose_pinned": true,
+      "microwave_original_motion_case_passed": true,
+      "armchair_visual_selection_pinned": true,
+      "side_table_visual_selection_pinned": true,
+      "observed_station_x_separation": true,
+      "no_recorded_cross_station_or_furniture_contacts": true,
+      "independent_drawer_payload": true
+    },
+    "reported_swept_x_gaps_m": {
+      "drawer:scissors": 1.0178369207673499,
+      "drawer:microwave": 2.3007868835053014,
+      "scissors:microwave": 1.0622026639636846
+    },
+    "drawer": {
+      "drawer_travel_m": 0.19511394621804357,
+      "box_projected_travel_m": 0.19505149126052856,
+      "moving_contact_count": 105,
+      "in_region_samples": 201,
+      "motion_samples": 201,
+      "housing_world_drift_m": 0.0004333407301705168
+    },
+    "scissors": {
+      "observed_range": [
+        1.1226575225009583e-10,
+        0.728959948828976
+      ],
+      "final_position": 0.07288524885722314,
+      "max_anchor_error_m": 2.5194530228646893e-08
+    },
+    "microwave": {
+      "phases": [
+        {
+          "joint_id": "joint0",
+          "command_step": 0,
+          "by_step": 225,
+          "final_position": 0.6438556909561157,
+          "max_other_drift": 1.5742561421117074e-10
+        },
+        {
+          "joint_id": "joint1",
+          "command_step": 265,
+          "by_step": 480,
+          "final_position": 0.6424387693405151,
+          "max_other_drift": 0.000715792179107666
+        }
+      ]
+    },
+    "native_capture": {
+      "sha256": "53805774caa23d6b36b3e4db1027fdbbc1a25964b0249e3d3321dcb07cbc6490",
+      "format": "h264",
+      "dimensions_px": [
+        960,
+        540
+      ],
+      "fps": 15,
+      "frames": 135,
+      "duration_s": 9.0,
+      "first_physics_step": 4,
+      "last_physics_step": 540,
+      "interval_physics_steps": 4,
+      "material_loading": "skip",
+      "materialx_to_source_preview_surface": {}
+    }
+  },
+  "preview_surface_overview": {
+    "job_id": "3c279912dc70456cabb56cf1cf2231ba",
+    "run_id": "347f87da18bc431396d0f0b175fac6c4",
+    "frozen_acceptance_case_sha256": "8e9f571ee225ef53ef347e9c81603f62be0bc525ee5f0dc88c1ba7d3614f86cd",
+    "geometry_check_sha256": "32f240828a008afe06ff4860b329f9b03551199e102a57a9a9f1fdee34cafe70",
+    "verification_sha256": "5d8d1d9264a621e8bd0a84550de786f81e5cf55aa5ea12848a923d836081a96d",
+    "checks": {
+      "case_pinned": true,
+      "verifier_pinned": true,
+      "input_lock": true,
+      "evidence_lock": true,
+      "physics_config": true,
+      "native_bindings_pinned": true,
+      "drawer_selection_commands_and_pose_pinned": true,
+      "drawer_original_motion_case_passed": true,
+      "scissors_selection_commands_and_pose_pinned": true,
+      "scissors_original_motion_case_passed": true,
+      "microwave_selection_commands_and_pose_pinned": true,
+      "microwave_original_motion_case_passed": true,
+      "armchair_visual_selection_pinned": true,
+      "side_table_visual_selection_pinned": true,
+      "observed_station_x_separation": true,
+      "no_recorded_cross_station_or_furniture_contacts": true,
+      "independent_drawer_payload": true
+    },
+    "reported_swept_x_gaps_m": {
+      "drawer:scissors": 1.0178369207673499,
+      "drawer:microwave": 2.3007868835053014,
+      "scissors:microwave": 1.0622026639636846
+    },
+    "drawer": {
+      "drawer_travel_m": 0.19511394621804357,
+      "box_projected_travel_m": 0.19505149126052856,
+      "moving_contact_count": 105,
+      "in_region_samples": 201,
+      "motion_samples": 201,
+      "housing_world_drift_m": 0.0004333407301705168
+    },
+    "scissors": {
+      "observed_range": [
+        1.1226575225009583e-10,
+        0.728959948828976
+      ],
+      "final_position": 0.07288524885722314,
+      "max_anchor_error_m": 2.5194530228646893e-08
+    },
+    "microwave": {
+      "phases": [
+        {
+          "joint_id": "joint0",
+          "command_step": 0,
+          "by_step": 225,
+          "final_position": 0.6438556909561157,
+          "max_other_drift": 1.5742561421117074e-10
+        },
+        {
+          "joint_id": "joint1",
+          "command_step": 265,
+          "by_step": 480,
+          "final_position": 0.6424387693405151,
+          "max_other_drift": 0.000715792179107666
+        }
+      ]
+    },
+    "native_capture": {
+      "sha256": "a800c68accd2b84e375db6ad2c7c4a4cc0eee053b4cd75f730d6ea1966b7421d",
+      "format": "h264",
+      "dimensions_px": [
+        960,
+        540
+      ],
+      "fps": 15,
+      "frames": 135,
+      "duration_s": 9.0,
+      "first_physics_step": 4,
+      "last_physics_step": 540,
+      "interval_physics_steps": 4,
+      "material_loading": "preview_surface",
+      "materialx_to_source_preview_surface": {
+        "drawer": 4,
+        "scissors": 7,
+        "microwave": 19
+      }
+    },
+    "visual_furniture_upright_poses": {
+      "armchair": {
+        "position": [
+          -1.27,
+          1.48,
+          0.4877384999990882
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          0.0
+        ]
+      },
+      "side_table": {
+        "position": [
+          0.34,
+          1.42,
+          0.35613999999999996
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "review": {
+    "decoded_frames_checked": [
+      0,
+      19,
+      57,
+      115
+    ],
+    "raw_and_decoded_first_frame_mean_absolute_rgb_difference": [
+      0.7302,
+      0.4109,
+      0.6658
+    ],
+    "finding": "The wide view shows drawer travel, scissors opening and closing, and the microwave door opening. Independently mapped measurements identify the loose box and small selector motion.",
+    "limits": [
+      "The wide view is too distant for a detailed view of the small box or to read the selector angle.",
+      "PreviewSurface mode uses the authored universal material surface where it disables MaterialX in the render session.",
+      "The chair and side table are visual props in this scene. Separate support tests have their own case.",
+      "The first scene apply rejected override fields on prepared furniture. The retained trials use separate pinned visual preparations.",
+      "Prior separate negative controls remain independent tests. No combined negative control was run."
+    ]
+  }
+}

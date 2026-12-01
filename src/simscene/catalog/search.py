@@ -204,7 +204,7 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
         if time.time() > snapshot['expires_at']:
             raise CursorInvalid('cursor_invalid: local snapshot expired')
         return _page(snapshot, decoded['offset'], request, (time.monotonic() - started) * 1000)
-    statuses, records, ledger = {}, [], []
+    statuses, records, provider_ledgers = {}, [], []
     rewritten = _rewrite(request.query)
     provider_request = replace(request, query=rewritten)
     executor = ThreadPoolExecutor(max_workers=request.max_providers, thread_name_prefix='catalog-metadata')
@@ -215,11 +215,18 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
             if provider is None:
                 statuses[source.source_id] = {'status': 'unavailable', 'reason': 'adapter_unavailable'}
                 continue
+            # Providers share the request deadline and keep their own byte ledger.
+            ledger = []
+            provider_ledgers.append(ledger)
             provider.configure(deadline, ledger)
             futures[executor.submit(provider.search, provider_request)] = source
         for source in sources[request.max_providers:]:
             statuses[source.source_id] = {'status': 'unavailable', 'reason': 'provider_budget'}
         completed, pending = wait(futures, timeout=max(0, deadline - time.monotonic()))
+        # Observe bytes already reported by pending transfers at the same cutoff
+        # as completed providers, before processing results or saving cursors.
+        transfer_counts = [(entry['bytes'], entry.get('embedded_preview_bytes', 0))
+                           for ledger in provider_ledgers for entry in tuple(ledger)]
         for future in completed:
             source = futures[future]
             try:
@@ -272,8 +279,8 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
                                                       r['ref']['source_id'], r['_provider_rank'], r['ref']['asset_id']))
     for record in records:
         record.pop('_provider_rank')
-    preview_bytes = sum(e.get('embedded_preview_bytes', 0) for e in ledger)
-    budgets = {'metadata_bytes': max(0, sum(e['bytes'] for e in ledger) - preview_bytes),
+    preview_bytes = sum(preview for _, preview in transfer_counts)
+    budgets = {'metadata_bytes': max(0, sum(total for total, _ in transfer_counts) - preview_bytes),
                'preview_bytes': preview_bytes, 'model_bytes': 0,
                'deadline_seconds': request.deadline_seconds, 'providers': len(futures),
                'original_query': request.query[:256], 'rewritten_query': rewritten[:256],

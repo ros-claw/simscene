@@ -239,6 +239,9 @@ Then try a composition task:
 
 ## Examples
 
+The dev.3 source includes a [native NeoWorld drawer and payload pair](examples/neoworld_drawer/README.md)
+and a [measured NeoWorld and MolmoSpaces showroom](examples/neoworld_showroom/README.md).
+
 | Example | What it explores | Recipe and video |
 | --- | --- | --- |
 | Only one sugar cube | An editable whole-home chain reaction with a separate red-rope control | [Recipe](examples/whole_home_sugar/README.md) · [55s film](docs/media/only-one-sugar-public-55s.mp4) · [20s control](docs/media/red-rope-causal-comparison-20s.mp4) |

@@ -25,7 +25,7 @@ def use_preview_surfaces(stage):
     from pxr import Usd, UsdShade
 
     overrides = []
-    for prim in stage.Traverse():
+    for prim in Usd.PrimRange.Stage(stage, Usd.TraverseInstanceProxies()):
         if not prim.IsA(UsdShade.Material):
             continue
         material = UsdShade.Material(prim)
@@ -33,6 +33,8 @@ def use_preview_surfaces(stage):
         connections = alternate.GetAttr().GetConnections() if alternate else []
         if not connections:
             continue
+        if prim.IsInstanceProxy():
+            raise RuntimeError(f'cannot select an instance proxy material in preview_surface mode: {prim.GetPath()}')
         preview, _, _ = material.ComputeSurfaceSource()
         if not preview or preview.GetIdAttr().Get() != 'UsdPreviewSurface':
             raise RuntimeError(f'material {prim.GetPath()} has no authored UsdPreviewSurface fallback')

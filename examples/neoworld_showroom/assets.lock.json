@@ -1,0 +1,896 @@
+{
+  "schema": "simscene.selected_assets.v2",
+  "assets": {
+    "drawer": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "neoworld-10k",
+        "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+        "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+        "variant_id": null
+      },
+      "profile_id": "articulated_prop_v1",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "native_physics_repairs": {
+          "missing_masses_kg": {},
+          "neutralize_drives": {
+            "Joints/j0": 14.0
+          },
+          "material_density_overrides": {},
+          "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands."
+        },
+        "proxy_tolerance_m": 0.005,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "repair_explicit",
+        "static_friction": 0.6
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "openusd",
+        "version": "0.25.11"
+      },
+      "source_sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9",
+      "source_closure_sha256": "b009adc6a8cfcd36752c55832c5a2a31c025c40596bb7977872fb2f5a04fddf7",
+      "source_files": [
+        {
+          "path": "LICENSE",
+          "size_bytes": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 10230,
+          "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0"
+        },
+        {
+          "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/articulation.json",
+          "size_bytes": 154591,
+          "sha256": "3e0f26699d80104e79164f261bf5f433ce143fa38a26b3c429646648f263bbc0"
+        },
+        {
+          "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+          "size_bytes": 23628474,
+          "sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9"
+        },
+        {
+          "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/physics.json",
+          "size_bytes": 10019,
+          "sha256": "1983370434e1936879b2dddf45f888e682a0accdfd879ab0d285af9e4fc12158"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "bf6927585a92af9e701a91171a1893e993411e1db8d9673764e88aedc1915212",
+        "manifest_sha256": "e38e4e2c4c7124d35ea98ad3e81ca14a71ad46cad51003610e1588a613d745e1",
+        "source_manifest_sha256": "f4ec421f1d7c5caec45e501de127f865f6f8a8b11b4ec0570984cc678806a88a",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "ref": {
+          "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "source_id": "neoworld-10k",
+          "variant_id": null
+        },
+        "title": "General-purpose drawer storage unit",
+        "format": "usdz",
+        "entry_path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+        "license": {
+          "basis": "pinned_NeoWorld_dataset_license",
+          "card_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/README.md",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "license_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/LICENSE",
+          "notices_required": true,
+          "status": "known"
+        },
+        "availability": {
+          "acquisition": {
+            "files": [
+              {
+                "path": "LICENSE",
+                "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+                "size": 18657
+              },
+              {
+                "path": "README.md",
+                "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0",
+                "size": 10230
+              },
+              {
+                "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/articulation.json",
+                "sha256": "3e0f26699d80104e79164f261bf5f433ce143fa38a26b3c429646648f263bbc0",
+                "size": 154591
+              },
+              {
+                "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+                "sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9",
+                "size": 23628474
+              },
+              {
+                "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/physics.json",
+                "sha256": "1983370434e1936879b2dddf45f888e682a0accdfd879ab0d285af9e4fc12158",
+                "size": 10019
+              }
+            ],
+            "kind": "hf_neoworld_usdz",
+            "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+            "repository": "Doxi-AI/NeoWorld-10K",
+            "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+            "selected_articulation": {
+              "articulation_authority": "motion_hypothesis",
+              "declared_dimensions_m": [
+                0.5460000038146973,
+                0.40700000524520874,
+                0.15000000596046448
+              ],
+              "evidence": "declared",
+              "joint_count": 1,
+              "link_count": 2,
+              "metric_scale": "unverified_from_images",
+              "mimic": [],
+              "movable_joint_count": 1,
+              "movable_joint_types": [
+                "prismatic"
+              ],
+              "physics_authority": "estimated_not_measured",
+              "physics_frame": "canonical_urdf_link_local_z_up",
+              "quality_verdict": "NOT_EVALUATED",
+              "root_link": "fixed_housing",
+              "runtime_verified": false,
+              "up_axis": "+z"
+            }
+          },
+          "estimated_download_bytes": 23821971,
+          "files_complete": true,
+          "granularity": "asset_package",
+          "status": "declared"
+        },
+        "provenance": {
+          "classification": {
+            "category": "fur_drawer_storage_unit",
+            "category_name": "General-purpose drawer storage unit",
+            "domain": "Furniture and general storage",
+            "family": "Drawer and captive-carrier storage",
+            "subfamily": "Linear drawer and tray systems"
+          },
+          "manifest_sha256": "8d18bc34cca79bbcf65ba05836dad2699fa2196cc42d77cf04375dc8a1ea1774",
+          "material_categories": [
+            "metal",
+            "plastic",
+            "rubber"
+          ],
+          "metadata_revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "model_scope": "Manifest joint counts include fixed joints. Selected sidecars identify joint types and mimic.",
+          "repository": "Doxi-AI/NeoWorld-10K",
+          "representations": {
+            "annotations": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/articulation.json",
+            "mesh": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.glb",
+            "physics": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/physics.json",
+            "urdf": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.urdf",
+            "usd": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz"
+          },
+          "selected_articulation": {
+            "articulation_authority": "motion_hypothesis",
+            "declared_dimensions_m": [
+              0.5460000038146973,
+              0.40700000524520874,
+              0.15000000596046448
+            ],
+            "evidence": "declared",
+            "joint_count": 1,
+            "link_count": 2,
+            "metric_scale": "unverified_from_images",
+            "mimic": [],
+            "movable_joint_count": 1,
+            "movable_joint_types": [
+              "prismatic"
+            ],
+            "physics_authority": "estimated_not_measured",
+            "physics_frame": "canonical_urdf_link_local_z_up",
+            "quality_verdict": "NOT_EVALUATED",
+            "root_link": "fixed_housing",
+            "runtime_verified": false,
+            "up_axis": "+z"
+          },
+          "selected_tree_sha256": "67f26a55f343038ceaff5bbb32ffe8035406255623c5616a00a0736b63ab5a22"
+        }
+      }
+    },
+    "scissors": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "neoworld-10k",
+        "asset_id": "oe_paper_scissors-7170b13eff--00002",
+        "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+        "variant_id": null
+      },
+      "profile_id": "articulated_prop_v1",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "native_physics_repairs": {
+          "missing_masses_kg": {},
+          "neutralize_drives": {
+            "Joints/j0": 0.072
+          },
+          "material_density_overrides": {},
+          "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands."
+        },
+        "proxy_tolerance_m": 0.005,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "repair_explicit",
+        "static_friction": 0.6
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "openusd",
+        "version": "0.25.11"
+      },
+      "source_sha256": "6904752694e082ca459d162b7096dfbab9d4408ce0abd1a2c4bade9404feca60",
+      "source_closure_sha256": "bd52d60bb9677171e90db9a80d7c22830aabe287df9151ca724319233b52d1b9",
+      "source_files": [
+        {
+          "path": "LICENSE",
+          "size_bytes": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 10230,
+          "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0"
+        },
+        {
+          "path": "objects/oe_paper_scissors-7170b13eff--00002/articulation.json",
+          "size_bytes": 219153,
+          "sha256": "40538e387fbaea5e6652afab17331c6fceb042dbf12013104136e457607cb1cb"
+        },
+        {
+          "path": "objects/oe_paper_scissors-7170b13eff--00002/object.usdz",
+          "size_bytes": 12432042,
+          "sha256": "6904752694e082ca459d162b7096dfbab9d4408ce0abd1a2c4bade9404feca60"
+        },
+        {
+          "path": "objects/oe_paper_scissors-7170b13eff--00002/physics.json",
+          "size_bytes": 10216,
+          "sha256": "bbcb2507e9b98d36472586ef4011306f99d0ec58ae407d2d611c807fa893a3c6"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "da905eff22444a3df5e06eed4871636cc6faa32686f564b778a03d28f42b0b86",
+        "manifest_sha256": "19a1b20d85eb015c34ff9f43bc0ee16c4a99e6d3fde22e48738514ced326dfbe",
+        "source_manifest_sha256": "538f29042c54f02124ab365accdc30d9164e5ebaee5f9a904ca3eca123dc680f",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "ref": {
+          "asset_id": "oe_paper_scissors-7170b13eff--00002",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "source_id": "neoworld-10k",
+          "variant_id": null
+        },
+        "title": "Paper scissors",
+        "format": "usdz",
+        "entry_path": "objects/oe_paper_scissors-7170b13eff--00002/object.usdz",
+        "license": {
+          "basis": "pinned_NeoWorld_dataset_license",
+          "card_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/README.md",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "license_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/LICENSE",
+          "notices_required": true,
+          "status": "known"
+        },
+        "availability": {
+          "acquisition": {
+            "files": [
+              {
+                "path": "LICENSE",
+                "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+                "size": 18657
+              },
+              {
+                "path": "README.md",
+                "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0",
+                "size": 10230
+              },
+              {
+                "path": "objects/oe_paper_scissors-7170b13eff--00002/articulation.json",
+                "sha256": "40538e387fbaea5e6652afab17331c6fceb042dbf12013104136e457607cb1cb",
+                "size": 219153
+              },
+              {
+                "path": "objects/oe_paper_scissors-7170b13eff--00002/object.usdz",
+                "sha256": "6904752694e082ca459d162b7096dfbab9d4408ce0abd1a2c4bade9404feca60",
+                "size": 12432042
+              },
+              {
+                "path": "objects/oe_paper_scissors-7170b13eff--00002/physics.json",
+                "sha256": "bbcb2507e9b98d36472586ef4011306f99d0ec58ae407d2d611c807fa893a3c6",
+                "size": 10216
+              }
+            ],
+            "kind": "hf_neoworld_usdz",
+            "path": "objects/oe_paper_scissors-7170b13eff--00002/object.usdz",
+            "repository": "Doxi-AI/NeoWorld-10K",
+            "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+            "selected_articulation": {
+              "articulation_authority": "motion_hypothesis",
+              "declared_dimensions_m": [
+                0.2097003534436226,
+                0.09451279044151306,
+                0.008500000461935997
+              ],
+              "evidence": "declared",
+              "joint_count": 1,
+              "link_count": 2,
+              "metric_scale": "unverified_from_images",
+              "mimic": [],
+              "movable_joint_count": 1,
+              "movable_joint_types": [
+                "revolute"
+              ],
+              "physics_authority": "estimated_not_measured",
+              "physics_frame": "canonical_urdf_link_local_z_up",
+              "quality_verdict": "NOT_EVALUATED",
+              "root_link": "lower_assembly",
+              "runtime_verified": false,
+              "up_axis": "+z"
+            }
+          },
+          "estimated_download_bytes": 12690298,
+          "files_complete": true,
+          "granularity": "asset_package",
+          "status": "declared"
+        },
+        "provenance": {
+          "classification": {
+            "category": "oe_paper_scissors",
+            "category_name": "Paper scissors",
+            "domain": "Office, education and document equipment",
+            "family": "Document cutting, trimming and scoring equipment",
+            "subfamily": "Pivoted and linkage-driven sheet cutters"
+          },
+          "manifest_sha256": "8d18bc34cca79bbcf65ba05836dad2699fa2196cc42d77cf04375dc8a1ea1774",
+          "material_categories": [
+            "metal",
+            "plastic"
+          ],
+          "metadata_revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "model_scope": "Manifest joint counts include fixed joints. Selected sidecars identify joint types and mimic.",
+          "repository": "Doxi-AI/NeoWorld-10K",
+          "representations": {
+            "annotations": "objects/oe_paper_scissors-7170b13eff--00002/articulation.json",
+            "mesh": "objects/oe_paper_scissors-7170b13eff--00002/object.glb",
+            "physics": "objects/oe_paper_scissors-7170b13eff--00002/physics.json",
+            "urdf": "objects/oe_paper_scissors-7170b13eff--00002/object.urdf",
+            "usd": "objects/oe_paper_scissors-7170b13eff--00002/object.usdz"
+          },
+          "selected_articulation": {
+            "articulation_authority": "motion_hypothesis",
+            "declared_dimensions_m": [
+              0.2097003534436226,
+              0.09451279044151306,
+              0.008500000461935997
+            ],
+            "evidence": "declared",
+            "joint_count": 1,
+            "link_count": 2,
+            "metric_scale": "unverified_from_images",
+            "mimic": [],
+            "movable_joint_count": 1,
+            "movable_joint_types": [
+              "revolute"
+            ],
+            "physics_authority": "estimated_not_measured",
+            "physics_frame": "canonical_urdf_link_local_z_up",
+            "quality_verdict": "NOT_EVALUATED",
+            "root_link": "lower_assembly",
+            "runtime_verified": false,
+            "up_axis": "+z"
+          },
+          "selected_tree_sha256": "8e569ce0fc594a55d062b918af080bc32c443ee9175463c8073dd51430d8340e"
+        }
+      }
+    },
+    "microwave": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "neoworld-10k",
+        "asset_id": "kit_microwave_oven-c6ad157260--00002",
+        "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+        "variant_id": null
+      },
+      "profile_id": "articulated_prop_v2",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "native_physics_repairs": {
+          "missing_masses_kg": {},
+          "neutralize_drives": {
+            "Joints/j0": 16.0,
+            "Joints/j1": 0.03
+          },
+          "material_density_overrides": {},
+          "reason": "Neutralize source force drives without finite authored efforts, and limit the derived selector to an unambiguous 90-degree test interval. Pinned source remains unchanged.",
+          "revolute_test_ranges_deg": {
+            "Joints/j1": [
+              0.0,
+              90.0
+            ]
+          }
+        },
+        "proxy_tolerance_m": 0.005,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "repair_explicit",
+        "static_friction": 0.6
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "openusd",
+        "version": "0.25.11"
+      },
+      "source_sha256": "f6a50cda65d563265f0d7c0cb8c2a2624a50cac253c3e15b7844928165562207",
+      "source_closure_sha256": "e0eec23b623b3fbc7431e7215fe26898bf803e8f948c4db96162d725a6f6e35a",
+      "source_files": [
+        {
+          "path": "LICENSE",
+          "size_bytes": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 10230,
+          "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0"
+        },
+        {
+          "path": "objects/kit_microwave_oven-c6ad157260--00002/articulation.json",
+          "size_bytes": 573797,
+          "sha256": "96d44c8c61ac47330fe34bd6e1ae03fc77783a89ec129db6859adf59a8b18499"
+        },
+        {
+          "path": "objects/kit_microwave_oven-c6ad157260--00002/object.usdz",
+          "size_bytes": 10733232,
+          "sha256": "f6a50cda65d563265f0d7c0cb8c2a2624a50cac253c3e15b7844928165562207"
+        },
+        {
+          "path": "objects/kit_microwave_oven-c6ad157260--00002/physics.json",
+          "size_bytes": 16031,
+          "sha256": "1e6bb8d17bef6f27713a21e4bc31e871e31f4ac2ec903dff2a8280429e50e725"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "f72a1c8940007dd15c23cdac4de33cce9b34a9b9bae50821bdf2d37bea563127",
+        "manifest_sha256": "d4b679cd5046e5e32b5545e899d8b772def22b931f1c42fb25d98cdb30b59778",
+        "source_manifest_sha256": "fa74b1ce0f09e78c1d289f8c79e16fae9fce1c45a24a5f4eca5822bad8d0e82f",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "ref": {
+          "asset_id": "kit_microwave_oven-c6ad157260--00002",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "source_id": "neoworld-10k",
+          "variant_id": null
+        },
+        "title": "Microwave oven",
+        "format": "usdz",
+        "entry_path": "objects/kit_microwave_oven-c6ad157260--00002/object.usdz",
+        "license": {
+          "basis": "pinned_NeoWorld_dataset_license",
+          "card_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/README.md",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "license_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/LICENSE",
+          "notices_required": true,
+          "status": "known"
+        },
+        "availability": {
+          "acquisition": {
+            "files": [
+              {
+                "path": "LICENSE",
+                "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+                "size": 18657
+              },
+              {
+                "path": "README.md",
+                "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0",
+                "size": 10230
+              },
+              {
+                "path": "objects/kit_microwave_oven-c6ad157260--00002/articulation.json",
+                "sha256": "96d44c8c61ac47330fe34bd6e1ae03fc77783a89ec129db6859adf59a8b18499",
+                "size": 573797
+              },
+              {
+                "path": "objects/kit_microwave_oven-c6ad157260--00002/object.usdz",
+                "sha256": "f6a50cda65d563265f0d7c0cb8c2a2624a50cac253c3e15b7844928165562207",
+                "size": 10733232
+              },
+              {
+                "path": "objects/kit_microwave_oven-c6ad157260--00002/physics.json",
+                "sha256": "1e6bb8d17bef6f27713a21e4bc31e871e31f4ac2ec903dff2a8280429e50e725",
+                "size": 16031
+              }
+            ],
+            "kind": "hf_neoworld_usdz",
+            "path": "objects/kit_microwave_oven-c6ad157260--00002/object.usdz",
+            "repository": "Doxi-AI/NeoWorld-10K",
+            "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+            "selected_articulation": {
+              "articulation_authority": "motion_hypothesis",
+              "declared_dimensions_m": [
+                0.552949994802475,
+                0.46174997091293335,
+                0.38400000729598105
+              ],
+              "evidence": "declared",
+              "joint_count": 2,
+              "link_count": 3,
+              "metric_scale": "unverified_from_images",
+              "mimic": [],
+              "movable_joint_count": 2,
+              "movable_joint_types": [
+                "revolute"
+              ],
+              "physics_authority": "estimated_not_measured",
+              "physics_frame": "canonical_urdf_link_local_z_up",
+              "quality_verdict": "NOT_EVALUATED",
+              "root_link": "chassis",
+              "runtime_verified": false,
+              "up_axis": "+z"
+            }
+          },
+          "estimated_download_bytes": 11351947,
+          "files_complete": true,
+          "granularity": "asset_package",
+          "status": "declared"
+        },
+        "provenance": {
+          "classification": {
+            "category": "kit_microwave_oven",
+            "category_name": "Microwave oven",
+            "domain": "Kitchen, food-processing and catering equipment",
+            "family": "Enclosed baking, roasting and dry-heat appliances",
+            "subfamily": "Circulation and field-heating cooking systems"
+          },
+          "manifest_sha256": "8d18bc34cca79bbcf65ba05836dad2699fa2196cc42d77cf04375dc8a1ea1774",
+          "material_categories": [
+            "glass",
+            "metal",
+            "rubber"
+          ],
+          "metadata_revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "model_scope": "Manifest joint counts include fixed joints. Selected sidecars identify joint types and mimic.",
+          "repository": "Doxi-AI/NeoWorld-10K",
+          "representations": {
+            "annotations": "objects/kit_microwave_oven-c6ad157260--00002/articulation.json",
+            "mesh": "objects/kit_microwave_oven-c6ad157260--00002/object.glb",
+            "physics": "objects/kit_microwave_oven-c6ad157260--00002/physics.json",
+            "urdf": "objects/kit_microwave_oven-c6ad157260--00002/object.urdf",
+            "usd": "objects/kit_microwave_oven-c6ad157260--00002/object.usdz"
+          },
+          "selected_articulation": {
+            "articulation_authority": "motion_hypothesis",
+            "declared_dimensions_m": [
+              0.552949994802475,
+              0.46174997091293335,
+              0.38400000729598105
+            ],
+            "evidence": "declared",
+            "joint_count": 2,
+            "link_count": 3,
+            "metric_scale": "unverified_from_images",
+            "mimic": [],
+            "movable_joint_count": 2,
+            "movable_joint_types": [
+              "revolute"
+            ],
+            "physics_authority": "estimated_not_measured",
+            "physics_frame": "canonical_urdf_link_local_z_up",
+            "quality_verdict": "NOT_EVALUATED",
+            "root_link": "chassis",
+            "runtime_verified": false,
+            "up_axis": "+z"
+          },
+          "selected_tree_sha256": "395d80911d4d7456f8763d6ef6a84ae0f6b0e77eb063c71c246ff2ea0e8663b1"
+        }
+      }
+    },
+    "armchair": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "molmospaces-thor",
+        "asset_id": "ArmChair_213_1",
+        "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+        "variant_id": null
+      },
+      "profile_id": "visual_prop_v1",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "proxy_tolerance_m": 0.002,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "replace_visual_only",
+        "static_friction": 0.6
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "openusd",
+        "version": "0.25.11"
+      },
+      "source_sha256": "2d8885f818526cace48e763ecd9e04d919da60eee15620e798e9c38e98436749",
+      "source_closure_sha256": "d7d315bfa35031181472012d4765832760c7db8bcb17c88028954f33dbd95144",
+      "source_files": [
+        {
+          "path": "ATTRIBUTION.md",
+          "size_bytes": 693,
+          "sha256": "5fd3617d552f91766a5038859e4e89d0cf5fd07a9774deeff9e0999ce4205cc5"
+        },
+        {
+          "path": "ArmChair_213_1/ArmChair_213_1.usda",
+          "size_bytes": 176476,
+          "sha256": "2d8885f818526cace48e763ecd9e04d919da60eee15620e798e9c38e98436749"
+        },
+        {
+          "path": "ArmChair_213_1/Textures/Sofa2_Fabric_AlbedoTransparency.png",
+          "size_bytes": 8887,
+          "sha256": "2ae6f0cee7892b75548e71fdbd9bcb4695dfd235a34389017e004bf0ad523057"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "f50fb9c3494a31bd17cd3d37bf7f20d9f913cac205d06cc8dd1c2562eba1f23f",
+        "manifest_sha256": "a16820ed07445ee5bdb635434d3b599f70bd06d0b2797c4f025edb144c2a8f68",
+        "source_manifest_sha256": "4702f313ab7815d9f3ca9c146a65fb1fccb6eb10a827368804a9b22d37564c3e",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "availability": {
+          "acquisition": {
+            "archive": {
+              "inflated_size": 983040,
+              "name": "thor_ArmChair_21.tar.zst",
+              "object_count": 2,
+              "offset": 6478848,
+              "sha256": "a1099dff033a657415e44e8c7842f1955f8c0d25a154d7278e9bbcdb17b96e68",
+              "size": 112676
+            },
+            "files": [
+              {
+                "path": "ArmChair_213_1/ArmChair_213_1.usda",
+                "sha256": "2d8885f818526cace48e763ecd9e04d919da60eee15620e798e9c38e98436749",
+                "size": 176476
+              },
+              {
+                "path": "ArmChair_213_1/Textures/Sofa2_Fabric_AlbedoTransparency.png",
+                "sha256": "2ae6f0cee7892b75548e71fdbd9bcb4695dfd235a34389017e004bf0ad523057",
+                "size": 8887
+              }
+            ],
+            "files_complete": true,
+            "kind": "hf_molmo_archive",
+            "path": "ArmChair_213_1/ArmChair_213_1.usda",
+            "repository": "allenai/molmospaces",
+            "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca"
+          },
+          "estimated_download_bytes": 112676,
+          "files_complete": true,
+          "granularity": "category_archive",
+          "status": "declared"
+        },
+        "capabilities": {},
+        "category": "chair",
+        "dimensions_m": null,
+        "entry_path": "ArmChair_213_1/ArmChair_213_1.usda",
+        "evidence_level": "inspected",
+        "format": "usda",
+        "license": {
+          "attribution": "Allen Institute for AI (Ai2)",
+          "basis": "pinned_Ai2_THOR_object_license",
+          "card_sha256": "c6f0fa4fc11e88d6e9a95689d4cdd386b3f532faeabd0e0731f1b9527c5ea71d",
+          "card_url": "https://huggingface.co/datasets/allenai/molmospaces/resolve/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "notices_required": true,
+          "source_declaration": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/utils/license_utils.py",
+          "status": "known"
+        },
+        "physics": null,
+        "preview": null,
+        "provenance": {
+          "admission_scope": "Selected default USD and its local textures. Visual-only preparation.",
+          "archive_member_count_objects": 2,
+          "metadata_revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+          "projection_sha256": "41f1d8de33640193a6124cddaf2a477a3502d4b83d672f3e688689a99dc4407c",
+          "repository": "allenai/molmospaces",
+          "representation": "Ai2 THOR Isaac 20260128 default collider USD",
+          "source_stage": {
+            "default_prim": "/ArmChair_213_1",
+            "evidence": "inspected",
+            "meters_per_unit": 1.0,
+            "up_axis": "Z"
+          },
+          "upstream_object_id": "ArmChair_213_1",
+          "upstream_package_index_sha256": "0d82396aacea6713e5645de54262d3b7e665870cb58fce40fcf9c5117772dbe8"
+        },
+        "ref": {
+          "asset_id": "ArmChair_213_1",
+          "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+          "source_id": "molmospaces-thor",
+          "variant_id": null
+        },
+        "schema_version": 1,
+        "tags": [
+          "armchair",
+          "living room",
+          "ArmChair_213_1"
+        ],
+        "title": "Upholstered armchair 213"
+      }
+    },
+    "side_table": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "molmospaces-thor",
+        "asset_id": "Side_Table_313_1",
+        "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+        "variant_id": null
+      },
+      "profile_id": "visual_prop_v1",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "proxy_tolerance_m": 0.003,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "replace_visual_only",
+        "static_friction": 0.6
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "openusd",
+        "version": "0.25.11"
+      },
+      "source_sha256": "ea8820acab4567c946fe4d35485fee09991adc401868a982860fa2db62dd5d73",
+      "source_closure_sha256": "c57433619a299b9d7a97372389319bdf1fabfb2ad8fb021970911213efb436a4",
+      "source_files": [
+        {
+          "path": "ATTRIBUTION.md",
+          "size_bytes": 690,
+          "sha256": "98feec0e0fd273f0373092dd2145015cb65d3a2445b7f0a9f35215dc6675a34b"
+        },
+        {
+          "path": "Side_Table_313_1/Side_Table_313_1.usda",
+          "size_bytes": 24700,
+          "sha256": "ea8820acab4567c946fe4d35485fee09991adc401868a982860fa2db62dd5d73"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "f9d399c829eadc8e4ea73456411d7d578bd5f392fb8cdced52a7488cdbc24e72",
+        "manifest_sha256": "2721d245ceb2e18f284696d40daa1f68e13f57aeabd2d507df969e01a74067d6",
+        "source_manifest_sha256": "3bed1a8e204446abe690d6a02b47cdbe6174ba77e9d6500f7935e286dbfcd30e",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "availability": {
+          "acquisition": {
+            "archive": {
+              "inflated_size": 122880,
+              "name": "thor_Side_Table_313_1.tar.zst",
+              "object_count": 1,
+              "offset": 992807936,
+              "sha256": "10135a12695d3801a589e4e7d356043757502cb2e69ce7f6bf2f905ab8dc18c7",
+              "size": 11681
+            },
+            "files": [
+              {
+                "path": "Side_Table_313_1/Side_Table_313_1.usda",
+                "sha256": "ea8820acab4567c946fe4d35485fee09991adc401868a982860fa2db62dd5d73",
+                "size": 24700
+              }
+            ],
+            "files_complete": true,
+            "kind": "hf_molmo_archive",
+            "path": "Side_Table_313_1/Side_Table_313_1.usda",
+            "repository": "allenai/molmospaces",
+            "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca"
+          },
+          "estimated_download_bytes": 11681,
+          "files_complete": true,
+          "granularity": "asset_package",
+          "status": "declared"
+        },
+        "capabilities": {},
+        "category": "table",
+        "dimensions_m": null,
+        "entry_path": "Side_Table_313_1/Side_Table_313_1.usda",
+        "evidence_level": "inspected",
+        "format": "usda",
+        "license": {
+          "attribution": "Allen Institute for AI (Ai2)",
+          "basis": "pinned_Ai2_THOR_object_license",
+          "card_sha256": "c6f0fa4fc11e88d6e9a95689d4cdd386b3f532faeabd0e0731f1b9527c5ea71d",
+          "card_url": "https://huggingface.co/datasets/allenai/molmospaces/resolve/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "notices_required": true,
+          "source_declaration": "https://github.com/allenai/molmospaces/blob/17182619801e91367d20ae823fb5fec3d311166c/molmo_spaces/utils/license_utils.py",
+          "status": "known"
+        },
+        "physics": null,
+        "preview": null,
+        "provenance": {
+          "admission_scope": "Selected default USD and its local textures. Visual-only preparation.",
+          "archive_member_count_objects": 1,
+          "metadata_revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+          "projection_sha256": "41f1d8de33640193a6124cddaf2a477a3502d4b83d672f3e688689a99dc4407c",
+          "repository": "allenai/molmospaces",
+          "representation": "Ai2 THOR Isaac 20260128 default collider USD",
+          "source_stage": {
+            "default_prim": "/Side_Table_313_1",
+            "evidence": "inspected",
+            "meters_per_unit": 1.0,
+            "up_axis": "Z"
+          },
+          "upstream_object_id": "Side_Table_313_1",
+          "upstream_package_index_sha256": "0d82396aacea6713e5645de54262d3b7e665870cb58fce40fcf9c5117772dbe8"
+        },
+        "ref": {
+          "asset_id": "Side_Table_313_1",
+          "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+          "source_id": "molmospaces-thor",
+          "variant_id": null
+        },
+        "schema_version": 1,
+        "tags": [
+          "side table",
+          "living room",
+          "Side_Table_313_1"
+        ],
+        "title": "Side table 313"
+      }
+    }
+  }
+}

@@ -1,12 +1,12 @@
 """Verify two sealed runs of the pinned NeoWorld drawer and loose payload."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from simscene.verification.articulated_asset_smoke import verify_run
 from simscene.verification.drawer_payload_pair import (
     corners_within,
-    max_axis_displacement,
     moving_contact_steps,
     payload_corners_local,
 )
@@ -46,7 +46,9 @@ def verify_pair(positive, control):
     checks = {
         "distinct_runs": positive != control and left["run_id"] != right["run_id"],
         "matched_case_and_runtime": left["acceptance_case_sha256"] == right["acceptance_case_sha256"]
-        and all(left[key] == right[key] for key in runtime_fields),
+        and all(left[key] == right[key] for key in runtime_fields)
+        and left["physics_device"] == case["physics_device"]
+        and left["physics_dt_s"] == case["physics_dt_s"],
         "only_drive_commands_omitted": matched_scenes(positive, control),
         "driven_case_passed": driven["passed"],
         "control_has_valid_input_and_complete_evidence": all(
@@ -68,14 +70,20 @@ def verify_pair(positive, control):
     cargo_travel = sum((b - a) * direction for a, b, direction in
                        zip(left["positions"][box], right["positions"][box], axis))
     contact_steps = moving_contact_steps(driven_frames, box, drawer, joint, [start, end])
-    contained = sum(corners_within(payload_corners_local(
-        frame["positions"][box], frame["orientations_wxyz"][box],
-        frame["positions"][drawer], frame["orientations_wxyz"][drawer],
-        limits["collider_bounds_local"]), limits["support_bounds_local"]) for frame in window)
+    def contained_samples(samples):
+        return sum(corners_within(payload_corners_local(
+            frame["positions"][box], frame["orientations_wxyz"][box],
+            frame["positions"][drawer], frame["orientations_wxyz"][drawer],
+            limits["collider_bounds_local"]), limits["support_bounds_local"]) for frame in samples)
+
+    contained = contained_samples(window)
     control_origin = control_frames[0]["native_joint_positions"][joint]
     control_drift = max(abs(frame["native_joint_positions"][joint] - control_origin)
                         for frame in control_frames)
-    control_cargo = max_axis_displacement(control_frames[start:end + 1], box, axis)
+    control_window = control_frames[start:end + 1]
+    control_origin_world = control_window[0]["positions"][box]
+    control_cargo = max(math.dist(frame["positions"][box], control_origin_world)
+                        for frame in control_window)
     sustained = undriven["objects"]["drawer"]["checks"]
     checks.update({
         "drawer_travel": travel >= limits["min_drawer_travel_m"],
@@ -87,11 +95,13 @@ def verify_pair(positive, control):
         and not control_frames[-1]["mechanisms"]["drawer"]["command_events"],
         "control_has_bounded_drawer_drift": control_drift <= limits["control_max_drawer_drift_m"],
         "control_payload_stays_put": control_cargo <= limits["control_max_payload_travel_m"],
+        "control_payload_stays_inside": sustained["specified_contacts"]
+        and contained_samples(control_window) == len(control_window),
     })
     return {"passed": all(checks.values()), "checks": checks, "drawer_travel_m": travel,
             "payload_travel_m": cargo_travel, "moving_contact_steps": contact_steps,
             "contained_samples": contained, "observed_samples": len(window),
-            "control_drawer_drift_m": control_drift, "control_payload_travel_m": control_cargo}
+            "control_drawer_drift_m": control_drift, "control_payload_3d_drift_m": control_cargo}
 
 
 def main():

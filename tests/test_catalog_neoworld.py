@@ -4,6 +4,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import tempfile
+from threading import Event
 import unittest
 from unittest.mock import patch
 
@@ -11,7 +12,8 @@ from simscene.acquisition.dispatch import acquire_selected
 from simscene.acquisition.plans import make_plan
 from simscene.acquisition.transfer import BudgetExceeded, TransferBudget, transfer_scope
 from simscene.catalog.models import SearchRequest
-from simscene.catalog.network import MetadataError
+from simscene.catalog.network import MetadataDeadline, MetadataError
+from simscene.catalog.providers.base import Provider, ProviderPage
 from simscene.catalog.providers.neoworld import (
     ATTRIBUTION_FILES, MANIFEST_SHA256, NeoWorldProvider, SOURCE_ID, REVISION, summarize_sidecars,
 )
@@ -96,6 +98,88 @@ class SelectedResponse(BytesIO):
 
 
 class NeoWorldTests(unittest.TestCase):
+    def test_other_source_bytes_do_not_consume_neoworld_probe_budget(self):
+        registry = load_registry()
+        neo_search, sibling_transfer = Event(), Event()
+
+        class Sibling(Provider):
+            snapshot = 'sibling-index'
+
+            def search(self, request):
+                if not neo_search.wait(2):
+                    raise AssertionError('NeoWorld did not reach the warm index')
+                self.ledger.append({'category': 'metadata', 'bytes': 5000, 'embedded_preview_bytes': 64})
+                sibling_transfer.set()
+                return ProviderPage((), self.snapshot)
+
+        with tempfile.TemporaryDirectory() as directory:
+            store = CatalogStore(directory)
+            provider = NeoWorldProvider(store, registry.get(SOURCE_ID), max_index_bytes=4096)
+            asset_id = 'fur_drawer_storage_unit-c7fa4c7f84--00006'
+            meta = drawer_row(asset_id)
+            record = provider._record(meta)
+            store.replace_index(SOURCE_ID, [record], provider.index_marker)
+            articulation = dict(SIDE_CARS[ROOT+'/articulation.json'], object_id=asset_id,
+                                joints=[dict(SIDE_CARS[ROOT+'/articulation.json']['joints'][0], joint_type='prismatic')])
+            physics = dict(SIDE_CARS[ROOT+'/physics.json'], object_id=asset_id, joints={'press': {'mimic': None}})
+            _, transport = mock_selected({meta['files']['annotations']: articulation,
+                                          meta['files']['physics']: physics}, meta['files']['usd'])
+            actual_search = store.search
+
+            def interleaved_search(*args, **kwargs):
+                neo_search.set()
+                self.assertTrue(sibling_transfer.wait(2))
+                return actual_search(*args, **kwargs)
+
+            provider_bytes = []
+
+            def fetch(url, **kwargs):
+                payload = transport(url, **kwargs)
+                provider_bytes.append(len(payload))
+                return payload
+
+            providers = {SOURCE_ID: provider, 'abo-glb': Sibling()}
+            request = SearchRequest('drawer', source_ids=tuple(providers),
+                                    required_capabilities=('declared_translational_joint',), limit=1)
+            with patch.object(store, 'search', side_effect=interleaved_search), \
+                 patch('simscene.catalog.providers.neoworld.fetch_metadata', side_effect=fetch):
+                result = search_assets(request, registry=registry, providers=providers, index_directory=directory)
+            self.assertEqual([row['ref']['asset_id'] for row in result.items], [asset_id])
+            self.assertEqual(len(provider_bytes), 3)
+            self.assertEqual(result.budgets['request_metadata_bytes'], sum(provider_bytes)+5000-64)
+            self.assertEqual(result.budgets['request_preview_bytes'], 64)
+            self.assertEqual(result.budgets['model_bytes'], 0)
+
+    def test_pending_neoworld_probe_bytes_are_counted_at_outer_deadline(self):
+        registry = load_registry()
+        started, release, finished = Event(), Event(), Event()
+        with tempfile.TemporaryDirectory() as directory:
+            store = CatalogStore(directory)
+            provider = NeoWorldProvider(store, registry.get(SOURCE_ID))
+            record = provider._record(drawer_row('fur_drawer_storage_unit-c7fa4c7f84--00006'))
+            store.replace_index(SOURCE_ID, [record], provider.index_marker)
+
+            def blocked_read(url, *, ledger, **kwargs):
+                ledger.append({'category': 'metadata', 'bytes': 73, 'status': 'pending'})
+                started.set()
+                release.wait(2)
+                finished.set()
+                raise MetadataDeadline('fixture transfer exceeds outer deadline')
+
+            request = SearchRequest('drawer', source_ids=(SOURCE_ID,), deadline_seconds=.5,
+                                    required_capabilities=('declared_translational_joint',), limit=1)
+            with patch('simscene.catalog.providers.neoworld.fetch_metadata', side_effect=blocked_read):
+                try:
+                    result = search_assets(request, registry=registry, providers={SOURCE_ID: provider},
+                                           index_directory=directory)
+                    self.assertTrue(started.is_set())
+                    self.assertEqual(result.source_statuses[SOURCE_ID]['status'], 'timeout')
+                    self.assertEqual(result.budgets['request_metadata_bytes'], 73)
+                    self.assertEqual(result.budgets['model_bytes'], 0)
+                finally:
+                    release.set()
+                    self.assertTrue(finished.wait(2))
+
     def test_warm_interaction_search_reports_scoped_drawer_evidence_and_checks_budgets(self):
         registry = load_registry()
         with tempfile.TemporaryDirectory() as directory:

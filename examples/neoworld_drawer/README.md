@@ -8,6 +8,9 @@ The repository ships the selected-source hashes, physical case and editable
 recipes. Acquisition retrieves only the pinned model package, sidecars and
 notices.
 
+The [packaged validation record](../../docs/validation/neoworld-drawer-delivery.json)
+pins the checked native source tracks, physics cases and 12-second edit.
+
 ## Rebuild and verify
 
 Use the recorded Isaac Sim 6.2.0-rc.14 and OpenUSD 0.25.11 configuration.

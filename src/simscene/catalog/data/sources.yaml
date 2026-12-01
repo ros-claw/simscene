@@ -674,4 +674,25 @@ sources:
       - scope: static_source_review
         origin: simscene-molmospaces-thor-bounded-range-review-2026-12-01
         runtime_validation: not_run
-        note: Eight unique default THOR USDA roots with pinned archive and selected member hashes. Three archives contain one object with alternate collider representations and five contain small selected categories. Catalog uses a bundled projection of the 382-row Parquet archive index. Acquisition requires HTTP 206 and exact range and byte count, and keeps the selected USDA, its textures and CC-BY-4.0 attribution. Visual-only replacement is the initial preparation scope.
+        note: Eight unique default THOR USDA roots with pinned archive and selected member hashes. Three archives contain one object with alternate collider representations and five contain small selected categories. Catalog uses a bundled projection of the 382-row Parquet archive index. Acquisition requires HTTP 206 and exact range and byte count, and keeps the selected USDA, its textures and CC-BY-4.0 attribution. The selected objects admit visual-only replacement. Side_Table_313_1 also admits a measured static tabletop proxy.
+      - scope: selected_thor_tabletop_proxy
+        origin: simscene-local-tabletop-control-2026-12-02
+        evidence_basis: locally_executed
+        runtime_validation: pass
+        selected_asset:
+          source_id: molmospaces-thor
+          asset_id: Side_Table_313_1
+          revision: 5f802a46816ffc3520e59b5ef49fa8dafee8eeca
+        profile_id: static_fixture_v1
+        target:
+          engine: physx
+          isaac_version: 6.2.0-rc.14+release.52805.02189a84.gl
+          platform: linux-x86_64
+          usd_version: 0.25.11
+        accepted_scope:
+          - Actual static preparation preserved the selected visual USD and measured a bounded support region.
+          - A 40 mm cube landed and remained at rest during a 150-step Isaac trial.
+          - The matched visual-only simulation recorded zero cube contacts and downward motion throughout.
+        limitations:
+          - One explicit box proxy, selected support region and tested load. The other curated objects retain a visual scope.
+        public_validation: docs/validation/molmo-tabletop-support-evidence.json
