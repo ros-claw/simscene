@@ -16,7 +16,7 @@ Source admission and asset physics are separate. Enabled means an adapter passed
 | [simready-central](https://nvidia-simready-central.hf.space) | audited | no | USD locators (metadata only) | dependency_closure | unknown; per-asset review required | 2026-11-08 | 0 |
 | [projectsim-public](https://huggingface.co/datasets/projectsim/simready-assets) | audited | no | USD | asset_package | unknown; per-asset review required | 2026-11-08 | 1 |
 | [amara-spatial-10k](https://huggingface.co/datasets/ZeroOneCreative/amara-spatial-10k) | audited | no | GLB metadata only | metadata only | CC-BY-4.0; per-asset review required | 2026-12-01 | 0 |
-| [molmospaces-thor](https://huggingface.co/datasets/allenai/molmospaces) | audited | no | USD (eight THOR objects) | category_archive | CC-BY-4.0 | 2026-12-01 | 0 |
+| [molmospaces-thor](https://huggingface.co/datasets/allenai/molmospaces) | audited | no | USD (eight THOR objects) | category_archive | CC-BY-4.0 | 2026-12-01 | 1 |
 
 ## Lifecycle inventory
 
@@ -160,6 +160,13 @@ No locally executed example is recorded.
 
 ### molmospaces-thor
 
-No locally executed example is recorded.
+Selected asset: `Side_Table_313_1` at `5f802a46816ffc3520e59b5ef49fa8dafee8eeca`.
+
+- Actual static preparation preserved the selected visual USD and measured a bounded support region.
+- A 40 mm cube landed and remained at rest during a 150-step Isaac trial.
+- The matched visual-only simulation recorded zero cube contacts and downward motion throughout.
+- Limitation: One explicit box proxy, selected support region and tested load. The other curated objects retain a visual scope.
+
+Observed target: physx, 6.2.0-rc.14+release.52805.02189a84.gl, 0.25.11, linux-x86_64.
 
 HF discovery returns **candidate repositories**, not registered sources or prepared assets. It never changes this registry automatically. Repository rows, renders and variants are not unique-object counts.

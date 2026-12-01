@@ -22,6 +22,85 @@ class Settings:
 
 
 class RendererRegistrationTests(unittest.TestCase):
+    def test_material_loading_readback_records_only_supported_capture_modes(self):
+        settings = Settings()
+        key = '/app/renderer/skipMaterialLoading'
+        settings.values.pop(key, None)
+        self.assertEqual(render.material_loading_readback(settings, 'preserve'),
+                         {'requested': 'preserve', 'skip_material_loading': None})
+        self.assertEqual(render.material_loading_readback(settings, 'preview_surface'),
+                         {'requested': 'preview_surface', 'skip_material_loading': None})
+        for observed in (None, False, 1):
+            with self.subTest(observed=observed):
+                settings.values[key] = observed
+                with self.assertRaisesRegex(RuntimeError, 'material loading'):
+                    render.material_loading_readback(settings, 'skip')
+        settings.values[key] = True
+        self.assertEqual(render.material_loading_readback(settings, 'skip'),
+                         {'requested': 'skip', 'skip_material_loading': True})
+        with self.assertRaisesRegex(RuntimeError, 'material loading'):
+            render.material_loading_readback(settings, 'preserve')
+
+    def test_preview_surface_uses_the_source_texture_graph_in_only_the_session_layer(self):
+        from pxr import Sdf, Usd, UsdShade
+
+        stage = Usd.Stage.CreateInMemory()
+        material = UsdShade.Material.Define(stage, '/Material')
+        preview = UsdShade.Shader.Define(stage, '/Material/Preview')
+        preview.CreateIdAttr('UsdPreviewSurface')
+        texture = UsdShade.Shader.Define(stage, '/Material/Map')
+        texture.CreateIdAttr('UsdUVTexture')
+        texture.CreateInput('file', Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath('source.png'))
+        output = texture.CreateOutput('rgb', Sdf.ValueTypeNames.Float3)
+        preview.CreateInput('diffuseColor', Sdf.ValueTypeNames.Color3f).ConnectToSource(output)
+        material.CreateSurfaceOutput().ConnectToSource(preview.ConnectableAPI(), 'surface')
+        mtlx = UsdShade.Shader.Define(stage, '/Material/MaterialX')
+        mtlx.CreateIdAttr('ND_open_pbr_surface_surfaceshader')
+        material.CreateSurfaceOutput('mtlx').ConnectToSource(mtlx.ConnectableAPI(), 'surface')
+        root_bytes = stage.GetRootLayer().ExportToString()
+
+        record = render.use_preview_surfaces(stage)
+        self.assertEqual(stage.GetRootLayer().ExportToString(), root_bytes)
+        self.assertEqual(len(record), 1)
+        self.assertEqual(record[0]['selected_preview_shader'], '/Material/Preview')
+        self.assertEqual(material.GetSurfaceOutput('mtlx').GetAttr().GetConnections(), [])
+        self.assertEqual(material.ComputeSurfaceSource()[0].GetPath(), preview.GetPath())
+        self.assertEqual(preview.GetInput('diffuseColor').GetRawConnectedSourcePaths(), [output.GetAttr().GetPath()])
+        self.assertEqual(texture.GetInput('file').Get().path, 'source.png')
+
+    def test_preview_surface_requires_verified_fallback_for_a_materialx_surface(self):
+        from pxr import Usd, UsdShade
+
+        stage = Usd.Stage.CreateInMemory()
+        material = UsdShade.Material.Define(stage, '/Material')
+        shader = UsdShade.Shader.Define(stage, '/Material/MaterialX')
+        shader.CreateIdAttr('ND_open_pbr_surface_surfaceshader')
+        output = material.CreateSurfaceOutput('mtlx')
+        output.ConnectToSource(shader.ConnectableAPI(), 'surface')
+        with self.assertRaisesRegex(RuntimeError, 'no authored UsdPreviewSurface fallback'):
+            render.use_preview_surfaces(stage)
+        self.assertTrue(output.GetAttr().GetConnections())
+
+    def test_preview_surface_fails_before_edits_if_a_target_material_is_an_instance_proxy(self):
+        from pxr import Usd, UsdShade
+
+        stage = Usd.Stage.CreateInMemory()
+        material = UsdShade.Material.Define(stage, '/Asset/Material')
+        preview = UsdShade.Shader.Define(stage, '/Asset/Material/Preview')
+        preview.CreateIdAttr('UsdPreviewSurface')
+        material.CreateSurfaceOutput().ConnectToSource(preview.ConnectableAPI(), 'surface')
+        shader = UsdShade.Shader.Define(stage, '/Asset/Material/MaterialX')
+        shader.CreateIdAttr('ND_open_pbr_surface_surfaceshader')
+        output = material.CreateSurfaceOutput('mtlx')
+        output.ConnectToSource(shader.ConnectableAPI(), 'surface')
+        copy = stage.OverridePrim('/PlacedAsset')
+        copy.GetReferences().AddInternalReference('/Asset')
+        copy.SetInstanceable(True)
+        self.assertTrue(stage.GetPrimAtPath('/PlacedAsset/Material').IsInstanceProxy())
+        with self.assertRaisesRegex(RuntimeError, 'instance proxy'):
+            render.use_preview_surfaces(stage)
+        self.assertTrue(output.GetAttr().GetConnections())
+
     def test_delayed_native_registration_is_awaited_without_partial_writes(self):
         settings = Settings()
         del settings.values[DOF]

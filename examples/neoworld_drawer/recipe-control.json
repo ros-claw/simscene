@@ -1,0 +1,148 @@
+{
+  "description": "Matched control with the drawer drive commands omitted",
+  "operations": [
+    {
+      "op": "add",
+      "id": "drawer",
+      "object": {
+        "kind": "asset",
+        "dynamic": true,
+        "position": [
+          0,
+          0,
+          0.002
+        ],
+        "asset_role": "drawer"
+      }
+    },
+    {
+      "op": "add",
+      "id": "floor",
+      "object": {
+        "kind": "box",
+        "size": [
+          4.521200061930461,
+          4.521200061930461,
+          0.025
+        ],
+        "position": [
+          0,
+          0,
+          -0.0125
+        ],
+        "dynamic": false,
+        "collision": true,
+        "color": [
+          0.19,
+          0.23,
+          0.29
+        ]
+      }
+    },
+    {
+      "op": "set_observation",
+      "observation": {
+        "sample_interval_steps": 1,
+        "strict_start": true,
+        "record_contact_pairs": true
+      }
+    },
+    {
+      "op": "add",
+      "id": "payload",
+      "object": {
+        "size": [
+          0.032,
+          0.032,
+          0.032
+        ],
+        "position": [
+          0.055,
+          -0.125,
+          0.048
+        ],
+        "mass_kg": 0.04,
+        "kind": "box",
+        "dynamic": true,
+        "collision": true,
+        "color": [
+          0.88,
+          0.26,
+          0.12
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "sky",
+      "object": {
+        "kind": "light",
+        "light": {
+          "type": "dome"
+        },
+        "intensity": 520
+      }
+    },
+    {
+      "op": "add",
+      "id": "key",
+      "object": {
+        "kind": "light",
+        "light": {
+          "type": "sphere",
+          "radius_m": 0.23
+        },
+        "position": [
+          0.05,
+          -0.5,
+          1.1
+        ],
+        "intensity": 750
+      }
+    },
+    {
+      "op": "add",
+      "id": "overview",
+      "object": {
+        "kind": "camera",
+        "position": [
+          0.16,
+          -0.66,
+          1.24
+        ],
+        "orientation_wxyz": [
+          0.9633899930579618,
+          0.2200024185745781,
+          0.034113259025090624,
+          0.14938186856443988
+        ],
+        "record_fps": 30,
+        "camera": {
+          "resolution": [
+            1280,
+            720
+          ],
+          "focal_length_mm": 31,
+          "horizontal_aperture_mm": 36,
+          "focus_distance_m": 1.2931937209869215,
+          "clipping_range_m": [
+            0.002,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "op": "set_presentation",
+      "presentation": {
+        "profile": "preview",
+        "capture": {
+          "material_loading": "preview_surface"
+        },
+        "diagnostics": {
+          "keyframe_interval_s": 3.0
+        }
+      }
+    }
+  ]
+}

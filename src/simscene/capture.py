@@ -33,7 +33,9 @@ def validate_presentation(value):
     profile=value.get('profile','preview')
     if profile not in PROFILES:raise ValueError('unknown presentation profile')
     capture=value.get('capture',{})
-    if not isinstance(capture,dict) or set(capture)-({'resolution','fps'}|set(DEFAULT_RENDER)):raise ValueError('unsupported capture fields')
+    if not isinstance(capture,dict) or set(capture)-({'resolution','fps','material_loading'}|set(DEFAULT_RENDER)):raise ValueError('unsupported capture fields')
+    if capture.get('material_loading','preserve') not in ('preserve','preview_surface','skip'):
+        raise ValueError('material_loading must be preserve, preview_surface or skip')
     resolution(capture.get('resolution',PROFILES[profile]['resolution']))
     if type(capture.get('fps',PROFILES[profile]['fps'])) is not int or capture.get('fps',PROFILES[profile]['fps']) not in (1,2,3,4,5,6,10,12,15,20,30):raise ValueError('capture fps must divide 60 and be at most 30')
     if capture.get('anti_aliasing','dlss_quality') not in ('dlss_quality','dlaa'):raise ValueError('anti_aliasing must be dlss_quality or dlaa')
@@ -79,6 +81,7 @@ def camera_config(scene,obj):
     capture['output']=output_config(optics.get('output',presentation.get('output')))
     capture['diagnostics']=presentation.get('diagnostics',{})
     capture['budget']=presentation.get('budget',{})
+    capture.setdefault('material_loading','preserve')
     # Existing scenes keep their renderer settings until they opt into a profile.
     capture['render']={**DEFAULT_RENDER,**{k:v for k,v in presentation.get('capture',{}).items() if k in DEFAULT_RENDER}} if profile or presentation.get('capture') else None
     return capture

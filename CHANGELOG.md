@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.2.0.dev2 — development, not released
+## 0.2.0.dev3 — development preview
+
+- Pinned NeoWorld USDZ with explicit native mechanism preparation, sourced interaction
+  candidates, and an editable drawer and payload example with an independent control.
+- Audited ArtVIP, MolmoSpaces THOR and Amara entries preserve their selected preparation,
+  visual, or search-only scope. The measured THOR side-table region supports an explicit
+  static collision proxy.
+- Documented the public preview and the newer pinned source installation separately.
+
+## 0.2.0.dev2 — V2 preview
 
 - Optional isolated scene_synthesizer layout proposals for verified prepared
   props on measured static supports, returned as ordinary editable scene edits.

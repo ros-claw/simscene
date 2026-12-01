@@ -14,7 +14,7 @@ MAX_RESPONSE_BYTES = 12 * 1024
 MAX_CANDIDATES_PER_PROVIDER = 100
 _CONFIGURED_REGISTRY = object()
 ALIASES = {'工作台': 'workbench', '桌子': 'table', '椅子': 'chair', '杯子': 'cup',
-           '台灯': 'lamp', '柜子': 'cabinet', '沙发': 'sofa', '盒子': 'box', '球': 'ball'}
+           '台灯': 'lamp', '柜子': 'cabinet', '抽屉': 'drawer', '沙发': 'sofa', '盒子': 'box', '球': 'ball'}
 
 
 class CursorInvalid(ValueError):
@@ -107,7 +107,18 @@ def _summary(record, decision, detail, experimental, provider_rank=0):
         gaps.append('metadata_only')
     elif availability.get('estimated_download_bytes') is None:
         gaps.append('acquisition_size_unknown')
-    return {'ref': record.ref.to_dict(), 'title': clipped(record.title), '_provider_rank': provider_rank,
+    match_reasons = ['text_search'] + (['constraints_satisfied'] if decision['matched'] else [])
+    interaction = (record.provenance or {}).get('interaction_shortlist') if record.ref.source_id == 'neoworld-10k' else None
+    if interaction is not None:
+        match_reasons.append('declared_joint_capability')
+        gaps.append('payload_fit_unverified')
+        profile_status = interaction['articulated_profile']['status']
+        if profile_status == 'runtime_verified':
+            gaps[0] = 'runtime_verification_scoped_to_prior_case'
+            match_reasons.append('selected_profile_prior_case')
+        elif profile_status == 'blocked_mimic':
+            gaps.append('articulated_profile_blocked_by_mimic')
+    result = {'ref': record.ref.to_dict(), 'title': clipped(record.title), '_provider_rank': provider_rank,
             'category': clipped(record.category, 60), 'format': record.format,
             'license': {'status': (record.license or {}).get('status', 'unknown'),
                         'license': (record.license or {}).get('license')},
@@ -115,11 +126,14 @@ def _summary(record, decision, detail, experimental, provider_rank=0):
             'evidence_level': record.evidence_level, 'experimental': experimental,
             'matched': decision['matched'], 'unknown_constraints': decision['unknown'],
             'unmet_constraints': decision['unmet'],
-            'match_reasons': ['text_search'] + (['constraints_satisfied'] if decision['matched'] else []),
+            'match_reasons': match_reasons,
             'key_gaps': list(dict.fromkeys(gaps)),
             'acquisition': {'granularity': availability.get('granularity'),
                             'estimated_download_bytes': availability.get('estimated_download_bytes')},
             'detail_ref': detail}
+    if interaction is not None:
+        result['interaction'] = interaction
+    return result
 
 
 def _page(snapshot, offset, request, elapsed_ms):
@@ -190,7 +204,7 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
         if time.time() > snapshot['expires_at']:
             raise CursorInvalid('cursor_invalid: local snapshot expired')
         return _page(snapshot, decoded['offset'], request, (time.monotonic() - started) * 1000)
-    statuses, records, ledger = {}, [], []
+    statuses, records, provider_ledgers = {}, [], []
     rewritten = _rewrite(request.query)
     provider_request = replace(request, query=rewritten)
     executor = ThreadPoolExecutor(max_workers=request.max_providers, thread_name_prefix='catalog-metadata')
@@ -201,11 +215,18 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
             if provider is None:
                 statuses[source.source_id] = {'status': 'unavailable', 'reason': 'adapter_unavailable'}
                 continue
+            # Providers share the request deadline and keep their own byte ledger.
+            ledger = []
+            provider_ledgers.append(ledger)
             provider.configure(deadline, ledger)
             futures[executor.submit(provider.search, provider_request)] = source
         for source in sources[request.max_providers:]:
             statuses[source.source_id] = {'status': 'unavailable', 'reason': 'provider_budget'}
         completed, pending = wait(futures, timeout=max(0, deadline - time.monotonic()))
+        # Observe bytes already reported by pending transfers at the same cutoff
+        # as completed providers, before processing results or saving cursors.
+        transfer_counts = [(entry['bytes'], entry.get('embedded_preview_bytes', 0))
+                           for ledger in provider_ledgers for entry in tuple(ledger)]
         for future in completed:
             source = futures[future]
             try:
@@ -258,8 +279,8 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
                                                       r['ref']['source_id'], r['_provider_rank'], r['ref']['asset_id']))
     for record in records:
         record.pop('_provider_rank')
-    preview_bytes = sum(e.get('embedded_preview_bytes', 0) for e in ledger)
-    budgets = {'metadata_bytes': max(0, sum(e['bytes'] for e in ledger) - preview_bytes),
+    preview_bytes = sum(preview for _, preview in transfer_counts)
+    budgets = {'metadata_bytes': max(0, sum(total for total, _ in transfer_counts) - preview_bytes),
                'preview_bytes': preview_bytes, 'model_bytes': 0,
                'deadline_seconds': request.deadline_seconds, 'providers': len(futures),
                'original_query': request.query[:256], 'rewritten_query': rewritten[:256],

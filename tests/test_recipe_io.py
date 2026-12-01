@@ -56,6 +56,25 @@ class RecipeIOTests(unittest.TestCase):
         changed=copy.deepcopy(self.selection);changed['previous_preparation']['manifest_sha256']='f'*64
         self.assertEqual(io.validate_rebuilt(changed,self.binding)['prepared_id'],'c'*64)
 
+    def test_portable_molmo_record_retains_only_the_typed_default_prim_path(self):
+        from simscene.catalog.providers.molmo import asset_record, load_projection
+        record = asset_record(load_projection()[0]).to_dict()
+        manifest = dict(self.manifest, source_ref=record['ref'], profile_id='visual_prop_v1',
+                        parameters={'source_physics_policy': 'replace_visual_only', 'proxy_tolerance_m': .002})
+        acquired = dict(self.acquired, source_ref=record['ref'], metadata=record)
+        selection = io.prepared_selection(manifest, acquired, manifest_sha256='a'*64)
+        self.assertEqual(selection['source_record'], record)
+        nested = io.portable({'assets': {'side_table': selection}})
+        stage = nested['assets']['side_table']['source_record']['provenance']['source_stage']
+        self.assertEqual(stage['default_prim'], '/Side_Table_313_1')
+        stage['default_prim'] = '/tmp/private'
+        with self.assertRaisesRegex(ValueError, 'local absolute path'):
+            io.portable(nested)
+        stage['default_prim'] = '/Side_Table_313_1'
+        stage['source_path'] = '/tmp'
+        with self.assertRaisesRegex(ValueError, 'local absolute path'):
+            io.portable(nested)
+
     def test_portable_apply_injects_exact_current_binding_and_retains_legacy_strings(self):
         recipe={'operations':[{'op':'add','id':'item','object':{'kind':'asset','dynamic':True,'asset_role':'payload'}},
             {'op':'add','id':'table','object':{'kind':'asset','asset_path':'asset://legacy'}}]}

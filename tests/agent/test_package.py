@@ -52,7 +52,7 @@ assert resources.files('simscene.generation.templates').joinpath('guide_plate_v1
 assert resources.files('simscene.generation.templates').joinpath('usdcraft_sdk_guide_plate_v1.py').is_file()
 from simscene.verification.articulated_asset_two_joint_pair import verify_pair
 from simscene.catalog.providers.artvip import ArtVIPProvider
-assert metadata.version('rosclaw-simscene')=='0.2.0.dev2'
+assert metadata.version('rosclaw-simscene')=='0.2.0.dev3'
 assert resources.files('simscene').joinpath('layout_synthesis_worker.py').is_file()
 from simscene.preparation.glb_convert import predecoder_fingerprint
 from simscene.preparation.profiles import PreparationError
@@ -121,7 +121,7 @@ path.write_text(json.dumps(dict(plan, plan_id=plan_id, plan_payload_sha256=plan_
                     identity=json.loads(response.contents[0].text)
                     self.assertEqual(Path(identity['module_path']).resolve(),(vendor/'simscene/__init__.py').resolve())
                     self.assertEqual(Path(identity['worker_path']).resolve(),(vendor/'simscene/worker/isaac_run.py').resolve())
-                    self.assertEqual(identity['build_info']['python_version'],'0.2.0.dev2')
+                    self.assertEqual(identity['build_info']['python_version'],'0.2.0.dev3')
                     response=await session.call_tool('catalog_search',{'query':'Original package fixture','filters':{'source_ids':['abo-glb']},'limit':1})
                     self.assertFalse(response.isError,str(response))
                     page=json.loads(response.content[0].text);self.assertEqual(len(page['items']),1)
@@ -205,7 +205,7 @@ path.write_text(json.dumps(dict(plan, plan_id=plan_id, plan_payload_sha256=plan_
                 for notice in ('LICENSE','NOTICE','OPEN_SOURCE_NOTICES.md'):
                     self.assertTrue((plugin/notice).is_file())
                     self.assertEqual((plugin/notice).read_bytes(),(ROOT/notice).read_bytes())
-                info=json.loads((plugin/'server/build-info.json').read_text());self.assertEqual(info['python_version'],'0.2.0.dev2');self.assertEqual(info['plugin_version'],'0.2.0-dev.2')
+                info=json.loads((plugin/'server/build-info.json').read_text());self.assertEqual(info['python_version'],'0.2.0.dev3');self.assertEqual(info['plugin_version'],'0.2.0-dev.3')
                 if kind=='portable':
                     config=json.loads((plugin/'mcp.json').read_text());self.assertEqual(config['mcpServers']['simscene']['type'],'stdio')
                 elif kind=='claude':self.assertTrue((plugin/'.claude-plugin/plugin.json').is_file())

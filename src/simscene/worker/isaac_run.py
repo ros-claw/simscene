@@ -27,13 +27,17 @@ if args.seed is not None:
     import numpy as np
     random.seed(args.seed);np.random.seed(args.seed)
 startup_spec=json.load(open(args.spec)) if args.spec else {'objects':{}}
-startup_renderer=startup_spec.get('presentation',{}).get('capture',{}).get('renderer')
-has_camera = any(obj.get('kind') == 'camera' for obj in startup_spec['objects'].values())
-# A default viewport can trigger full material processing even in headless
-# physics runs. Keep the existing viewport behavior whenever a camera is used.
-startup_options = {'disable_viewport_updates': not has_camera}
+from simscene.capture import camera_config
+from simscene.worker.render_settings import SKIP_MATERIAL_LOADING, material_loading_readback, use_preview_surfaces
+startup_capture = startup_spec.get('presentation',{}).get('capture',{})
+startup_renderer = startup_capture.get('renderer')
+material_loading = camera_config(startup_spec, {'kind':'camera'})['material_loading']
+# Headless observations use their own RTX render products and need no viewport.
+startup_options = {'disable_viewport_updates': True}
 if startup_renderer:
     startup_options['renderer'] = startup_renderer
+if material_loading == 'skip':
+    startup_options['extra_args'] = [f'--{SKIP_MATERIAL_LOADING}=true']
 from isaacsim import SimulationApp
 app = SimulationApp({**startup_options,'headless': True, 'multi_gpu': False, 'active_gpu': int(os.getenv('SIMSCENE_GPU', '0'))})
 recorders = {}
@@ -47,6 +51,7 @@ try:
     if not omni.usd.get_context().open_stage(args.scene):
         raise RuntimeError('Could not open stage')
     stage = omni.usd.get_context().get_stage()
+    preview_surfaces = use_preview_surfaces(stage) if material_loading == 'preview_surface' else []
     if not stage.GetPrimAtPath('/World/PhysicsScene'):
         physics = UsdPhysics.Scene.Define(stage, '/World/PhysicsScene')
         physics.CreateGravityDirectionAttr(Gf.Vec3f(0, 0, -1))
@@ -63,8 +68,9 @@ try:
     record_contact_pairs=spec.get('observation',{}).get('record_contact_pairs',False)
     state_reader=None;initial_observation=None;initialization_reset=None
     import carb
-    from simscene.capture import camera_config
     from simscene.worker.render_settings import configure as configure_render,readback as read_render,check as check_render
+    settings = carb.settings.get_settings()
+    startup_material_readback = material_loading_readback(settings, material_loading)
     render_config=camera_config(spec,{'kind':'camera'})['render']
     renderer_timeline=omni.timeline.get_timeline_interface()
     renderer_before_steps=SimulationManager.get_num_physics_steps()
@@ -86,6 +92,7 @@ try:
         # which post-processing settings the renderer has registered.
         update_renderer_before_physics()
     render_settings=configure_render(carb.settings.get_settings(),render_config,update=update_renderer_before_physics)
+    render_settings['material_loading'] = {'startup': startup_material_readback, 'preview_surfaces': preview_surfaces}
     render_settings['pre_physics_renderer_registration']={
         'before_absolute_physics_step':renderer_before_steps,
         'after_absolute_physics_step':SimulationManager.get_num_physics_steps(),
@@ -284,6 +291,7 @@ try:
         render_settings['post_sensor_application']=configure_render(carb.settings.get_settings(),render_config)
     check_render(carb.settings.get_settings(),render_settings.get('expected',{}))
     render_settings['after_sensor_warmup']=read_render(carb.settings.get_settings())
+    render_settings['material_loading']['after_sensor_warmup'] = material_loading_readback(settings, material_loading)
     (Path(args.output).parent/'render-settings.json').write_text(json.dumps(render_settings,indent=2))
     start_steps = SimulationManager.get_num_physics_steps()
     contact_start_steps[0]=start_steps
@@ -514,6 +522,7 @@ try:
     images = {}
     check_render(carb.settings.get_settings(),render_settings.get('expected',{}))
     render_settings['at_completion']=read_render(carb.settings.get_settings())
+    render_settings['material_loading']['at_completion'] = material_loading_readback(settings, material_loading)
     (Path(args.output).parent/'render-settings.json').write_text(json.dumps(render_settings,indent=2))
     videos={name:recorder.close() for name,recorder in recorders.items()}
     recorders={}

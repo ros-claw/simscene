@@ -1,0 +1,316 @@
+{
+  "schema": "simscene.neoworld_showroom_catalog_observation.v1",
+  "brief": "做一个小型室内展台：左侧抽屉滑动并带一个独立小盒，中央展示剪刀开合，右侧展示微波炉门和旋钮，配一把扶手椅与边桌，动作区彼此分开。",
+  "selection_scope": "Warm source catalog. Text and declared joints informed selection; the exact five asset identities used in the measured recipe were then confirmed.",
+  "layout_scope": "Mechanism poses, commanded schedules, shelf support and payload placement are fixed translated measurements from prior trials. Furniture placements are scene design and were checked against measured geometry. Box fit is established by the separately frozen physical case.",
+  "observations": [
+    {
+      "role": "drawer",
+      "query": "能滑动的抽屉能装一个独立盒子",
+      "filters": {
+        "source_ids": [
+          "neoworld-10k"
+        ],
+        "required_capabilities": [
+          "declared_translational_joint"
+        ]
+      },
+      "limit": 1,
+      "selected": {
+        "ref": {
+          "source_id": "neoworld-10k",
+          "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "variant_id": null
+        },
+        "title": "General-purpose drawer storage unit",
+        "license": {
+          "status": "known",
+          "license": "CC-BY-4.0"
+        },
+        "match_reasons": [
+          "text_search",
+          "constraints_satisfied",
+          "declared_joint_capability",
+          "selected_profile_prior_case"
+        ],
+        "acquisition": {
+          "granularity": "asset_package",
+          "estimated_download_bytes": 23821971
+        },
+        "interaction": {
+          "joint_evidence": "declared",
+          "joint_evidence_source": "pinned_source_sidecars",
+          "declared_joint_types": [
+            "prismatic"
+          ],
+          "declared_movable_joint_count": 1,
+          "declared_mimic": false,
+          "articulated_profile": {
+            "status": "runtime_verified",
+            "profile_id": "articulated_prop_v1",
+            "prior_case": "docs/validation/neoworld-mechanisms-evidence.json",
+            "scope": [
+              "Matched 540-step positive and no-drive control.",
+              "An independent rigid payload co-travelled 19.5 cm with the native drawer through observed contact."
+            ],
+            "tested_target": {
+              "engine": "physx",
+              "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "platform": "linux-x86_64",
+              "usd_version": "0.25.11"
+            }
+          },
+          "payload_fit": "requires_measured_fit"
+        }
+      },
+      "budget": {
+        "request_metadata_bytes": 0,
+        "model_bytes": 0,
+        "preview_bytes": 0
+      },
+      "source_status": {
+        "status": "ok",
+        "candidates": 1,
+        "experimental": true,
+        "warnings": [
+          "neoworld_interaction_shortlist_bounded"
+        ]
+      }
+    },
+    {
+      "role": "scissors",
+      "query": "scissors",
+      "filters": {
+        "source_ids": [
+          "neoworld-10k"
+        ],
+        "required_capabilities": [
+          "declared_rotational_joint"
+        ]
+      },
+      "limit": 1,
+      "selected": {
+        "ref": {
+          "source_id": "neoworld-10k",
+          "asset_id": "oe_paper_scissors-7170b13eff--00002",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "variant_id": null
+        },
+        "title": "Paper scissors",
+        "license": {
+          "status": "known",
+          "license": "CC-BY-4.0"
+        },
+        "match_reasons": [
+          "text_search",
+          "constraints_satisfied",
+          "declared_joint_capability",
+          "selected_profile_prior_case"
+        ],
+        "acquisition": {
+          "granularity": "asset_package",
+          "estimated_download_bytes": 12690298
+        },
+        "interaction": {
+          "joint_evidence": "declared",
+          "joint_evidence_source": "pinned_source_sidecars",
+          "declared_joint_types": [
+            "revolute"
+          ],
+          "declared_movable_joint_count": 1,
+          "declared_mimic": false,
+          "articulated_profile": {
+            "status": "runtime_verified",
+            "profile_id": "articulated_prop_v1",
+            "prior_case": "docs/validation/neoworld-mechanisms-evidence.json",
+            "scope": [
+              "Matched 420-step positive and no-drive control.",
+              "The hinge opened to 0.7290 rad and returned toward closed, with independent body-frame agreement."
+            ],
+            "tested_target": {
+              "engine": "physx",
+              "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "platform": "linux-x86_64",
+              "usd_version": "0.25.11"
+            }
+          },
+          "payload_fit": "requires_measured_fit"
+        }
+      },
+      "budget": {
+        "request_metadata_bytes": 0,
+        "model_bytes": 0,
+        "preview_bytes": 0
+      },
+      "source_status": {
+        "status": "ok",
+        "candidates": 1,
+        "experimental": true,
+        "warnings": [
+          "neoworld_interaction_shortlist_bounded"
+        ]
+      }
+    },
+    {
+      "role": "microwave",
+      "query": "microwave oven",
+      "filters": {
+        "source_ids": [
+          "neoworld-10k"
+        ],
+        "required_capabilities": [
+          "declared_rotational_joint"
+        ]
+      },
+      "limit": 1,
+      "selected": {
+        "ref": {
+          "source_id": "neoworld-10k",
+          "asset_id": "kit_microwave_oven-c6ad157260--00002",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "variant_id": null
+        },
+        "title": "Microwave oven",
+        "license": {
+          "status": "known",
+          "license": "CC-BY-4.0"
+        },
+        "match_reasons": [
+          "text_search",
+          "constraints_satisfied",
+          "declared_joint_capability",
+          "selected_profile_prior_case"
+        ],
+        "acquisition": {
+          "granularity": "asset_package",
+          "estimated_download_bytes": 11351947
+        },
+        "interaction": {
+          "joint_evidence": "declared",
+          "joint_evidence_source": "pinned_source_sidecars",
+          "declared_joint_types": [
+            "revolute"
+          ],
+          "declared_movable_joint_count": 2,
+          "declared_mimic": false,
+          "articulated_profile": {
+            "status": "runtime_verified",
+            "profile_id": "articulated_prop_v2",
+            "prior_case": "docs/validation/neoworld-mechanisms-evidence.json",
+            "scope": [
+              "Matched 510-step positive and selector-drive-removed control.",
+              "Two independent revolute coordinates were measured natively and from body frames."
+            ],
+            "tested_target": {
+              "engine": "physx",
+              "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "platform": "linux-x86_64",
+              "usd_version": "0.25.11"
+            }
+          },
+          "payload_fit": "requires_measured_fit"
+        }
+      },
+      "budget": {
+        "request_metadata_bytes": 0,
+        "model_bytes": 0,
+        "preview_bytes": 0
+      },
+      "source_status": {
+        "status": "ok",
+        "candidates": 1,
+        "experimental": true,
+        "warnings": [
+          "neoworld_interaction_shortlist_bounded"
+        ]
+      }
+    },
+    {
+      "role": "armchair",
+      "query": "armchair",
+      "filters": {
+        "source_ids": [
+          "molmospaces-thor"
+        ],
+        "required_capabilities": []
+      },
+      "limit": 5,
+      "selected": {
+        "ref": {
+          "source_id": "molmospaces-thor",
+          "asset_id": "ArmChair_213_1",
+          "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+          "variant_id": null
+        },
+        "title": "Upholstered armchair 213",
+        "license": {
+          "status": "known",
+          "license": "CC-BY-4.0"
+        },
+        "match_reasons": [
+          "text_search",
+          "constraints_satisfied"
+        ],
+        "acquisition": {
+          "granularity": "category_archive",
+          "estimated_download_bytes": 112676
+        }
+      },
+      "budget": {
+        "request_metadata_bytes": 0,
+        "model_bytes": 0,
+        "preview_bytes": 0
+      },
+      "source_status": {
+        "status": "ok",
+        "candidates": 1,
+        "experimental": true,
+        "warnings": []
+      }
+    },
+    {
+      "role": "side_table",
+      "query": "side table",
+      "filters": {
+        "source_ids": [
+          "molmospaces-thor"
+        ],
+        "required_capabilities": []
+      },
+      "limit": 5,
+      "selected": {
+        "ref": {
+          "source_id": "molmospaces-thor",
+          "asset_id": "Side_Table_313_1",
+          "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+          "variant_id": null
+        },
+        "title": "Side table 313",
+        "license": {
+          "status": "known",
+          "license": "CC-BY-4.0"
+        },
+        "match_reasons": [
+          "text_search",
+          "constraints_satisfied"
+        ],
+        "acquisition": {
+          "granularity": "asset_package",
+          "estimated_download_bytes": 11681
+        }
+      },
+      "budget": {
+        "request_metadata_bytes": 0,
+        "model_bytes": 0,
+        "preview_bytes": 0
+      },
+      "source_status": {
+        "status": "ok",
+        "candidates": 1,
+        "experimental": true,
+        "warnings": []
+      }
+    }
+  ]
+}

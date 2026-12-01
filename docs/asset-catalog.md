@@ -153,8 +153,16 @@ archive. Coupled mimic joints are blocked for both articulated profiles.
 Three [selected mechanism pairs](validation/neoworld-mechanisms-evidence.json)
 passed Isaac Sim checks: a drawer carrying an independent rigid box, a scissors
 hinge opening and returning, and a microwave door and selector moving in
-separate phases. Each has a matched control. The final mechanical trials were
-camera-free.
+separate phases. Each has a matched control. The initial three mechanical trials were camera-free. The
+[drawer delivery example](../examples/neoworld_drawer/README.md) adds a native
+camera workflow, matched payload checks and a source-mapped export.
+
+An explicit NeoWorld joint filter can first inspect compact metadata for reviewed
+objects, then read selected sidecars for up to three more text candidates within
+its optional enrichment deadline. A supported declared joint can match a filter
+while the preparation profile remains unverified. Warm plain text searches use
+the local index. For a proposed box, the fixed drawer example can check its
+closed-pose fit and the full slider envelope using the measured geometry.
 
 ### MolmoSpaces THOR domestic objects
 
@@ -172,8 +180,10 @@ requires the `zstd` executable. Plans report the cold staging estimate and
 indicate when only an existing source cache can fit the configured budget. The selected
 USD and local textures are retained with their attribution.
 
-Preparation currently admits the explicit visual-only profile. The original
-USD remains in the package, including its authored collision and joint data.
+The eight selected objects admit the explicit visual-only profile. The selected
+`Side_Table_313_1` also admits a measured `static_fixture_v1` tabletop proxy
+with a declared support region. The original USD remains in the prepared package,
+including its authored collision and joint data.
 The [eight-object evidence](validation/molmo-thor-evidence.json) records visual
 bounds, dependencies, and the inspected native colliders. The checked scope
 covers these THOR entries. Objaverse models and full scenes remain future work.

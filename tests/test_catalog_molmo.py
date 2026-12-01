@@ -152,3 +152,25 @@ class MolmoTests(unittest.TestCase):
             self.assertEqual(warm['actual_download_bytes'], 0)
             self.assertEqual(warm['manifest_sha256'], acquired['manifest_sha256'])
             opener.return_value.open.assert_called_once()
+
+
+def test_only_measured_side_table_has_static_fixture_admission(tmp_path):
+    source = load_registry().get(SOURCE_ID)
+    provider = MolmoProvider(CatalogStore(tmp_path), source)
+    parameters = {'source_physics_policy': 'replace_visual_only', 'proxy_tolerance_m': .003,
+                  'collision_method': 'box_proxy',
+                  'static_proxy': {'size_m': [.34, .28, .02], 'position_m': [0., -.1, .14116],
+                                   'orientation_wxyz': [1., 0., 0., 0.]},
+                  'support_surfaces': {'top': {'min_xy': [-.15, -.23], 'max_xy': [.15, .03], 'z_m': .15116}}}
+    config = config_fixture(tmp_path)
+    for asset_id in ('Side_Table_313_1', 'ArmChair_213_1'):
+        ref = AssetRef(SOURCE_ID, asset_id, REVISION)
+        plan = make_plan(ref, 'static_fixture_v1', parameters, record=provider.resolve(ref),
+                         config=config, runtime=runtime_fixture())
+        assert plan['ready_to_fetch'] == (asset_id == 'Side_Table_313_1'), plan['blocking_reasons']
+
+    ref = AssetRef(SOURCE_ID, 'Side_Table_313_1', REVISION)
+    parameters['static_proxy']['size_m'] = [4., 4., .02]
+    oversized = make_plan(ref, 'static_fixture_v1', parameters, record=provider.resolve(ref),
+                          config=config, runtime=runtime_fixture())
+    assert not oversized['ready_to_fetch']

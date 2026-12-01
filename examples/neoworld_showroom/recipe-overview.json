@@ -1,0 +1,382 @@
+{
+  "description": "Native PreviewSurface overview with upright visual-only furnishings",
+  "operations": [
+    {
+      "op": "add",
+      "id": "drawer",
+      "object": {
+        "kind": "asset",
+        "dynamic": true,
+        "position": [
+          -1.4,
+          0.0,
+          0.002
+        ],
+        "mechanism": {
+          "commands": [
+            {
+              "joint_id": "main",
+              "trigger": {
+                "type": "at_step",
+                "physics_step": 90
+              },
+              "target_position": 0.205,
+              "position_unit": "m",
+              "stiffness": 34.0,
+              "damping": 19.0,
+              "max_effort": 14.0
+            },
+            {
+              "joint_id": "main",
+              "trigger": {
+                "type": "at_step",
+                "physics_step": 325
+              },
+              "target_position": 0.007,
+              "position_unit": "m",
+              "stiffness": 34.0,
+              "damping": 19.0,
+              "max_effort": 14.0
+            }
+          ]
+        },
+        "asset_role": "drawer"
+      }
+    },
+    {
+      "op": "add",
+      "id": "payload",
+      "object": {
+        "size": [
+          0.032,
+          0.032,
+          0.032
+        ],
+        "position": [
+          -1.345,
+          -0.125,
+          0.048
+        ],
+        "mass_kg": 0.04,
+        "kind": "box",
+        "dynamic": true,
+        "collision": true,
+        "color": [
+          0.88,
+          0.26,
+          0.12
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "scissors",
+      "object": {
+        "kind": "asset",
+        "dynamic": true,
+        "position": [
+          0.0,
+          0.0,
+          0.403
+        ],
+        "mechanism": {
+          "commands": [
+            {
+              "joint_id": "main",
+              "trigger": {
+                "type": "at_step",
+                "physics_step": 40
+              },
+              "target_position": 0.75,
+              "position_unit": "rad",
+              "stiffness": 0.85,
+              "damping": 0.025,
+              "max_effort": 0.15
+            },
+            {
+              "joint_id": "main",
+              "trigger": {
+                "type": "at_step",
+                "physics_step": 215
+              },
+              "target_position": 0.045,
+              "position_unit": "rad",
+              "stiffness": 0.85,
+              "damping": 0.025,
+              "max_effort": 0.15
+            }
+          ]
+        },
+        "asset_role": "scissors"
+      }
+    },
+    {
+      "op": "add",
+      "id": "scissors_shelf",
+      "object": {
+        "kind": "box",
+        "size": [
+          1.7763093762067463,
+          1.7763093762067463,
+          0.025
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.3875
+        ],
+        "dynamic": false,
+        "collision": true,
+        "color": [
+          0.19,
+          0.23,
+          0.29
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "microwave",
+      "object": {
+        "kind": "asset",
+        "dynamic": true,
+        "position": [
+          1.45,
+          0.0,
+          0.003
+        ],
+        "mechanism": {
+          "commands": [
+            {
+              "joint_id": "joint0",
+              "trigger": {
+                "type": "at_step",
+                "physics_step": 0
+              },
+              "target_position": 0.67,
+              "position_unit": "rad",
+              "stiffness": 180.0,
+              "damping": 18.0,
+              "max_effort": 20.0
+            },
+            {
+              "joint_id": "joint1",
+              "trigger": {
+                "type": "at_step",
+                "physics_step": 0
+              },
+              "target_position": 0,
+              "position_unit": "rad",
+              "stiffness": 0.2,
+              "damping": 0.006,
+              "max_effort": 0.065
+            },
+            {
+              "joint_id": "joint1",
+              "trigger": {
+                "type": "at_step",
+                "physics_step": 265
+              },
+              "target_position": 0.67,
+              "position_unit": "rad",
+              "stiffness": 0.2,
+              "damping": 0.006,
+              "max_effort": 0.065
+            }
+          ]
+        },
+        "asset_role": "microwave"
+      }
+    },
+    {
+      "op": "add",
+      "id": "floor",
+      "object": {
+        "kind": "box",
+        "dynamic": false,
+        "collision": true,
+        "position": [
+          0,
+          0.5,
+          -0.0125
+        ],
+        "size": [
+          5.6,
+          4.7,
+          0.025
+        ],
+        "color": [
+          0.19,
+          0.23,
+          0.29
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "shelf_base",
+      "object": {
+        "kind": "box",
+        "dynamic": false,
+        "collision": false,
+        "position": [
+          0,
+          0,
+          0.1875
+        ],
+        "size": [
+          1.05,
+          0.95,
+          0.375
+        ],
+        "color": [
+          0.4,
+          0.29,
+          0.19
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "armchair",
+      "object": {
+        "kind": "asset",
+        "dynamic": false,
+        "position": [
+          -1.27,
+          1.48,
+          0.4877384999990882
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          0.0
+        ],
+        "asset_role": "armchair"
+      }
+    },
+    {
+      "op": "add",
+      "id": "side_table",
+      "object": {
+        "kind": "asset",
+        "dynamic": false,
+        "position": [
+          0.34,
+          1.42,
+          0.35613999999999996
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.7071067811865476,
+          0.0,
+          0.0
+        ],
+        "asset_role": "side_table"
+      }
+    },
+    {
+      "op": "set_observation",
+      "observation": {
+        "sample_interval_steps": 1,
+        "strict_start": true,
+        "record_contact_pairs": true
+      }
+    },
+    {
+      "op": "add",
+      "id": "sky",
+      "object": {
+        "kind": "light",
+        "light": {
+          "type": "dome"
+        },
+        "intensity": 370
+      }
+    },
+    {
+      "op": "add",
+      "id": "key",
+      "object": {
+        "kind": "light",
+        "light": {
+          "type": "sphere",
+          "radius_m": 0.85
+        },
+        "position": [
+          -2.2,
+          -2.7,
+          4.1
+        ],
+        "intensity": 3500
+      }
+    },
+    {
+      "op": "add",
+      "id": "fill",
+      "object": {
+        "kind": "light",
+        "light": {
+          "type": "sphere",
+          "radius_m": 0.7
+        },
+        "position": [
+          3.0,
+          0.2,
+          3.1
+        ],
+        "intensity": 1750
+      }
+    },
+    {
+      "op": "add",
+      "id": "overview",
+      "object": {
+        "kind": "camera",
+        "position": [
+          0.07,
+          -4.55,
+          2.56
+        ],
+        "orientation_wxyz": [
+          0.8441660432854464,
+          0.5360727250903696,
+          0.0016717282074369237,
+          0.0026325088374582026
+        ],
+        "record_fps": 15,
+        "camera": {
+          "resolution": [
+            960,
+            540
+          ],
+          "focal_length_mm": 47,
+          "horizontal_aperture_mm": 36,
+          "focus_distance_m": 5.314564892820483,
+          "clipping_range_m": [
+            0.008,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "op": "set_presentation",
+      "presentation": {
+        "profile": "preview",
+        "capture": {
+          "material_loading": "preview_surface",
+          "motion_blur": false,
+          "depth_of_field": false
+        },
+        "budget": {
+          "max_cameras": 1
+        },
+        "diagnostics": {
+          "keyframe_interval_s": 2.0
+        }
+      }
+    }
+  ]
+}

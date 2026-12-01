@@ -362,6 +362,213 @@
         "prismatic_sweep": "entire native joint-limit interval along transformed native axis",
         "not_proved": "future joint integrity, parent drift, collider penetration or dynamic stability"
       }
+    },
+    "neoworld_drawer_v1": {
+      "qualification_manifest": {
+        "source_ref": {
+          "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "source_id": "neoworld-10k",
+          "variant_id": null
+        },
+        "source_sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9",
+        "source_closure_sha256": "b009adc6a8cfcd36752c55832c5a2a31c025c40596bb7977872fb2f5a04fddf7",
+        "profile_id": "articulated_prop_v1",
+        "profile_version": 1,
+        "parameters": {
+          "ccd": false,
+          "collision_method": "preserve",
+          "dynamic_friction": 0.5,
+          "native_physics_repairs": {
+            "material_density_overrides": {},
+            "missing_masses_kg": {},
+            "neutralize_drives": {
+              "Joints/j0": 14.0
+            },
+            "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands."
+          },
+          "proxy_tolerance_m": 0.005,
+          "restitution": 0.05,
+          "scale_mode": "preserve",
+          "source_physics_policy": "repair_explicit",
+          "static_friction": 0.6
+        },
+        "target": {
+          "engine": "physx",
+          "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+          "platform": "linux-x86_64",
+          "usd_version": "0.25.11"
+        },
+        "toolchain": {
+          "backend": "openusd",
+          "version": "0.25.11"
+        },
+        "joint_map": {
+          "main": {
+            "relative_prim_path": "Native/Joints/j0",
+            "axis": "X",
+            "type": "prismatic",
+            "limits": [
+              0.0,
+              0.25999999046325684
+            ],
+            "local_pos0_m": [
+              0.25999999046325684,
+              -0.20000000298023224,
+              0.07150000333786011
+            ],
+            "local_pos1_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "local_rot0_wxyz": [
+              0.7071067690849304,
+              0.0,
+              0.0,
+              -0.7071067690849304
+            ],
+            "local_rot1_wxyz": [
+              0.7071067690849304,
+              0.0,
+              0.0,
+              -0.7071067690849304
+            ],
+            "parent_body_id": "link1",
+            "child_body_id": "link0"
+          }
+        },
+        "body_map": {
+          "link0": {
+            "relative_prim_path": "Native/drawer_link",
+            "collider_relative_prim_paths": [
+              "Native/drawer_link/Colliders/Hull_000",
+              "Native/drawer_link/Colliders/Hull_001",
+              "Native/drawer_link/Colliders/Hull_002",
+              "Native/drawer_link/Colliders/Hull_003",
+              "Native/drawer_link/Colliders/Hull_004",
+              "Native/drawer_link/Colliders/Hull_005",
+              "Native/drawer_link/Colliders/Hull_006",
+              "Native/drawer_link/Colliders/Hull_007",
+              "Native/drawer_link/Colliders/Hull_008",
+              "Native/drawer_link/Colliders/Hull_009",
+              "Native/drawer_link/Colliders/Hull_010",
+              "Native/drawer_link/Colliders/Hull_011",
+              "Native/drawer_link/Colliders/Hull_012",
+              "Native/drawer_link/Colliders/Hull_013",
+              "Native/drawer_link/Colliders/Hull_014",
+              "Native/drawer_link/Colliders/Hull_015",
+              "Native/drawer_link/Colliders/Hull_016",
+              "Native/drawer_link/Colliders/Hull_017",
+              "Native/drawer_link/Colliders/Hull_018",
+              "Native/drawer_link/Colliders/Hull_019"
+            ]
+          },
+          "link1": {
+            "relative_prim_path": "Native/fixed_housing",
+            "collider_relative_prim_paths": [
+              "Native/fixed_housing/Colliders/Hull_000",
+              "Native/fixed_housing/Colliders/Hull_001",
+              "Native/fixed_housing/Colliders/Hull_002",
+              "Native/fixed_housing/Colliders/Hull_003",
+              "Native/fixed_housing/Colliders/Hull_004",
+              "Native/fixed_housing/Colliders/Hull_005",
+              "Native/fixed_housing/Colliders/Hull_006",
+              "Native/fixed_housing/Colliders/Hull_007",
+              "Native/fixed_housing/Colliders/Hull_008",
+              "Native/fixed_housing/Colliders/Hull_009",
+              "Native/fixed_housing/Colliders/Hull_010",
+              "Native/fixed_housing/Colliders/Hull_011",
+              "Native/fixed_housing/Colliders/Hull_012",
+              "Native/fixed_housing/Colliders/Hull_013",
+              "Native/fixed_housing/Colliders/Hull_014",
+              "Native/fixed_housing/Colliders/Hull_015",
+              "Native/fixed_housing/Colliders/Hull_016",
+              "Native/fixed_housing/Colliders/Hull_017",
+              "Native/fixed_housing/Colliders/Hull_018",
+              "Native/fixed_housing/Colliders/Hull_019"
+            ]
+          }
+        }
+      },
+      "motions": [
+        {
+          "joint_id": "main",
+          "kind": "prismatic",
+          "limits": [
+            0.0,
+            0.25999999046325684
+          ],
+          "axis_owner": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "pivot_owner_m": null,
+          "parent_transform_owner": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.25999999046325684,
+              0.0,
+              0.007000000216066837,
+              1.0
+            ]
+          ],
+          "initial_child_bounds_owner_m": {
+            "min": [
+              -0.24000999463558198,
+              -0.20500999821186067,
+              0.01798999922513962
+            ],
+            "max": [
+              0.24000999463558198,
+              0.16001001132488252,
+              0.14001000059604646
+            ]
+          }
+        }
+      ],
+      "payload_region": {
+        "joint_id": "main",
+        "child_origin_owner_m": [
+          0.0,
+          -0.20000000298023224,
+          0.07850000262260437
+        ],
+        "bounds_child_m": {
+          "min": [
+            -0.12,
+            0.025,
+            -0.069
+          ],
+          "max": [
+            0.14,
+            0.24,
+            0.004
+          ]
+        }
+      },
+      "method": {
+        "prismatic_sweep": "Full native slide range from the measured closed pose.",
+        "payload_region": "Conservative measured region above the front drawer-floor collider. One loose box was checked in the frozen trial."
+      }
     }
   }
 }

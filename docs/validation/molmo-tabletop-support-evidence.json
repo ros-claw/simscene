@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "scope": "A camera-free Isaac Sim comparison of one prepared MolmoSpaces THOR tabletop region with its visual-only counterpart. Both scenes omit the floor.",
+  "source_ref": {
+    "source_id": "molmospaces-thor",
+    "asset_id": "Side_Table_313_1",
+    "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+    "variant_id": null
+  },
+  "original_usda_sha256": "ea8820acab4567c946fe4d35485fee09991adc401868a982860fa2db62dd5d73",
+  "source_manifest_sha256": "3bed1a8e204446abe690d6a02b47cdbe6174ba77e9d6500f7935e286dbfcd30e",
+  "license": {
+    "identifier": "CC-BY-4.0",
+    "attribution": "Allen Institute for AI (Ai2)"
+  },
+  "preparation": {
+    "positive_profile": "static_fixture_v1",
+    "control_profile": "visual_prop_v1",
+    "positive_job_id": "prep-8069a84e45a841ea8ab4849aab5d3152",
+    "positive_manifest_sha256": "817ff876ab3989de9fcf0ec66db149044f2bc8a96e9d002572d593a3a8ce8b97",
+    "support_local_m": {
+      "min_xy": [
+        -0.15,
+        -0.23
+      ],
+      "max_xy": [
+        0.15,
+        0.03
+      ],
+      "z_m": 0.15116
+    },
+    "support_world_z_m": 0.30516,
+    "static_box_proxy_local": {
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "position_m": [
+        0.0,
+        -0.1,
+        0.14116
+      ],
+      "size_m": [
+        0.34,
+        0.28,
+        0.02
+      ]
+    },
+    "mesh_coverage": {
+      "coverage_limit": "sampled coverage does not certify continuous surface or dynamic stability",
+      "max_height_error_m": 1.7547607533696663e-09,
+      "method": "5x5 horizontal triangle coverage probes per named region",
+      "probes": 25,
+      "proxy_height_error_m": 1.9081958235744878e-17
+    },
+    "wider_region_rejected": {
+      "state": "failed",
+      "error": "support top lacks measured horizontal mesh coverage at (-0.19,0.19)"
+    }
+  },
+  "payload": {
+    "kind": "independent rigid primitive box",
+    "size_m": [
+      0.04,
+      0.04,
+      0.04
+    ],
+    "mass_kg": 0.05,
+    "initial_center_m": [
+      0.0,
+      -0.1,
+      0.51
+    ]
+  },
+  "primary_free_fall_pair": {
+    "passed": true,
+    "case_sha256": "0d5155d5ca8969da8900d21c1a51172e9cad1c8fdab5c51a04e5d5e88f99ff49",
+    "checker_sha256": "aa337a8f522fcc8796aa2795d25b5cf7c0d5ee79fe31c9bf6cb2ac22dcf08937",
+    "detailed_receipt_sha256": "33597b2bcd05ff22e85a63c4220070daba6aebd6d0dfe40cca3fc2758f1010cf",
+    "worker_code_tree_sha256": "bae90ee24278fffe0030660f0fa4d2e43de122d2e86e8fff0d736e8834cda0aa",
+    "runtime": {
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "physics_device": "cpu",
+      "physics_dt_s": 0.016666666666666666
+    },
+    "seed": 2713,
+    "physics_steps_per_run": 150,
+    "observations_per_run_including_step_zero": 151,
+    "simulation_duration_s": 2.5,
+    "positive_terminal_test_window_s": 2.0,
+    "pair_checks": {
+      "distinct_run_and_evidence": true,
+      "same_case": true,
+      "same_worker_package_and_runtime": true,
+      "only_table_preparation_binding_changed": true,
+      "same_table_source_visual_and_authored_pose": true,
+      "same_readback_start": true,
+      "same_measured_prefall_trajectory": true,
+      "control_passes_below_positive_plane": true,
+      "different_contact_and_terminal_behavior": true
+    },
+    "positive": {
+      "run_id": "b5c30fd8803e4671895f9d2653b4b49d",
+      "result_sha256": "643e4c7fde7c90cb67430cb7d3b3491eb273521838a1064c36927e016f884e41",
+      "run_lock_sha256": "fb02caee5ddece025cc6ad17141a933985cf3ad46711bf502b1f2e78e02ee4f8",
+      "evidence_lock_sha256": "7d0c1086156907835ca1bd2bfb48e2c12daa54353fc4c3969af24f2ef435a873",
+      "spec_sha256": "e2428bd71bda5a7728c092fb2aac12782e2981eae59005e64db2d861bd2caafc",
+      "prepared_manifest_sha256": "817ff876ab3989de9fcf0ec66db149044f2bc8a96e9d002572d593a3a8ce8b97",
+      "visual_layer_sha256": "32d9aa19f5e580aebe61e2b493226966715dd262b1fe1447ec9b9386c2611155",
+      "visual_content_sha256": "84a54603cd9d3d6459b08218267f3b7e973a78051562490e3140fca03203afe4",
+      "checks": {
+        "input_lock": true,
+        "saved_evidence_lock": true,
+        "same_frozen_case": true,
+        "exact_physics_steps_and_timeline": true,
+        "cpu_physics": true,
+        "frozen_seed": true,
+        "no_camera_or_controller": true,
+        "complete_native_samples": true,
+        "complete_contact_points": true,
+        "matching_payload_spec": true,
+        "one_reset_and_actual_initial_pose": true,
+        "matching_table_source": true,
+        "positive_manifest_matches": true,
+        "table_proxy_matches_treatment": true,
+        "only_expected_scene_colliders": true,
+        "measurable_gravity_drop": true,
+        "measurable_free_fall_before_first_contact": true,
+        "direct_expected_contact_only": true,
+        "callback_counts_and_steps_reconcile": true,
+        "callback_minimum_separation_within_limit": true,
+        "terminal_full_bounds_contained": true,
+        "terminal_bottom_at_expected_face": true,
+        "terminal_two_second_settling": true
+      },
+      "initial_center_m": [
+        0.0,
+        -0.10000000149011612,
+        0.5099999904632568
+      ],
+      "terminal_center_m": [
+        4.902148020846653e-07,
+        -0.09999805688858032,
+        0.32515978813171387
+      ],
+      "terminal_bounds_m": {
+        "min": [
+          -0.01999950933816308,
+          -0.11999805644154549,
+          0.3051597885787487
+        ],
+        "max": [
+          0.02000048976776725,
+          -0.07999805733561516,
+          0.34515978768467903
+        ]
+      },
+      "minimum_callback_separation_m": -2.348795533180237e-06,
+      "matching_callback_records": 13,
+      "other_callback_records": 0,
+      "first_nonpositive_separation": {
+        "step": 13,
+        "last_step": 13,
+        "other_actor": "/World/table/Asset/Proxy",
+        "other_collider": "/World/table/Asset/Proxy",
+        "observation_step": 14,
+        "callbacks": 1,
+        "minimum_separation_m": -1.601874828338623e-07
+      },
+      "first_contact": {
+        "step": 11,
+        "last_step": 11,
+        "other_actor": "/World/table/Asset/Proxy",
+        "other_collider": "/World/table/Asset/Proxy",
+        "observation_step": 12,
+        "callbacks": 1,
+        "minimum_separation_m": 0.00498996302485466
+      },
+      "drop_before_first_contact_m": 0.14987504482269287,
+      "drop_m": 0.18484020233154297,
+      "max_terminal_linear_m_s": 0.0,
+      "max_terminal_angular_rad_s": 0.0,
+      "crossing_step_full_cube_below_tabletop": null,
+      "terminal_vertical_velocity_m_s": 0.0,
+      "max_horizontal_drift_m": 2.2867287207214818e-05,
+      "stage_enabled_colliders": [
+        "/World/table/Asset/Proxy",
+        "/World/payload"
+      ]
+    },
+    "control": {
+      "run_id": "efc52cc005a44c4ab61476b4548912eb",
+      "result_sha256": "8c4083db50b69f31ca9cbaca8f528be6c309eba7a62b9e61600f42f94241251f",
+      "run_lock_sha256": "d97f5860a5d0563905994947daab8f00c852447b55f1fa2228b314f0fa655ce5",
+      "evidence_lock_sha256": "af44a7f6c9f0db5403780680697b02dd29f22c8e31f53e12f0f010eedde4669e",
+      "spec_sha256": "baf24f3bc8eb929ca89cd3545ad3c80d34b76c3f283fb25e1096f5d69daec5a0",
+      "prepared_manifest_sha256": "2721d245ceb2e18f284696d40daa1f68e13f57aeabd2d507df969e01a74067d6",
+      "visual_layer_sha256": "be486c8b7cb094bd52a84541551fd0b81a84ee08c769cff4cf03bd418ce1bc4b",
+      "visual_content_sha256": "84a54603cd9d3d6459b08218267f3b7e973a78051562490e3140fca03203afe4",
+      "checks": {
+        "input_lock": true,
+        "saved_evidence_lock": true,
+        "same_frozen_case": true,
+        "exact_physics_steps_and_timeline": true,
+        "cpu_physics": true,
+        "frozen_seed": true,
+        "no_camera_or_controller": true,
+        "complete_native_samples": true,
+        "complete_contact_points": true,
+        "matching_payload_spec": true,
+        "one_reset_and_actual_initial_pose": true,
+        "matching_table_source": true,
+        "positive_manifest_matches": true,
+        "table_proxy_matches_treatment": true,
+        "only_expected_scene_colliders": true,
+        "measurable_gravity_drop": true,
+        "no_contact_callbacks": true,
+        "full_cube_crosses_tabletop_plane": true,
+        "continues_downward_for_every_step": true,
+        "reaches_bounded_free_fall_depth_and_speed": true,
+        "only_vertical_motion": true
+      },
+      "initial_center_m": [
+        0.0,
+        -0.10000000149011612,
+        0.5099999904632568
+      ],
+      "terminal_center_m": [
+        0.0,
+        -0.10000000149011612,
+        -30.350608825683594
+      ],
+      "terminal_bounds_m": {
+        "min": [
+          -0.019999999552965164,
+          -0.12000000104308128,
+          -30.37060882523656
+        ],
+        "max": [
+          0.019999999552965164,
+          -0.08000000193715096,
+          -30.33060882613063
+        ]
+      },
+      "minimum_callback_separation_m": null,
+      "matching_callback_records": 0,
+      "other_callback_records": 0,
+      "first_nonpositive_separation": null,
+      "first_contact": null,
+      "drop_before_first_contact_m": 0.0,
+      "drop_m": 30.86060881614685,
+      "max_terminal_linear_m_s": 24.524980545043945,
+      "max_terminal_angular_rad_s": 0.0,
+      "crossing_step_full_cube_below_tabletop": 13,
+      "terminal_vertical_velocity_m_s": -24.524980545043945,
+      "max_horizontal_drift_m": 0.0,
+      "stage_enabled_colliders": [
+        "/World/payload"
+      ]
+    }
+  },
+  "earlier_matched_floor_catch_comparisons": {
+    "scope": "Both floor-catch comparisons passed the tabletop treatment and evidence checks. Both failed their additional frozen separation limit at the control floor impact.",
+    "comparisons": [
+      {
+        "payload_ccd_authored": false,
+        "frozen_case_sha256": "e151b1c304b4fe3c0f17560e0d80aeacf1b32d1f8a78ef6c7bbb81551405152a",
+        "checker_receipt_sha256": "8e3d8ba6b4daae3294cd6b1a8a5083c1f23cf7565d7b1a7f5e0c9c6c4277e044",
+        "fully_passed": false,
+        "fixture_proxy_trial_passed": true,
+        "control_other_contact_count": 0,
+        "control_floor_contact_minimum_separation_m": -0.02775014191865921,
+        "control_floor_limit_m": -0.004,
+        "control_floor_limit_met": false,
+        "positive_run_id": "23d2564970fb45b194dc576a3be3efc8",
+        "control_run_id": "863db6eda4614669941c18f1607a1fd4",
+        "control_terminal_center_z_m": 0.019999997690320015
+      },
+      {
+        "payload_ccd_authored": true,
+        "frozen_case_sha256": "a1bbb3c20f7a9060a381e2de9b3a9020f0f36ab755acb0346d49fce4e173b71d",
+        "checker_receipt_sha256": "84e9e02104712f8a25c96f766bfd4ed15887072a28b0b770db4d867183a1ae84",
+        "fully_passed": false,
+        "fixture_proxy_trial_passed": true,
+        "control_other_contact_count": 0,
+        "control_floor_contact_minimum_separation_m": -0.02775014191865921,
+        "control_floor_limit_m": -0.004,
+        "control_floor_limit_met": false,
+        "positive_run_id": "cd0e5b6b99ae4b9bafa9a45bf4a34902",
+        "control_run_id": "c76d772ff7344749b58d1a69fb4a7a9f",
+        "control_terminal_center_z_m": 0.019999997690320015
+      }
+    ]
+  },
+  "limits": "The result applies to this imported visual model, measured rectangular region, explicitly authored box proxy and independent cube. Callback separation describes the observed PhysX contact points."
+}

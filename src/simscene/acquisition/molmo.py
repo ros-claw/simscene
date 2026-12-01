@@ -126,13 +126,37 @@ def estimate_source_sizes(record, asset_cache_directory):
     return _source_sizes(lock, json.dumps(lock, ensure_ascii=False, indent=2).encode())
 
 
+
+_TABLETOP_GEOMETRY = {
+    'static_proxy': {
+        'size_m': [.34, .28, .02],
+        'position_m': [0., -.1, .14116],
+        'orientation_wxyz': [1., 0., 0., 0.],
+    },
+    'support_surfaces': {
+        'top': {'min_xy': [-.15, -.23], 'max_xy': [.15, .03], 'z_m': .15116},
+    },
+    'proxy_tolerance_m': .003,
+}
+
+
+def supports_preparation(asset_id, profile_id, parameters):
+    """Admit visual roles and the selected measured tabletop proxy."""
+    if parameters.get('source_physics_policy') != 'replace_visual_only':
+        return False
+    return (profile_id == 'visual_prop_v1' or
+            (asset_id == 'Side_Table_313_1' and profile_id == 'static_fixture_v1'
+             and parameters.get('collision_method') == 'box_proxy'
+             and parameters.get('scale_mode', 'preserve') == 'preserve'
+             and all(parameters.get(key) == value for key, value in _TABLETOP_GEOMETRY.items())))
+
 def acquire_molmo(descriptor, ref, limits, config, source_record, license_info, provenance,
                   profile_id, parameters, job_directory=None):
     record = validate_descriptor(descriptor, ref)
     if source_record != record.to_dict() or license_info != record.license or provenance != record.provenance:
         raise ValueError('MolmoSpaces THOR record or license differs from its curated source')
-    if profile_id != 'visual_prop_v1' or parameters.get('source_physics_policy') != 'replace_visual_only':
-        raise ValueError('physics_profile_unsupported: MolmoSpaces THOR requires visual-only replacement')
+    if not supports_preparation(ref.asset_id, profile_id, parameters):
+        raise ValueError('physics_profile_unsupported: MolmoSpaces THOR admits visual roles and a measured Side_Table_313_1 tabletop proxy')
     budget = current_budget() or TransferBudget(limits['download_bytes'], limits['unpacked_bytes'], limits['staging_bytes'])
     directory = Path(config['asset_cache_directory']).expanduser().resolve()
     capacity = config['asset_cache_capacity_bytes']

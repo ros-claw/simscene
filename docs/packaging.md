@@ -1,22 +1,78 @@
 # Plugin packages
 
+## Install the pinned source
+
+Use Git and Python 3.10 or later with venv and pip. The commands below install
+the catalog expansion from [one source commit](https://github.com/ros-claw/simscene/commit/9199ed91b7f6c52a07997542868546acd3e1b0d3)
+into a fresh virtual environment and keep its catalog, config, and caches in a
+new directory. The `amara` extra supplies the Parquet reader.
+
+```sh
+WORK="$(mktemp -d)"
+cd "$WORK"
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'rosclaw-simscene[amara] @ git+https://github.com/ros-claw/simscene.git@9199ed91b7f6c52a07997542868546acd3e1b0d3'
+
+export XDG_CONFIG_HOME="$WORK/config"
+export SIMSCENE_HOME="$WORK/state"
+export SIMSCENE_CACHE="$WORK/source-cache"
+export SIMSCENE_V2_CONFIG="$WORK/v2.json"
+export SIMSCENE_CATALOG_DIRECTORY="$WORK/index"
+
+simscene catalog validate
+simscene catalog search 'side table chair book' --source molmospaces-thor --limit 4
+simscene catalog refresh neoworld-10k
+simscene catalog search 'microwave oven' --source neoworld-10k --limit 4
+simscene catalog refresh amara-spatial-10k
+simscene catalog search 'wooden study desk lamp' --source amara-spatial-10k --limit 5
+simscene catalog search 'eket' --source artvip --limit 4
+```
+
+MolmoSpaces THOR searches the packaged eight-object projection. The other
+refreshes retrieve public metadata and report 1,324 NeoWorld entries and
+10,071 Amara entries at this revision. The ArtVIP query reads the registered
+object trees. The Amara results are search-only.
+This smoke test requires internet access to install dependencies and refresh
+indexes. It runs without Isaac Sim, a GPU, or a model cache.
+
+## Install the published preview
+
 The [v0.2.0-dev.2 preview](https://github.com/ros-claw/simscene/releases/tag/v0.2.0-dev.2) provides
 the Python wheel `0.2.0.dev2`, a Linux x86_64/Python 3.10 client bundle,
-checksums, and build provenance. The builder maps the Python development
-suffix to plugin version `0.2.0-dev.2`. Use a matching Python for the bundle.
+checksums, and build provenance from
+[its tagged source](https://github.com/ros-claw/simscene/tree/v0.2.0-dev.2).
+The builder maps the Python development suffix to plugin version `0.2.0-dev.2`.
+Use a matching Python for the bundle.
 Compatible platforms can install the wheel or build their own bundle.
 Models and SDKs are acquired separately.
 
 For an end-to-end install from the download bundle, follow
-[the GSO first delivery](../examples/first_delivery/README.md). It uses
-a fresh cache and a pinned simulation profile. Read its release qualification
-record on the download page.
+[the tagged GSO first delivery guide](https://github.com/ros-claw/simscene/blob/v0.2.0-dev.2/examples/first_delivery/README.md).
+It uses a fresh cache and a pinned simulation profile documented in the
+[dev.2 qualification record](https://github.com/ros-claw/simscene/releases/download/v0.2.0-dev.2/release-qualification.json).
+The expanded registry above belongs to the pinned source installation.
+
+To install the dev.2 wheel from the release downloads, use an empty
+environment.
+
+```sh
+python3 -m venv /absolute/path/to/new-venv
+/absolute/path/to/new-venv/bin/python -m pip install /absolute/path/to/downloads/rosclaw_simscene-0.2.0.dev2-py3-none-any.whl
+```
+
+The wheel installs base Python dependencies. Install compatible host USD
+bindings for USD inspection and export. The base metadata catalog and
+package resources are available before configuring optional GLB decoding,
+generation, or Isaac Sim.
 
 The [v0.2.0-dev.1 notes](releases/v0.2.0-dev.1.md) describe the earlier
 relocation template and two authenticated Codex tasks. That release's
 [qualification record](../examples/catalog_benchmark/results/release-qualification.json)
 covers native video and physical checks, and real GLB preparation followed by a
 separate physical run.
+
+## Build and relocate client packages
 
 The builder preserves three layouts: portable Agent Plugins, Claude Code, and a
 DeepSeek Harness overlay. Each includes the wheel's Python code, catalog source
@@ -52,19 +108,6 @@ build record, and compare the wheel digest with the actual wheel. Two builds
 with the same version string can contain different code. Isaac, layout and
 optional generator environments are distinct runtimes and need their own
 identity checks.
-
-A wheel can also be installed using ordinary pip:
-
-```sh
-python3 -m venv /absolute/path/to/new-venv
-/absolute/path/to/new-venv/bin/python -m pip install /absolute/path/to/new-dist/wheels/rosclaw_simscene-0.2.0.dev2-py3-none-any.whl
-```
-
-That installs the base Python dependencies. It does not install Isaac or optional
-backends. Compatible host USD bindings are required for USD inspection/export.
-Base catalog metadata and package resources remain usable when the optional GLB
-decoder and generator runtimes are unavailable; operations requiring them return
-explicit dependency/runtime errors. These packaging checks do not start a simulator.
 
 To copy portable files and matching skills into a new project installation:
 

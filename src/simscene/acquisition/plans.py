@@ -98,7 +98,7 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
             blocking.append({'code':'physics_profile_unsupported','detail':'selected HTTP files currently prepare only HDRI environment_v1; material maps have no geometry/physics role'})
     elif descriptor.get('kind') == 'hf_molmo_archive':
         from ..catalog.registry import load_registry
-        from .molmo import estimate_source_sizes, validate_descriptor
+        from .molmo import estimate_source_sizes, supports_preparation, validate_descriptor
         source = load_registry(config.get('registry_path')).get(ref.source_id)
         if source.adapter != 'molmo' or source.state not in {'audited', 'enabled'}:
             blocking.append({'code': 'source_unavailable', 'detail': 'MolmoSpaces THOR is not admitted'})
@@ -114,9 +114,9 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
                 blocking.append({'code': 'budget_exceeded', 'detail': 'selected MolmoSpaces closure exceeds cache capacity or minimum staging budget'})
         except ValueError as error:
             blocking.append({'code': 'verification_failed', 'detail': str(error)})
-        if profile_id != 'visual_prop_v1' or (normalized or {}).get('source_physics_policy') != 'replace_visual_only':
+        if not supports_preparation(ref.asset_id, profile_id, normalized or {}):
             blocking.append({'code': 'physics_profile_unsupported',
-                             'detail': 'MolmoSpaces THOR currently admits visual_prop_v1 with replace_visual_only.'})
+                             'detail': 'MolmoSpaces THOR admits visual roles and a measured Side_Table_313_1 tabletop proxy.'})
     elif availability.get('status') == 'metadata_only':
         blocking.append({'code': 'source_unavailable',
                          'detail': 'Catalog metadata only. A bounded single-asset download is unavailable.'})

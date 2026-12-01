@@ -142,3 +142,28 @@ def test_wrong_primitive_support_height_or_extent_fails_before_sampling(surface,
     monkeypatch.setattr(layout_synthesis, '_run_backend', no_backend)
     with pytest.raises(SceneError, match='support.*(height|extent)'):
         layout_synthesis.plan_layout(scene, ['part'], 'table', support_surface='top')
+
+
+def test_neoworld_slide_has_measured_payload_volume_and_keeps_cargo_separate(monkeypatch):
+    mod = implementation()
+    profile = mod.load_profile('neoworld_drawer_v1')
+    monkeypatch.setattr('simscene.physics_binding.validate_asset_binding',
+                        lambda *a, **k: profile['qualification_manifest'])
+    monkeypatch.setattr(mod, '_inspect_prepared_geometry', lambda *a: None)
+    scene = {'revision': 2, 'objects': {
+        'drawer': {'kind': 'asset', 'dynamic': True, 'position': [0., 0., .002],
+                   'asset_path': '/prepared/main.usda', 'asset_binding': {'placeholder': True}},
+        'payload': {'kind': 'box', 'size': [.032] * 3, 'position': [.055, -.125, .048],
+                    'dynamic': True, 'collision': True},
+        'obstacle': {'kind': 'box', 'size': [.07] * 3, 'position': [0., -.42, .065]},
+    }}
+    report = mod.check_motion_clearance(scene, 'drawer', 'neoworld_drawer_v1',
+                                        ['obstacle'], .0, payload_id='payload')
+    assert report['payload_fit']['status'] == 'fits'
+    assert report['status'] == 'conflict'
+    assert report['conflicts'][0]['object_id'] == 'obstacle'
+    scene['objects']['payload']['size'][2] = .2
+    report = mod.check_motion_clearance(scene, 'drawer', 'neoworld_drawer_v1',
+                                        [], .0, payload_id='payload')
+    assert report['payload_fit']['status'] == 'does_not_fit'
+    assert report['physics_tested'] is False
