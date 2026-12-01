@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "source_id": "molmospaces-thor",
+  "repository": "allenai/molmospaces",
+  "revision": "5f802a46816ffc3520e59b5ef49fa8dafee8eeca",
+  "isaac_data_version": "20260128",
+  "pinned_archive_index_sha256": "0d82396aacea6713e5645de54262d3b7e665870cb58fce40fcf9c5117772dbe8",
+  "scope": "Eight exact public HTTP 206 ranges and selected stock USDA roots. OpenUSD 0.26.5 static preparation and dependency inspection. Collision and joints in the original snapshots are inventoried. Prepared output is a visual role without an applied dynamic or support profile.",
+  "total_archive_download_bytes": 19361138,
+  "samples": [
+    {
+      "asset_id": "Side_Table_313_1",
+      "root_hash": "ea8820acab4567c946fe4d35485fee09991adc401868a982860fa2db62dd5d73",
+      "bounds_m": [
+        0.6416900157928467,
+        0.7100399732589722,
+        0.30723001062870026
+      ],
+      "physics_source_colliders": 5,
+      "source_joints": 0,
+      "local_assets": 0,
+      "source_materials": 1,
+      "archive": {
+        "name": "thor_Side_Table_313_1.tar.zst",
+        "offset": 992807936,
+        "size": 11681,
+        "inflated_size": 122880,
+        "sha256": "10135a12695d3801a589e4e7d356043757502cb2e69ce7f6bf2f905ab8dc18c7",
+        "object_count": 1
+      },
+      "selected_closure_bytes": 24700,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "3bed1a8e204446abe690d6a02b47cdbe6174ba77e9d6500f7935e286dbfcd30e",
+      "warm_download_bytes": 0
+    },
+    {
+      "asset_id": "Tabletop_Decor_1_1",
+      "root_hash": "ca0bbb953fe2fd6fc2b73f37ed884074de81e183dde26e99daa0ea583cfd59e9",
+      "bounds_m": [
+        0.3967745900154114,
+        0.13263846968766302,
+        0.2770475000143051
+      ],
+      "physics_source_colliders": 21,
+      "source_joints": 0,
+      "local_assets": 0,
+      "source_materials": 1,
+      "archive": {
+        "name": "thor_Tabletop_Decor_1_1.tar.zst",
+        "offset": 1032168960,
+        "size": 42243,
+        "inflated_size": 378880,
+        "sha256": "e926301ed67cf9b2cfd9ff76a9ce7b62a4975a7b87daa178700792fd7151e35f",
+        "object_count": 1
+      },
+      "selected_closure_bytes": 92153,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "e13d35d87413755bcb08bdd302c8d762d7edbff7762da0f2bca592323766c37b",
+      "warm_download_bytes": 0
+    },
+    {
+      "asset_id": "ArmChair_213_1",
+      "root_hash": "2d8885f818526cace48e763ecd9e04d919da60eee15620e798e9c38e98436749",
+      "bounds_m": [
+        1.0814404487609863,
+        0.9639992826414527,
+        0.725349098443985
+      ],
+      "physics_source_colliders": 13,
+      "source_joints": 0,
+      "local_assets": 1,
+      "source_materials": 1,
+      "archive": {
+        "name": "thor_ArmChair_21.tar.zst",
+        "offset": 6478848,
+        "size": 112676,
+        "inflated_size": 983040,
+        "sha256": "a1099dff033a657415e44e8c7842f1955f8c0d25a154d7278e9bbcdb17b96e68",
+        "object_count": 2
+      },
+      "selected_closure_bytes": 185363,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "4702f313ab7815d9f3ca9c146a65fb1fccb6eb10a827368804a9b22d37564c3e",
+      "warm_download_bytes": 0
+    },
+    {
+      "asset_id": "Mug_1",
+      "root_hash": "a480bf94f73d80af3898a443d97791b226f3ab2114b2e919b4de9064d34a5ea9",
+      "bounds_m": [
+        0.1256745643913746,
+        0.10277421282363886,
+        0.10009264200925827
+      ],
+      "physics_source_colliders": 10,
+      "source_joints": 0,
+      "local_assets": 0,
+      "source_materials": 2,
+      "archive": {
+        "name": "thor_Mug.tar.zst",
+        "offset": 832083968,
+        "size": 279131,
+        "inflated_size": 2416640,
+        "sha256": "93b4db780b4ae8dbaa1b2a3c7dcf5e8cc79f6f4eb91979b5ca4b9b5fcf04c087",
+        "object_count": 3
+      },
+      "selected_closure_bytes": 158654,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "7ca607cd250125bd2e825d465a960e5978314767bbfee60332ace499e3c4953d",
+      "warm_download_bytes": 0
+    },
+    {
+      "asset_id": "Vase_Decorative_1",
+      "root_hash": "b677fcea25c3f56b78e876746ccb05a75b20656f4381ecc86aaaa08d98dbc7ec",
+      "bounds_m": [
+        0.14702078700065613,
+        0.2905029058456421,
+        0.14702077955007553
+      ],
+      "physics_source_colliders": 25,
+      "source_joints": 0,
+      "local_assets": 0,
+      "source_materials": 1,
+      "archive": {
+        "name": "thor_Vase.tar.zst",
+        "offset": 1060494848,
+        "size": 336992,
+        "inflated_size": 11806720,
+        "sha256": "74cfcbbf725c9c6ca6b5610dfcf7f6a7173087b3fa834a781e21c8fdc23a7c08",
+        "object_count": 19
+      },
+      "selected_closure_bytes": 140521,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "ca5a04ceb40c6e50e0a45af3793727260cb213c0fc7f1b27462759c573107bec",
+      "warm_download_bytes": 0
+    },
+    {
+      "asset_id": "Footstool_1_1_1",
+      "root_hash": "43f45210994891385af7b981150e35fe815003215bd07762c974a264abf58f37",
+      "bounds_m": [
+        0.27647289633750916,
+        0.30927481851540506,
+        0.27656130492687225
+      ],
+      "physics_source_colliders": 1,
+      "source_joints": 0,
+      "local_assets": 1,
+      "source_materials": 2,
+      "archive": {
+        "name": "thor_Footstool.tar.zst",
+        "offset": 685223424,
+        "size": 442013,
+        "inflated_size": 3655680,
+        "sha256": "bdc3fbb85952a965a76a669a0366dad4fc4f6fd911d0c9ca70780a1de721e6af",
+        "object_count": 7
+      },
+      "selected_closure_bytes": 110890,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "8623fb61e65c13b5945bfc00fa8186820a3e9f861a2dae21c5c8477c47b7b5a0",
+      "warm_download_bytes": 0
+    },
+    {
+      "asset_id": "Stool_1_1",
+      "root_hash": "dd5c1116278dbde28bdf602af7fdcf2919c0ef1214e8420c84308d7528990b87",
+      "bounds_m": [
+        0.31007999181747437,
+        0.7539669135585427,
+        0.31008000671863556
+      ],
+      "physics_source_colliders": 14,
+      "source_joints": 0,
+      "local_assets": 0,
+      "source_materials": 1,
+      "archive": {
+        "name": "thor_Stool.tar.zst",
+        "offset": 1030653952,
+        "size": 444705,
+        "inflated_size": 5949440,
+        "sha256": "f84c99c9913371235b6260c941645459a9eabc8cd61f3f64da409431aab554f2",
+        "object_count": 10
+      },
+      "selected_closure_bytes": 99117,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "832f2ff2681fc491dc844e0614e737a31977499af2d816e10335c5da767c9b34",
+      "warm_download_bytes": 0
+    },
+    {
+      "asset_id": "Book_14",
+      "root_hash": "dcbc2755ce03da731171f8aef23b5f54c28abe00a31c018a7ba264419f971210",
+      "bounds_m": [
+        0.14666085812398233,
+        0.01409344931534481,
+        0.18781554698944092
+      ],
+      "physics_source_colliders": 10,
+      "source_joints": 2,
+      "local_assets": 3,
+      "source_materials": 3,
+      "archive": {
+        "name": "thor_Book_14.tar.zst",
+        "offset": 136762880,
+        "size": 17691697,
+        "inflated_size": 17971200,
+        "sha256": "569f20f682e114fbdaca4fac6136b1802fb854d2b33260640bb2f06a733ae705",
+        "object_count": 1
+      },
+      "selected_closure_bytes": 5962630,
+      "prepared_role": "visual_prop_v1",
+      "dependency_check": "two package-local USD layers, no unresolved assets",
+      "source_manifest_sha256": "6172511fcfdebd92849a56098c7ff586dc828f418add4f45f86c66988711311e",
+      "warm_download_bytes": 0
+    }
+  ],
+  "source_acquisition": {
+    "catalog_refresh_network_metadata_bytes": 0,
+    "catalog_projection_bytes": 4704,
+    "source_plan_runtime_target": {
+      "engine": "physx",
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "usd_version": "0.25.11",
+      "platform": "linux-x86_64"
+    },
+    "all_warm_acquisitions_downloaded_zero_bytes": true
+  },
+  "durable_isaac_preparation": {
+    "asset_id": "ArmChair_213_1",
+    "job_id": "prep-a88e6051b7f8473884fcaf990e3b20a4",
+    "profile": "visual_prop_v1",
+    "manifest_sha256": "a16820ed07445ee5bdb635434d3b599f70bd06d0b2797c4f025edb144c2a8f68",
+    "source_manifest_sha256": "4702f313ab7815d9f3ca9c146a65fb1fccb6eb10a827368804a9b22d37564c3e",
+    "target": {
+      "engine": "physx",
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "platform": "linux-x86_64",
+      "usd_version": "0.25.11"
+    },
+    "warm_download_bytes": 0,
+    "prepared_cache_hit": false,
+    "bounds_m": [
+      1.0814404487609863,
+      0.9639992826414527,
+      0.725349098443985
+    ],
+    "scope": "Durable MCP preparation and a verified visual package with attribution and local texture. Zero physics steps."
+  }
+}

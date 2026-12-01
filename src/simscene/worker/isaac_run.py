@@ -28,7 +28,12 @@ if args.seed is not None:
     random.seed(args.seed);np.random.seed(args.seed)
 startup_spec=json.load(open(args.spec)) if args.spec else {'objects':{}}
 startup_renderer=startup_spec.get('presentation',{}).get('capture',{}).get('renderer')
-startup_options={'renderer':startup_renderer} if startup_renderer else {}
+has_camera = any(obj.get('kind') == 'camera' for obj in startup_spec['objects'].values())
+# A default viewport can trigger full material processing even in headless
+# physics runs. Keep the existing viewport behavior whenever a camera is used.
+startup_options = {'disable_viewport_updates': not has_camera}
+if startup_renderer:
+    startup_options['renderer'] = startup_renderer
 from isaacsim import SimulationApp
 app = SimulationApp({**startup_options,'headless': True, 'multi_gpu': False, 'active_gpu': int(os.getenv('SIMSCENE_GPU', '0'))})
 recorders = {}

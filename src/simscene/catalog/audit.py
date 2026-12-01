@@ -127,7 +127,7 @@ def _text(value):
 def _source_summary(source):
     formats = {
         'nvidia': 'USD', 'abo': 'GLB', 'hf_manifest': 'GLB', 'usdcraft': 'USD',
-        'artvip': 'USD', 'simready_package': 'USD', 'http_assets': 'HDRI / material maps (selected IDs)',
+        'artvip': 'USD', 'neoworld': 'USDZ', 'amara': 'GLB metadata only', 'molmo': 'USD (eight THOR objects)', 'simready_package': 'USD', 'http_assets': 'HDRI / material maps (selected IDs)',
         'simready_central': 'USD locators (metadata only)',
     }.get(source.adapter, 'unknown')
     link = f'[{_text(source.source_id)}]({source.homepage})'
@@ -164,7 +164,8 @@ def build_source_list(registry=None, audit_snapshot=None):
         license_info = source.license_policy
         license_label = license_info.get('license') or license_info.get('status', 'unknown')
         license_label += '; per-asset review required' if license_info.get('per_asset_required') else ''
-        columns = (*_source_summary(source), source.acquisition_granularity or 'unknown',
+        granularity = 'metadata only' if source.adapter == 'amara' else source.acquisition_granularity or 'unknown'
+        columns = (*_source_summary(source), granularity,
                    license_label, source.checked_at or 'unknown', str(len(examples)))
         lines.append(_table_row(columns))
     lines += ['', '## Lifecycle inventory', '']

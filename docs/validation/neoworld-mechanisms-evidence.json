@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "source": "neoworld-10k",
+  "fixed_manifest_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/blob/2ce0608fac64c3f35b084447deaf395f1a1a9b66/manifest.jsonl",
+  "catalog": {
+    "object_rows": 1324,
+    "cold_metadata_bytes": 11674829,
+    "cold_model_bytes": 0,
+    "manifest_sha256": "8d18bc34cca79bbcf65ba05836dad2699fa2196cc42d77cf04375dc8a1ea1774"
+  },
+  "scope": "Three fixed NeoWorld USDZ samples run through SimScene MCP and the installed Isaac Sim on the recorded CPU PhysX configuration. Native measurements, body frames and independent controls were verified. The final paired runs were camera-free.",
+  "portable_dependencies": {
+    "per_sample_local_usd_layers": 2,
+    "per_sample_local_textures": 3
+  },
+  "rejected_mimic_reference": "hh_pedal_waste_bin-28dba1fa18--00001",
+  "trial_notes": [
+    "Early native camera attempts stalled before recorded motion. Final accepted verification uses camera-free trials.",
+    "Early weak-drive scissors and microwave trials under-traveled their scheduled endpoints. Finite gains were revised before the retained trials.",
+    "Drawer and microwave initially detected strict authored-pose mismatch. Restoring USD transforms before setting authoritative tensor poses resolved the common root translation while keeping strict acceptance thresholds.",
+    "The microwave selector trial uses an explicitly reduced 0 to 90 degree interval. The immutable source records 0 to 360 degrees."
+  ],
+  "samples": [
+    {
+      "role": "drawer",
+      "ref": {
+        "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+        "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+        "source_id": "neoworld-10k",
+        "variant_id": null
+      },
+      "profile": "articulated_prop_v1",
+      "source_sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9",
+      "source_manifest_sha256": "f4ec421f1d7c5caec45e501de127f865f6f8a8b11b4ec0570984cc678806a88a",
+      "recorded_preparation_manifest_sha256": "e38e4e2c4c7124d35ea98ad3e81ca14a71ad46cad51003610e1588a613d745e1",
+      "selected_cold_download_bytes": 23821971,
+      "source_usdz": {
+        "members": [
+          {
+            "path": "object.usdc",
+            "sha256": "6609ae55d5ad3d38b21d9cebae9caaaf267924dae7e72893ea36f3030c86cdbb",
+            "size_bytes": 1010931
+          },
+          {
+            "path": "textures/normal.png",
+            "sha256": "6a44500f7825610801a6ae6c92ffa13adba44cfc0bc8a9c4eb90f12621b0534f",
+            "size_bytes": 11808523
+          },
+          {
+            "path": "textures/roughness.png",
+            "sha256": "0bf5eeec7fc7dee3079bb3a8fe889bb8f08859c6037c87f78dea23a817ac9095",
+            "size_bytes": 5563324
+          },
+          {
+            "path": "textures/anisotropy_direction.png",
+            "sha256": "5a7094ebe377cced6543b445f3b37e5b0a347184d931c8779298de0817575ef7",
+            "size_bytes": 5244958
+          }
+        ],
+        "root_member": "object.usdc"
+      },
+      "explicit_repairs": {
+        "drives": [
+          {
+            "derived": {
+              "damping": 0.0,
+              "max_effort": 14.0,
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force"
+            },
+            "instance": "linear",
+            "provenance": "explicit_neutral_drive_not_original_behavior",
+            "relative_prim_path": "Joints/j0",
+            "source": {
+              "damping": 15.380480766296387,
+              "max_effort": {
+                "USD_sentinel": "positive_infinity"
+              },
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force",
+              "units": "original USD drive schema units"
+            }
+          }
+        ],
+        "masses": [],
+        "material_density_overrides": [],
+        "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands.",
+        "schema": "simscene.native_physics_repairs.v1",
+        "scope": "Only the derived layer is edited; source values and original drive behavior are not asserted for the repair."
+      },
+      "preparation_parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "native_physics_repairs": {
+          "material_density_overrides": {},
+          "missing_masses_kg": {},
+          "neutralize_drives": {
+            "Joints/j0": 14.0
+          },
+          "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands."
+        },
+        "proxy_tolerance_m": 0.005,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "repair_explicit",
+        "static_friction": 0.6
+      },
+      "runtime_target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "case": {
+        "schema_version": 1,
+        "mode": "driven",
+        "physics_dt_s": 0.016666666666666666,
+        "physics_device": "cpu",
+        "schema": "simscene.articulated_asset_smoke.v1",
+        "objects": {
+          "drawer": {
+            "prepared_manifest_sha256": "e38e4e2c4c7124d35ea98ad3e81ca14a71ad46cad51003610e1588a613d745e1",
+            "source_ref": {
+              "source_id": "neoworld-10k",
+              "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+              "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+              "variant_id": null
+            },
+            "initial_position": 0.0,
+            "min_travel": 0.185,
+            "limit_tolerance": 0.009,
+            "anchor_tolerance_m": 0.003,
+            "joint_path": "/World/drawer/Asset/Native/Joints/j0",
+            "parent_body": "/World/drawer/Asset/Native/fixed_housing",
+            "child_body": "/World/drawer/Asset/Native/drawer_link",
+            "limits": [
+              0.0,
+              0.25999999046325684
+            ],
+            "position_unit": "m",
+            "joint_id": "main",
+            "waypoints": [
+              {
+                "command_step": 90,
+                "target_position": 0.205,
+                "by_step": 290,
+                "tolerance": 0.01
+              },
+              {
+                "command_step": 325,
+                "target_position": 0.007,
+                "by_step": 505,
+                "tolerance": 0.01
+              }
+            ],
+            "required_contact_actors": [
+              "/World/payload"
+            ]
+          }
+        }
+      },
+      "trial": {
+        "steps": 540,
+        "joints": {
+          "main": {
+            "type": "prismatic",
+            "axis": "X",
+            "limits": [
+              0.0,
+              0.25999999046325684
+            ],
+            "relative_prim_path": "Native/Joints/j0",
+            "parent_relative_prim_path": "Native/fixed_housing",
+            "child_relative_prim_path": "Native/drawer_link",
+            "acceptance": {
+              "initial_position": 0.0,
+              "min_travel": 0.185,
+              "limit_tolerance": 0.009,
+              "anchor_tolerance_m": 0.003
+            }
+          }
+        },
+        "visual": {
+          "asset_position": [
+            0,
+            0,
+            0.002
+          ],
+          "camera_position": [
+            0.43,
+            -0.78,
+            0.46
+          ],
+          "camera_target": [
+            -0.025,
+            -0.1,
+            0.075
+          ],
+          "floor_top": 0.0
+        },
+        "drive": {
+          "stiffness": 34.0,
+          "damping": 19.0,
+          "max_effort": 14.0
+        },
+        "waypoints": [
+          {
+            "command_step": 90,
+            "target_position": 0.205,
+            "by_step": 290,
+            "tolerance": 0.01
+          },
+          {
+            "command_step": 325,
+            "target_position": 0.007,
+            "by_step": 505,
+            "tolerance": 0.01
+          }
+        ],
+        "max_undriven_drift": 0.01,
+        "payload": {
+          "object": {
+            "size": [
+              0.032,
+              0.032,
+              0.032
+            ],
+            "position": [
+              0.055,
+              -0.125,
+              0.048
+            ],
+            "mass_kg": 0.04
+          },
+          "collider_bounds_local": {
+            "min": [
+              -0.016,
+              -0.016,
+              -0.016
+            ],
+            "max": [
+              0.016,
+              0.016,
+              0.016
+            ]
+          },
+          "support_bounds_local": {
+            "min": [
+              -0.12,
+              0.025,
+              -0.069
+            ],
+            "max": [
+              0.14,
+              0.24,
+              0.004
+            ]
+          },
+          "opening_world_axis": [
+            0,
+            -1,
+            0
+          ],
+          "motion_steps": [
+            90,
+            290
+          ],
+          "min_drawer_travel_m": 0.185,
+          "min_payload_fraction": 0.8,
+          "min_moving_contact_steps": 8,
+          "geometry_basis": "The selected position is above the front part of drawer_link/Colliders/Hull_008 measured in the pinned native model. It fits below the closed housing ceiling. No attachment or existing rigid pose follower is used."
+        },
+        "physics_only": true
+      },
+      "runs": {
+        "positive": {
+          "run_id": "8cfd800bfd7841fcac42698ca40c7c4f",
+          "steps": 540,
+          "observations_including_initial": 541,
+          "case_sha256": "136733047731576da2e11761a77f79ea2afa73dcb6815855fcdc3701697b9c60",
+          "result_sha256": "a8e0481d2bcc1c1cee46447dfa79622e29dc3af36f62014132803bfed9ea2a7f",
+          "run_lock_sha256": "1f5c79178965d526e2146e988472aefad3208e0ab798158303c9720753959264"
+        },
+        "control": {
+          "run_id": "81681b125389499bbbaa3deb2a4c22f8",
+          "steps": 540,
+          "observations_including_initial": 541,
+          "case_sha256": "136733047731576da2e11761a77f79ea2afa73dcb6815855fcdc3701697b9c60",
+          "result_sha256": "4a3740792d087abcd628fe5bb2694dcb9654c7caf558ec0a881968c7d7be2c96",
+          "run_lock_sha256": "24b2d8a6b76d418e93f3227eb9fe56992a9358d59c13e43048b841a33806f255"
+        }
+      },
+      "positive_motion_checks": {
+        "checks": {
+          "frozen_joint_binding_matches": true,
+          "full_actual_measurements": true,
+          "measured_travel": true,
+          "actual_limits_respected": true,
+          "actual_anchors_consistent": true,
+          "initial_coordinate_matches": true,
+          "command_mode_matches": true,
+          "forward_reverse_actual_targets": true,
+          "specified_contacts": true
+        },
+        "passed": true,
+        "observed_range": [
+          -3.224084599940017e-07,
+          0.20014357282409334
+        ],
+        "max_anchor_error_m": 1.0099159673213542e-07,
+        "final_position": 0.012994227761055334
+      },
+      "negative_control": {
+        "passed": true,
+        "checks": {
+          "input_lock": true,
+          "evidence_lock": true,
+          "all_steps": true,
+          "same_frozen_joint": true,
+          "consistent_actual_measurements": true,
+          "bounded_undriven_motion": true,
+          "no_drive_events": true,
+          "positive_failure_expected": true
+        },
+        "max_drift_from_initial": 0.005030927453572737,
+        "allowed_drift": 0.01,
+        "sample_count": 541
+      },
+      "payload": {
+        "passed": true,
+        "checks": {
+          "native_travel": true,
+          "payload_co_travel": true,
+          "moving_drawer_contact": true,
+          "inside_measured_region": true
+        },
+        "motion_steps": [
+          90,
+          290
+        ],
+        "native_drawer_travel_m": 0.19511261116713285,
+        "projected_payload_travel_m": 0.19505073130130768,
+        "housing_world_drift_m": 0.0004332152646222095,
+        "actual_moving_contact_steps": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195
+        ],
+        "in_region_step_count": 201,
+        "total_motion_window_steps": 201
+      }
+    },
+    {
+      "role": "scissors",
+      "ref": {
+        "asset_id": "oe_paper_scissors-7170b13eff--00002",
+        "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+        "source_id": "neoworld-10k",
+        "variant_id": null
+      },
+      "profile": "articulated_prop_v1",
+      "source_sha256": "6904752694e082ca459d162b7096dfbab9d4408ce0abd1a2c4bade9404feca60",
+      "source_manifest_sha256": "538f29042c54f02124ab365accdc30d9164e5ebaee5f9a904ca3eca123dc680f",
+      "recorded_preparation_manifest_sha256": "19a1b20d85eb015c34ff9f43bc0ee16c4a99e6d3fde22e48738514ced326dfbe",
+      "selected_cold_download_bytes": 12690298,
+      "source_usdz": {
+        "members": [
+          {
+            "path": "object.usdc",
+            "sha256": "0ba497495bdaa4eb70dde7ea16f53a8816fd4facc0fd22b4a107fa9b69730747",
+            "size_bytes": 1539724
+          },
+          {
+            "path": "textures/normal.png",
+            "sha256": "85452533d056a0df8ed99471ee48568a91c1bcc37e0ec657cf6986efe3733092",
+            "size_bytes": 7030645
+          },
+          {
+            "path": "textures/anisotropy_direction.png",
+            "sha256": "0db5a2102a03032360d4109f8fc55006dc0e610ace3a7362a22ac2367729bd59",
+            "size_bytes": 3365597
+          },
+          {
+            "path": "textures/roughness.png",
+            "sha256": "9c1bfbc52bf4d355af021bacd9756544e57a0e99995ee8acbd5c2df9cd8a339f",
+            "size_bytes": 495282
+          }
+        ],
+        "root_member": "object.usdc"
+      },
+      "explicit_repairs": {
+        "drives": [
+          {
+            "derived": {
+              "damping": 0.0,
+              "max_effort": 0.072,
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force"
+            },
+            "instance": "angular",
+            "provenance": "explicit_neutral_drive_not_original_behavior",
+            "relative_prim_path": "Joints/j0",
+            "source": {
+              "damping": 0.0003131132398266345,
+              "max_effort": {
+                "USD_sentinel": "positive_infinity"
+              },
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force",
+              "units": "original USD drive schema units"
+            }
+          }
+        ],
+        "masses": [],
+        "material_density_overrides": [],
+        "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands.",
+        "schema": "simscene.native_physics_repairs.v1",
+        "scope": "Only the derived layer is edited; source values and original drive behavior are not asserted for the repair."
+      },
+      "preparation_parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "native_physics_repairs": {
+          "material_density_overrides": {},
+          "missing_masses_kg": {},
+          "neutralize_drives": {
+            "Joints/j0": 0.072
+          },
+          "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands."
+        },
+        "proxy_tolerance_m": 0.005,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "repair_explicit",
+        "static_friction": 0.6
+      },
+      "runtime_target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "case": {
+        "schema_version": 1,
+        "mode": "driven",
+        "physics_dt_s": 0.016666666666666666,
+        "physics_device": "cpu",
+        "schema": "simscene.articulated_asset_smoke.v1",
+        "objects": {
+          "scissors": {
+            "prepared_manifest_sha256": "19a1b20d85eb015c34ff9f43bc0ee16c4a99e6d3fde22e48738514ced326dfbe",
+            "source_ref": {
+              "source_id": "neoworld-10k",
+              "asset_id": "oe_paper_scissors-7170b13eff--00002",
+              "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+              "variant_id": null
+            },
+            "initial_position": 0.0,
+            "min_travel": 0.59,
+            "limit_tolerance": 0.037,
+            "anchor_tolerance_m": 0.002,
+            "joint_path": "/World/scissors/Asset/Native/Joints/j0",
+            "parent_body": "/World/scissors/Asset/Native/lower_assembly",
+            "child_body": "/World/scissors/Asset/Native/upper_assembly",
+            "limits": [
+              0.0,
+              1.0471975511965976
+            ],
+            "position_unit": "rad",
+            "joint_id": "main",
+            "waypoints": [
+              {
+                "command_step": 40,
+                "target_position": 0.75,
+                "by_step": 165,
+                "tolerance": 0.065
+              },
+              {
+                "command_step": 215,
+                "target_position": 0.045,
+                "by_step": 395,
+                "tolerance": 0.07
+              }
+            ]
+          }
+        }
+      },
+      "trial": {
+        "steps": 420,
+        "joints": {
+          "main": {
+            "type": "revolute",
+            "axis": "X",
+            "limits": [
+              0.0,
+              1.0471975511965976
+            ],
+            "relative_prim_path": "Native/Joints/j0",
+            "parent_relative_prim_path": "Native/lower_assembly",
+            "child_relative_prim_path": "Native/upper_assembly",
+            "acceptance": {
+              "initial_position": 0.0,
+              "min_travel": 0.59,
+              "limit_tolerance": 0.037,
+              "anchor_tolerance_m": 0.002
+            }
+          }
+        },
+        "visual": {
+          "asset_position": [
+            0,
+            0,
+            0.003
+          ],
+          "camera_position": [
+            0.075,
+            -0.105,
+            0.335
+          ],
+          "camera_target": [
+            0,
+            0,
+            0.004
+          ],
+          "floor_top": 0.0
+        },
+        "drive": {
+          "stiffness": 0.85,
+          "damping": 0.025,
+          "max_effort": 0.15
+        },
+        "waypoints": [
+          {
+            "command_step": 40,
+            "target_position": 0.75,
+            "by_step": 165,
+            "tolerance": 0.065
+          },
+          {
+            "command_step": 215,
+            "target_position": 0.045,
+            "by_step": 395,
+            "tolerance": 0.07
+          }
+        ],
+        "max_undriven_drift": 0.04,
+        "physics_only": true,
+        "gain_basis": "First intact frozen run settled at 0.13592 rad with 0.043 Nm/rad gains and a target of 0.75 rad, equivalent to static resistance around 0.0264 Nm. Increase the bounded task drive to exceed that capacity within the unchanged waypoint tolerance. No prepared asset mass, collision, limit or accepted motion threshold changed."
+      },
+      "runs": {
+        "positive": {
+          "run_id": "b1326cd982b34457aed48ecfe862c3a0",
+          "steps": 420,
+          "observations_including_initial": 421,
+          "case_sha256": "a508a2a9f8dd8e0a727bd66ee3e96c6b23aa9fd4eda9066cb53337caaf882316",
+          "result_sha256": "384ca523a9285cd1c7b2e7f373d8e9dc185bf3a75110fc0c75c7b4f45be8028d",
+          "run_lock_sha256": "87c683151fcd2d1980e539629b02d3afe8de5aca96dea627c852c0df303be3e0"
+        },
+        "control": {
+          "run_id": "238df46ed4e64be1a823a1826786a668",
+          "steps": 420,
+          "observations_including_initial": 421,
+          "case_sha256": "a508a2a9f8dd8e0a727bd66ee3e96c6b23aa9fd4eda9066cb53337caaf882316",
+          "result_sha256": "efb840e6c0dac65303158c17ac319098b52b351bb8a27c592afe8f07e0c05bc9",
+          "run_lock_sha256": "ba3a40985c5ded09d7d2bbf256271f7555b732977a10d9634a2c232d21aad0f9"
+        }
+      },
+      "positive_motion_checks": {
+        "checks": {
+          "frozen_joint_binding_matches": true,
+          "full_actual_measurements": true,
+          "measured_travel": true,
+          "actual_limits_respected": true,
+          "actual_anchors_consistent": true,
+          "initial_coordinate_matches": true,
+          "command_mode_matches": true,
+          "forward_reverse_actual_targets": true,
+          "specified_contacts": true
+        },
+        "passed": true,
+        "observed_range": [
+          1.1226575225009583e-10,
+          0.7290020457114306
+        ],
+        "max_anchor_error_m": 1.182144129215696e-08,
+        "final_position": 0.07277770168697595
+      },
+      "negative_control": {
+        "passed": true,
+        "checks": {
+          "input_lock": true,
+          "evidence_lock": true,
+          "all_steps": true,
+          "same_frozen_joint": true,
+          "consistent_actual_measurements": true,
+          "bounded_undriven_motion": true,
+          "no_drive_events": true,
+          "positive_failure_expected": true
+        },
+        "max_drift_from_initial": 4.77944972692157e-05,
+        "allowed_drift": 0.04,
+        "sample_count": 421
+      }
+    },
+    {
+      "role": "microwave",
+      "ref": {
+        "asset_id": "kit_microwave_oven-c6ad157260--00002",
+        "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+        "source_id": "neoworld-10k",
+        "variant_id": null
+      },
+      "profile": "articulated_prop_v2",
+      "source_sha256": "f6a50cda65d563265f0d7c0cb8c2a2624a50cac253c3e15b7844928165562207",
+      "source_manifest_sha256": "fa74b1ce0f09e78c1d289f8c79e16fae9fce1c45a24a5f4eca5822bad8d0e82f",
+      "recorded_preparation_manifest_sha256": "d4b679cd5046e5e32b5545e899d8b772def22b931f1c42fb25d98cdb30b59778",
+      "selected_cold_download_bytes": 11351947,
+      "source_usdz": {
+        "members": [
+          {
+            "path": "object.usdc",
+            "sha256": "e9752eaca788abc17625090348b5a3201cf54022ce526154cb326e18ee23efe1",
+            "size_bytes": 2186940
+          },
+          {
+            "path": "textures/basecolor.png",
+            "sha256": "13bd32854ed04252513237dd389c2c86662325e8c7912dd42ebdc84b2663351e",
+            "size_bytes": 7103749
+          },
+          {
+            "path": "textures/normal.png",
+            "sha256": "028b015469378bf899bdf361b01d0987c8f941bd88f3fca957b5b3329de80b68",
+            "size_bytes": 1006030
+          },
+          {
+            "path": "textures/roughness.png",
+            "sha256": "dec33793a5d5a4e18ccabe454cd0b83b16a30de92cc7a1452af372d0a3a7cfcf",
+            "size_bytes": 435817
+          }
+        ],
+        "root_member": "object.usdc"
+      },
+      "explicit_repairs": {
+        "drives": [
+          {
+            "derived": {
+              "damping": 0.0,
+              "max_effort": 16.0,
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force"
+            },
+            "instance": "angular",
+            "provenance": "explicit_neutral_drive_not_original_behavior",
+            "relative_prim_path": "Joints/j0",
+            "source": {
+              "damping": 0.0001952603633981198,
+              "max_effort": {
+                "USD_sentinel": "positive_infinity"
+              },
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force",
+              "units": "original USD drive schema units"
+            }
+          },
+          {
+            "derived": {
+              "damping": 0.0,
+              "max_effort": 0.03,
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force"
+            },
+            "instance": "angular",
+            "provenance": "explicit_neutral_drive_not_original_behavior",
+            "relative_prim_path": "Joints/j1",
+            "source": {
+              "damping": 8.08643308118917e-05,
+              "max_effort": {
+                "USD_sentinel": "positive_infinity"
+              },
+              "stiffness": 0.0,
+              "target_position": 0.0,
+              "target_velocity": 0.0,
+              "type": "force",
+              "units": "original USD drive schema units"
+            }
+          }
+        ],
+        "masses": [],
+        "material_density_overrides": [],
+        "reason": "Neutralize source force drives without finite authored efforts, and limit the derived selector to an unambiguous 90-degree test interval. Pinned source remains unchanged.",
+        "revolute_test_ranges": [
+          {
+            "derived_limits_deg": [
+              0.0,
+              90.0
+            ],
+            "provenance": "explicit_reduced_revolute_test_range",
+            "relative_prim_path": "Joints/j1",
+            "source_limits_deg": [
+              0.0,
+              360.0
+            ]
+          }
+        ],
+        "schema": "simscene.native_physics_repairs.v1",
+        "scope": "Only the derived layer is edited; source values and original drive behavior are not asserted for the repair."
+      },
+      "preparation_parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "native_physics_repairs": {
+          "material_density_overrides": {},
+          "missing_masses_kg": {},
+          "neutralize_drives": {
+            "Joints/j0": 16.0,
+            "Joints/j1": 0.03
+          },
+          "reason": "Neutralize source force drives without finite authored efforts, and limit the derived selector to an unambiguous 90-degree test interval. Pinned source remains unchanged.",
+          "revolute_test_ranges_deg": {
+            "Joints/j1": [
+              0.0,
+              90.0
+            ]
+          }
+        },
+        "proxy_tolerance_m": 0.005,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "repair_explicit",
+        "static_friction": 0.6
+      },
+      "runtime_target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "case": {
+        "schema_version": 1,
+        "mode": "driven",
+        "physics_dt_s": 0.016666666666666666,
+        "physics_device": "cpu",
+        "schema": "simscene.articulated_asset_two_joint.v1",
+        "objects": {
+          "microwave": {
+            "prepared_manifest_sha256": "d4b679cd5046e5e32b5545e899d8b772def22b931f1c42fb25d98cdb30b59778",
+            "source_ref": {
+              "source_id": "neoworld-10k",
+              "asset_id": "kit_microwave_oven-c6ad157260--00002",
+              "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+              "variant_id": null
+            },
+            "joints": {
+              "joint0": {
+                "joint_path": "/World/microwave/Asset/Native/Joints/j0",
+                "parent_body": "/World/microwave/Asset/Native/chassis",
+                "child_body": "/World/microwave/Asset/Native/door_link",
+                "type": "revolute",
+                "axis": "X",
+                "limits": [
+                  0.0,
+                  1.5707963267948966
+                ],
+                "position_unit": "rad",
+                "initial_position": 0.0,
+                "initial_tolerance": 0.001,
+                "coordinate_tolerance": 0.001,
+                "velocity_tolerance": 0.05,
+                "anchor_tolerance_m": 0.003,
+                "angular_tolerance_rad": 0.02
+              },
+              "joint1": {
+                "joint_path": "/World/microwave/Asset/Native/Joints/j1",
+                "parent_body": "/World/microwave/Asset/Native/chassis",
+                "child_body": "/World/microwave/Asset/Native/selector_link",
+                "type": "revolute",
+                "axis": "X",
+                "limits": [
+                  0.0,
+                  1.5707963267948966
+                ],
+                "position_unit": "rad",
+                "initial_position": 0.0,
+                "initial_tolerance": 0.001,
+                "coordinate_tolerance": 0.001,
+                "velocity_tolerance": 0.05,
+                "anchor_tolerance_m": 0.003,
+                "angular_tolerance_rad": 0.02
+              }
+            },
+            "phases": [
+              {
+                "joint_id": "joint0",
+                "command_step": 0,
+                "by_step": 225,
+                "target_position": 0.67,
+                "target_tolerance": 0.055,
+                "min_travel": 0.48,
+                "other_target_position": 0,
+                "other_target_tolerance": 0.045,
+                "max_other_drift": 0.045,
+                "stiffness": 180.0,
+                "damping": 18.0,
+                "max_effort": 20.0,
+                "hold_command": {
+                  "stiffness": 0.2,
+                  "damping": 0.006,
+                  "max_effort": 0.065
+                }
+              },
+              {
+                "joint_id": "joint1",
+                "command_step": 265,
+                "by_step": 480,
+                "target_position": 0.67,
+                "target_tolerance": 0.045,
+                "min_travel": 0.49,
+                "other_target_position": 0.67,
+                "other_target_tolerance": 0.045,
+                "max_other_drift": 0.045,
+                "stiffness": 0.2,
+                "damping": 0.006,
+                "max_effort": 0.065,
+                "hold_command": null
+              }
+            ]
+          }
+        }
+      },
+      "trial": {
+        "steps": 510,
+        "joints": {
+          "joint0": {
+            "type": "revolute",
+            "axis": "X",
+            "limits": [
+              0.0,
+              1.5707963267948966
+            ],
+            "relative_prim_path": "Native/Joints/j0",
+            "parent_relative_prim_path": "Native/chassis",
+            "child_relative_prim_path": "Native/door_link",
+            "acceptance": {
+              "initial_position": 0.0,
+              "initial_tolerance": 0.001,
+              "coordinate_tolerance": 0.001,
+              "velocity_tolerance": 0.05,
+              "anchor_tolerance_m": 0.003,
+              "angular_tolerance_rad": 0.02
+            }
+          },
+          "joint1": {
+            "type": "revolute",
+            "axis": "X",
+            "limits": [
+              0.0,
+              1.5707963267948966
+            ],
+            "relative_prim_path": "Native/Joints/j1",
+            "parent_relative_prim_path": "Native/chassis",
+            "child_relative_prim_path": "Native/selector_link",
+            "acceptance": {
+              "initial_position": 0.0,
+              "initial_tolerance": 0.001,
+              "coordinate_tolerance": 0.001,
+              "velocity_tolerance": 0.05,
+              "anchor_tolerance_m": 0.003,
+              "angular_tolerance_rad": 0.02
+            }
+          }
+        },
+        "visual": {
+          "asset_position": [
+            0,
+            0,
+            0.003
+          ],
+          "camera_position": [
+            0.41,
+            -0.86,
+            0.54
+          ],
+          "camera_target": [
+            0.005,
+            -0.09,
+            0.17
+          ],
+          "floor_top": 0.0
+        },
+        "phases": [
+          {
+            "joint_id": "joint0",
+            "command_step": 0,
+            "by_step": 225,
+            "target_position": 0.67,
+            "target_tolerance": 0.055,
+            "min_travel": 0.48,
+            "other_target_position": 0,
+            "other_target_tolerance": 0.045,
+            "max_other_drift": 0.045,
+            "stiffness": 180.0,
+            "damping": 18.0,
+            "max_effort": 20.0,
+            "hold_command": {
+              "stiffness": 0.2,
+              "damping": 0.006,
+              "max_effort": 0.065
+            }
+          },
+          {
+            "joint_id": "joint1",
+            "command_step": 265,
+            "by_step": 480,
+            "target_position": 0.67,
+            "target_tolerance": 0.045,
+            "min_travel": 0.49,
+            "other_target_position": 0.67,
+            "other_target_tolerance": 0.045,
+            "max_other_drift": 0.045,
+            "stiffness": 0.2,
+            "damping": 0.006,
+            "max_effort": 0.065,
+            "hold_command": null
+          }
+        ],
+        "preparation_note": "Trial requires an explicit derived 0\u201390 degree selector interval. The source authors 0\u2013360 degrees. The pinned source and the narrowed trial interval both remain documented.",
+        "physics_only": true,
+        "gain_basis": "Original gains settled the door at 0.61675 rad and selector at 0.19439 rad for 0.67 rad targets, with intact native and body observations. Stronger bounded gains address the inferred static resisting effort and keep the previously frozen target and cross-motion limits. Source joint ranges, masses, collision, motion tolerances and minimum travel are unchanged."
+      },
+      "runs": {
+        "positive": {
+          "run_id": "43d10cbdd0ba40f9822b928468a870be",
+          "steps": 510,
+          "observations_including_initial": 511,
+          "case_sha256": "5030529f006b10c02cb39f686f7a5e948f59f9fd06f65ffde867d835743fef84",
+          "result_sha256": "05c6a848309ad6025967737604a8a3c6a8edd9cc9eccd9b8bb4e82cb31a7becf",
+          "run_lock_sha256": "4671605a93a11584de1b15b14aabbc69607ea9a184230a2198327b5a5c27de68"
+        },
+        "control": {
+          "run_id": "812df4c2190f42a284b2a0740b1ed922",
+          "steps": 510,
+          "observations_including_initial": 511,
+          "case_sha256": "5030529f006b10c02cb39f686f7a5e948f59f9fd06f65ffde867d835743fef84",
+          "result_sha256": "50bd614c5334a633b3fcc9bdc8654efdb234bed2325eb08703dcf34afc1fb25f",
+          "run_lock_sha256": "701f442ffc9007e60023c8e144a84820869eca4d52f3ac51ea22bd220710e3fb"
+        }
+      },
+      "positive_motion_checks": {
+        "checks": {
+          "initial_coordinates_match": true,
+          "command_events_match": true,
+          "all_phases_passed": true,
+          "full_actual_measurements": true
+        },
+        "joints": {
+          "joint0": {
+            "max_anchor_error_m": 2.889428250121521e-07,
+            "max_locked_rotation_error_rad": 4.984967448686281e-10,
+            "max_native_position_error": 2.310132689586908e-07,
+            "max_native_velocity_error": 3.945355205203782e-06
+          },
+          "joint1": {
+            "max_anchor_error_m": 2.0754383568674324e-07,
+            "max_locked_rotation_error_rad": 1.9929563482563103e-07,
+            "max_native_position_error": 2.471239297641148e-07,
+            "max_native_velocity_error": 5.689681913167988e-06
+          }
+        },
+        "phases": [
+          {
+            "joint_id": "joint0",
+            "joint_path": "/World/microwave/Asset/Native/Joints/j0",
+            "other_joint_id": "joint1",
+            "command_step": 0,
+            "by_step": 225,
+            "observed_travel": 0.6438552737236023,
+            "observed_net_displacement": 0.6438552737236023,
+            "max_other_drift": 1.9435444920112843e-10,
+            "final_position": 0.6438552737236023,
+            "checks": {
+              "target_reached": true,
+              "measured_travel": true,
+              "other_target_held": true,
+              "other_drift_within_limit": true
+            },
+            "passed": true
+          },
+          {
+            "joint_id": "joint1",
+            "joint_path": "/World/microwave/Asset/Native/Joints/j1",
+            "other_joint_id": "joint0",
+            "command_step": 265,
+            "by_step": 480,
+            "observed_travel": 0.642438411693169,
+            "observed_net_displacement": 0.642438411693169,
+            "max_other_drift": 0.0007166862487792969,
+            "final_position": 0.6424384117126465,
+            "checks": {
+              "target_reached": true,
+              "measured_travel": true,
+              "other_target_held": true,
+              "other_drift_within_limit": true
+            },
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "negative_control": {
+        "checks": {
+          "distinct_runs": true,
+          "same_frozen_case": true,
+          "positive_passed": true,
+          "same_runtime_seed_device_and_steps": true,
+          "same_scene": true,
+          "same_stage": true,
+          "same_body_bindings": true,
+          "control_input_and_evidence_valid": true,
+          "control_only_second_drive_removed": true,
+          "control_command_events_match": true,
+          "control_first_phase_passed": true,
+          "control_other_joint_held": true,
+          "control_target_stationary": true,
+          "control_target_not_reached": true,
+          "control_travel_insufficient": true
+        },
+        "measurements": {
+          "joint_id": "joint1",
+          "joint_path": "/World/microwave/Asset/Native/Joints/j1",
+          "command_step": 265,
+          "by_step": 480,
+          "start_position": 1.9477534168865773e-11,
+          "final_position": 1.9477534168865773e-11,
+          "max_start_deviation": 0.0,
+          "observed_travel": 0.0,
+          "target_error": 0.6699999999805225,
+          "stationary_tolerance": 0.045,
+          "minimum_travel": 0.49
+        }
+      }
+    }
+  ]
+}

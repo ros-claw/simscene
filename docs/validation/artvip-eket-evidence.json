@@ -1,0 +1,319 @@
+{
+  "schema": "simscene.artvip_eket_evidence.v1",
+  "date": "2026-12-01",
+  "source_repository": "X-Humanoid/ArtVIP",
+  "source_ref": {
+    "asset_id": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm",
+    "revision": "d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e",
+    "source_id": "artvip",
+    "variant_id": null
+  },
+  "registered_root_observations": {
+    "door002": {
+      "path": "Articulated_objects/small_furniture/door/door002/model_door.usd",
+      "size_bytes": 22536,
+      "sha256": "a5e596ad9be87033a4f9e02056d1b3baf125355ef0495a5c63b92d9004cec2be"
+    },
+    "eket": {
+      "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/model_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm.usd",
+      "size_bytes": 13378,
+      "sha256": "755053fca818c2ad40c4bc8ea0bf7e3f3b6a71fbdc149c40ad4ba8e3b70213b9"
+    },
+    "microwave_1": {
+      "path": "Articulated_objects/small_appliances/microwave/microwave_1/model_microwave_1.usd",
+      "size_bytes": 29742,
+      "sha256": "bcc42a0d355dc752e2f241c7f520382563c86aea7b9ad8f87fa964e4cfe7f77f"
+    }
+  },
+  "catalog": {
+    "cold_metadata_bytes": 5107,
+    "model_bytes": 0,
+    "preview_bytes": 0,
+    "warm_metadata_bytes": 0,
+    "scope": "three nonrecursive metadata trees at one immutable revision"
+  },
+  "license": {
+    "basis": "pinned_ArtVIP_dataset_card",
+    "card_sha256": "3193c5d74ef7f1d4777fe0ff77d3f9f2f4c436969ea1802726da177897003f63",
+    "card_url": "https://huggingface.co/datasets/X-Humanoid/ArtVIP/resolve/d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e/README.md",
+    "evidence": "declared",
+    "license": "Apache-2.0",
+    "notices_required": true,
+    "status": "known",
+    "separate_object_notice": "not established"
+  },
+  "acquisition": {
+    "dependency_status": "resolved_locally",
+    "selected_download_bytes": 615247,
+    "files": [
+      {
+        "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/model_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm.usd",
+        "size": 13378,
+        "sha256": "755053fca818c2ad40c4bc8ea0bf7e3f3b6a71fbdc149c40ad4ba8e3b70213b9"
+      },
+      {
+        "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/resource/img/416219bd934fc4fd2e202b2f1be33b2f_1.png",
+        "size": 126930,
+        "sha256": "c11698c01393aa0d0cbe9bde7c6b74a5384fbc61fe9cc87b57737fe4794d15bb"
+      },
+      {
+        "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/resource/img/b81f125db45d284d9d32e2ec7d459198.png",
+        "size": 131528,
+        "sha256": "5396eb012471686b375e88d21a3905459d2277a7647da7ab36264204fcd0a050"
+      },
+      {
+        "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/resource/img/b82c1d924ce634316ba5b5470b7529a6.png",
+        "size": 31408,
+        "sha256": "266122103a9999008e928cb0e63aab74497474c0a0d663b4f4c4a7e8bf7da901"
+      },
+      {
+        "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/resource/img/d5797984753b585906ed8c09715e3404.png",
+        "size": 7454,
+        "sha256": "d6a3f3695cd429408a5b1751b6dc1b05850ec1883e843381dd7e1a65f54e661d"
+      },
+      {
+        "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/resource/material.usd",
+        "size": 3048,
+        "sha256": "599f9bb4c28cc235226a0fa9ec49665e14383b505c8343b478954a44ac943dc6"
+      },
+      {
+        "path": "Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm/resource/v_69323/link_0.usd",
+        "size": 301501,
+        "sha256": "accfa24e9ff5c8ba0582bd0c49a1f9f4bb3f70b6e48df6a6377b2187e2ec2e08"
+      }
+    ],
+    "source_closure_manifest_sha256": "a5f2e3aeecdff44ee780fa3c668eef944e4406adb5d860a3123c7b8d537227d2"
+  },
+  "preparation": {
+    "profile": "articulated_prop_v1",
+    "manifest_sha256": "0b64dc19f5f17af9352d4c343481145a2c8d21ae491ac32e52ee004e54d4be78",
+    "target_runtime": {
+      "engine": "physx",
+      "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+      "platform": "linux-x86_64",
+      "usd_version": "0.25.11"
+    },
+    "native_limits_rad": [
+      -1.5707963267948966,
+      0.0
+    ],
+    "repairs": {
+      "schema": "simscene.native_physics_repairs.v1",
+      "reason": "The native links lack authored total mass and six collider materials carry explicit density. Experimental 4.0 kg cabinet and 1.1 kg door replace density-derived masses. The native unbounded acceleration drive is neutralized. These inputs are experimental.",
+      "masses": [
+        {
+          "relative_prim_path": "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2",
+          "source_status": "body_mass_not_authored",
+          "mass_kg": 4.0,
+          "provenance": "explicit_experimental_assumption"
+        },
+        {
+          "relative_prim_path": "E_door_3",
+          "source_status": "body_mass_not_authored",
+          "mass_kg": 1.1,
+          "provenance": "explicit_experimental_assumption"
+        }
+      ],
+      "drives": [
+        {
+          "relative_prim_path": "E_door_3/RevoluteJoint_middle",
+          "instance": "angular",
+          "source": {
+            "type": "acceleration",
+            "stiffness": 10.0,
+            "damping": 10.0,
+            "max_effort": {
+              "USD_sentinel": "positive_infinity"
+            },
+            "target_position": -90.0,
+            "target_velocity": 0.0,
+            "units": "original USD drive schema units"
+          },
+          "derived": {
+            "type": "force",
+            "stiffness": 0.0,
+            "damping": 0.0,
+            "max_effort": 12.0,
+            "target_position": 0.0,
+            "target_velocity": 0.0
+          },
+          "provenance": "explicit_neutral_drive_not_original_behavior"
+        }
+      ],
+      "material_density_overrides": [
+        {
+          "collider_path": "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2/E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2Geo/P_9",
+          "material_path": "PhysicsMaterial",
+          "density_kg_m3": 700.0,
+          "provenance": "authored_material_density_overridden_by_explicit_body_mass"
+        },
+        {
+          "collider_path": "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2/E_EKET_Suspension_rail_35cm_9/P_10",
+          "material_path": "PhysicsMaterial_01",
+          "density_kg_m3": 7900.0,
+          "provenance": "authored_material_density_overridden_by_explicit_body_mass"
+        },
+        {
+          "collider_path": "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2/E_part1_4/P_11",
+          "material_path": "PhysicsMaterial_01",
+          "density_kg_m3": 7900.0,
+          "provenance": "authored_material_density_overridden_by_explicit_body_mass"
+        },
+        {
+          "collider_path": "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2/E_part2_11/P_12",
+          "material_path": "PhysicsMaterial",
+          "density_kg_m3": 700.0,
+          "provenance": "authored_material_density_overridden_by_explicit_body_mass"
+        },
+        {
+          "collider_path": "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2/E_tabletop_12/P_13",
+          "material_path": "PhysicsMaterial",
+          "density_kg_m3": 700.0,
+          "provenance": "authored_material_density_overridden_by_explicit_body_mass"
+        },
+        {
+          "collider_path": "E_door_3/P_14",
+          "material_path": "PhysicsMaterial",
+          "density_kg_m3": 700.0,
+          "provenance": "authored_material_density_overridden_by_explicit_body_mass"
+        }
+      ],
+      "scope": "Only the derived layer is edited; source values and original drive behavior are not asserted for the repair."
+    },
+    "scheduled_drive": {
+      "stiffness": 80,
+      "damping": 8,
+      "max_effort_nm": 12
+    }
+  },
+  "physical_pair": {
+    "passed": true,
+    "frozen_case_sha256": "72236dee6e911a46821638902466148901af82a82943920425741556e8f19d70",
+    "physics_steps": 360,
+    "physics_hz": 60,
+    "seed": 42,
+    "positive_waypoints": [
+      {
+        "command_step": 0,
+        "target_position": -0.75,
+        "by_step": 150,
+        "tolerance": 0.08
+      },
+      {
+        "command_step": 180,
+        "target_position": -0.05,
+        "by_step": 340,
+        "tolerance": 0.08
+      }
+    ],
+    "only_intervention": "remove the two scheduled hinge commands from the matched control",
+    "frozen_thresholds": {
+      "max_control_motion_rad": 0.04,
+      "minimum_driven_motion_rad": 0.5,
+      "max_native_frame_disagreement_rad": 0.015,
+      "max_parent_drift_m": 0.01
+    },
+    "runs": {
+      "driven": {
+        "passed": true,
+        "checks": {
+          "native_measurement_at_every_step": true,
+          "parent_drift_within_limit": true,
+          "experimental_mass_readback_matches": true,
+          "integrity": true,
+          "positive_case_passed": true,
+          "minimum_motion": true
+        },
+        "range_rad": [
+          -0.7489182946556903,
+          4.656611984898973e-09
+        ],
+        "max_motion_from_start_rad": 0.7489182993123022,
+        "native_samples": 361,
+        "parent_drift_m": 0.00018872376211530854,
+        "at_steps_rad": {
+          "0": 4.656611984898973e-09,
+          "150": -0.7489182946556903,
+          "180": -0.7489182946556903,
+          "340": -0.05100005556487419,
+          "360": -0.05100005556487419
+        },
+        "native_clip_sha256": "cf9e9019e150298295f617aeb0f1dc006411fcf51c13d043b00b9f0eefebf884",
+        "media_passed": true,
+        "run_lock_sha256": "164a80eef4409a76ebde523715ba7645b11a8d3dc091162c552f11d1bda87950",
+        "evidence_lock_sha256": "686caa6d1abba97c14e1ef0bf75f84bc37af4cd614205904ac5f70d2ae58045e",
+        "result_sha256": "2009b37aed6018f3f2dd810c23230e367814fb932a9eb7bee2af40dc34c6c332",
+        "requested_and_observed_scene_settings": {
+          "scene_prim_path": "/World/PhysicsScene",
+          "requested_device": "cpu",
+          "enable_gpu_dynamics": false,
+          "broadphase_type": "MBP",
+          "gravity_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "gravity_magnitude_m_s2": 9.8100004196167,
+          "authored_time_steps_per_second": 60.0,
+          "timestep_attribute": "physxScene:timeStepsPerSecond",
+          "request_matches_observation": true,
+          "scope": "loaded USD physics scene settings; not independent execution-device telemetry"
+        },
+        "isaac_worker_sha256": "33b189eb7094f05f427f98dfcd4f831bd3373fce13a48509847498899c81d792",
+        "runtime_code_map_sha256": "df0cbf6a370e756886137b2690ae1bef09326c85c7c5d046810733752b782b4a"
+      },
+      "no_drive": {
+        "passed": true,
+        "checks": {
+          "native_measurement_at_every_step": true,
+          "parent_drift_within_limit": true,
+          "experimental_mass_readback_matches": true,
+          "integrity": true,
+          "positive_case_rejected_for_missing_schedule_and_motion": true,
+          "control_other_object_checks_passed": true,
+          "control_stayed_within_limit": true,
+          "no_scheduled_control_events": true
+        },
+        "range_rad": [
+          -2.420972803118815e-06,
+          4.8894457371773115e-09
+        ],
+        "max_motion_from_start_rad": 2.425629415103714e-06,
+        "native_samples": 361,
+        "parent_drift_m": 2.111474861467694e-07,
+        "at_steps_rad": {
+          "0": 4.656611984898973e-09,
+          "150": -2.420972803118815e-06,
+          "180": -2.420972803118815e-06,
+          "340": -2.420972803118815e-06,
+          "360": -2.420972803118815e-06
+        },
+        "native_clip_sha256": "60e48618f5b0d16f9ce183d3d94ba0028e8244588a71c1c323bd29056487ea85",
+        "media_passed": true,
+        "run_lock_sha256": "8840abab61772edf116b67de25c66ade5917d37e89c691031f919915a3c57fc4",
+        "evidence_lock_sha256": "eacbf6e18fca145f933562c47f751e6b98b3ba495e25cfdf2701ed4c188e0d9f",
+        "result_sha256": "1e80455c7839f5e669945c5d44085e917bfabfa971a39971af28719efa5b5bf7",
+        "requested_and_observed_scene_settings": {
+          "scene_prim_path": "/World/PhysicsScene",
+          "requested_device": "cpu",
+          "enable_gpu_dynamics": false,
+          "broadphase_type": "MBP",
+          "gravity_direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "gravity_magnitude_m_s2": 9.8100004196167,
+          "authored_time_steps_per_second": 60.0,
+          "timestep_attribute": "physxScene:timeStepsPerSecond",
+          "request_matches_observation": true,
+          "scope": "loaded USD physics scene settings; not independent execution-device telemetry"
+        },
+        "isaac_worker_sha256": "33b189eb7094f05f427f98dfcd4f831bd3373fce13a48509847498899c81d792",
+        "runtime_code_map_sha256": "df0cbf6a370e756886137b2690ae1bef09326c85c7c5d046810733752b782b4a"
+      }
+    }
+  },
+  "media_scope": "640 × 360 at native 6 fps. Each run has 36 source-mapped frames. Sample inspection shows the textured cabinet and positive opening. Continuous playback review was outside this diagnostic.",
+  "scope": "One selected EKET single hinge on the documented derived stage and runtime. Experimental masses and neutral drive do not reproduce original manufactured behavior. The microwave was indexed without acquisition or a physical test."
+}

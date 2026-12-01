@@ -19,6 +19,7 @@ Issues = "https://github.com/ros-claw/simscene/issues"
 ik = ["numpy>=1.24", "scipy>=1.10"]
 build = ["packaging>=23", "setuptools>=61", "wheel>=0.40"]
 replay = ["numpy>=1.24"]
+amara = ["pyarrow>=17,<24"]
 
 [project.scripts]
 simscene = "simscene.cli:main"

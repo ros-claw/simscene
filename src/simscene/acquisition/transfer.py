@@ -16,6 +16,10 @@ class BudgetExceeded(SearchError):
     pass
 
 
+class RangeMismatch(SearchError):
+    pass
+
+
 class TransferBudget:
     def __init__(self, download_bytes, unpacked_bytes, staging_bytes):
         for value in (download_bytes, unpacked_bytes, staging_bytes):
@@ -38,7 +42,7 @@ class TransferBudget:
         return result
 
     def download(self, url, destination=None, *, category='model', headers=None,
-                 body=None, opener=None, max_bytes=None, same_origin=None):
+                 body=None, opener=None, max_bytes=None, same_origin=None, expected_content_range=None):
         from urllib.parse import urlsplit
         parsed = urlsplit(url)
         if parsed.username or parsed.password:
@@ -53,6 +57,16 @@ class TransferBudget:
             entry['status'] = 'budget_exceeded'
             raise BudgetExceeded('acquisition download budget exhausted')
         request = Request(url, data=body, headers=headers or {})
+        range_bytes = range_header = None
+        if expected_content_range is not None:
+            start, end, total = expected_content_range
+            if any(type(value) is not int for value in (start, end, total)) or not 0 <= start <= end < total:
+                raise ValueError('invalid expected content range')
+            range_bytes = end - start + 1
+            range_header = f'bytes {start}-{end}/{total}'
+            limit = min(limit, range_bytes)
+            request.add_header('Range', f'bytes={start}-{end}')
+            request.add_header('Accept-Encoding', 'identity')
         count = 0
         digest = hashlib.sha256()
         chunks = []
@@ -65,6 +79,13 @@ class TransferBudget:
                     if final.scheme != 'https' or final.netloc != same_origin:
                         raise SearchError('cross-origin acquisition dependency redirect')
                 raw_length = response.headers.get('Content-Length') if hasattr(response, 'headers') else None
+                if range_header is not None:
+                    if (entry['http_status'] != 206
+                            or response.headers.get_all('Content-Range') != [range_header]
+                            or response.headers.get_all('Content-Length') != [str(range_bytes)]
+                            or response.headers.get_all('Content-Encoding', ['identity']) != ['identity']):
+                        raise RangeMismatch('selected archive range response differs from the requested bytes')
+                    entry['content_range'] = range_header
                 length = int(raw_length) if raw_length is not None else None
                 if length is not None and (length < 0 or length > limit):
                     raise BudgetExceeded('acquisition download budget exceeded by declared response size')
@@ -101,6 +122,9 @@ class TransferBudget:
             raise SearchError(f'acquisition HTTP {error.code}') from None
         except BudgetExceeded:
             entry['status'] = 'budget_exceeded'
+            raise
+        except RangeMismatch:
+            entry['status'] = 'range_mismatch'
             raise
         except (OSError, URLError, HTTPException, ValueError, SearchError) as error:
             partial = getattr(error, 'partial', b'')

@@ -26,13 +26,25 @@ def _positive(value, label):
 
 def validate_native_repairs(value):
     required={'missing_masses_kg', 'neutralize_drives', 'reason'}
-    if not isinstance(value, dict) or not required <= set(value) or set(value)-required-{'material_density_overrides'}:
+    if not isinstance(value, dict) or not required <= set(value) or set(value)-required-{'material_density_overrides','revolute_test_ranges_deg'}:
         _fail('native repairs require missing_masses_kg, neutralize_drives and reason')
     reason = value['reason']
     if not isinstance(reason, str) or not reason.strip() or len(reason) > 1024:
         _fail('native repairs require a bounded reason describing experimental assumptions')
+    ranges = value.get('revolute_test_ranges_deg', {})
+    if not isinstance(ranges, dict) or len(ranges) > 16:
+        _fail('revolute_test_ranges_deg must be a bounded joint mapping')
+    normalized_ranges = {}
+    for path, limits in ranges.items():
+        if (not isinstance(limits, list) or len(limits) != 2
+                or any(type(v) not in (int, float) or not math.isfinite(v) or abs(v) > 10000 for v in limits)):
+            _fail('revolute test ranges require two finite degrees values')
+        lower, upper = (struct.unpack('f', struct.pack('f', float(v)))[0] for v in limits)
+        if not lower <= 0 <= upper or not 0 < upper - lower < 360:
+            _fail('revolute test range must contain the zero pose and span under one full turn')
+        normalized_ranges[_path(path)] = [lower, upper]
     masses, drives = value['missing_masses_kg'], value['neutralize_drives']
-    if not isinstance(masses, dict) or not isinstance(drives, dict) or len(masses) > 16 or len(drives) > 16 or not (masses or drives):
+    if not isinstance(masses, dict) or not isinstance(drives, dict) or len(masses) > 16 or len(drives) > 16 or not (masses or drives or normalized_ranges):
         _fail('native repairs require 1..16 bounded body or joint edits')
     overrides=value.get('material_density_overrides',{})
     if not isinstance(overrides,dict) or len(overrides)>256:
@@ -46,10 +58,13 @@ def validate_native_repairs(value):
             _fail('source material density must be finite, positive and at most 1000000 kg/m3')
         normalized_overrides[_path(path)]={'material_path':_path(entry['material_path']),
             'density_kg_m3':struct.unpack('f',struct.pack('f',float(density)))[0]}
-    return {'missing_masses_kg': {_path(key): _positive(mass, 'missing mass') for key, mass in masses.items()},
+    normalized = {'missing_masses_kg': {_path(key): _positive(mass, 'missing mass') for key, mass in masses.items()},
             'neutralize_drives': {_path(key): _positive(force, 'neutral drive effort') for key, force in drives.items()},
             'material_density_overrides':normalized_overrides,
             'reason': reason.strip()}
+    if normalized_ranges:
+        normalized['revolute_test_ranges_deg'] = normalized_ranges
+    return normalized
 
 
 def validate_repair_report(repairs, report):
@@ -94,6 +109,23 @@ def validate_repair_report(repairs, report):
             or {row['collider_path']:{'material_path':row['material_path'],'density_kg_m3':row['density_kg_m3']}
                 for row in overrides}!=repairs['material_density_overrides']):
         raise ValueError('prepared native repair report does not match source material density overrides')
+    expected_ranges = repairs.get('revolute_test_ranges_deg', {})
+    actual_ranges = report.get('revolute_test_ranges', [])
+    def valid_range(row):
+        if (not isinstance(row, dict) or not isinstance(row.get('relative_prim_path'), str)
+                or row['relative_prim_path'] not in expected_ranges
+                or row.get('provenance') != 'explicit_reduced_revolute_test_range'):
+            return False
+        lower, upper = expected_ranges[row['relative_prim_path']]
+        source = row.get('source_limits_deg')
+        return (row.get('derived_limits_deg') == [lower, upper]
+                and isinstance(source, list) and len(source) == 2
+                and all(type(v) in (int, float) and math.isfinite(v) for v in source)
+                and source[1] - source[0] >= 360 and source[0] <= lower < upper <= source[1])
+    if (not isinstance(actual_ranges, list) or len(actual_ranges) != len(expected_ranges)
+            or not all(valid_range(row) for row in actual_ranges)
+            or {row['relative_prim_path'] for row in actual_ranges} != set(expected_ranges)):
+        raise ValueError('prepared native repair report does not match explicit revolute test ranges')
     return repairs
 
 
@@ -124,14 +156,31 @@ def annotate_repaired_graph(graph, repairs):
     for name, effort in repairs['neutralize_drives'].items():
         matches = [joint for joint in joints.values() if joint.get('relative_prim_path') == wrapped(name)]
         drive = matches[0].get('drive') if len(matches) == 1 else None
-        if (not isinstance(drive, dict) or not same_float32(drive.get('max_effort'), effort)
+        if (not isinstance(drive, dict) or not same_float32(drive.get('max_effort', drive.get('max_force')), effort)
                 or any(drive.get(key) != 0. for key in ('stiffness', 'damping', 'target_position', 'target_velocity'))):
             raise ValueError('prepared native repair report does not match mapped neutral drive')
         drive['provenance'] = 'explicit_neutral_drive_not_original_behavior'
         matches[0]['native_attribute_units'] = 'derived_USD_schema_units; normalized limits/frames/drive also recorded separately'
+    for name, limits in repairs.get('revolute_test_ranges_deg', {}).items():
+        matches = [joint for joint in joints.values() if joint.get('relative_prim_path') == wrapped(name)]
+        if len(matches) != 1 or matches[0].get('type') != 'revolute' or matches[0].get('limits') != [math.radians(v) for v in limits]:
+            raise ValueError('prepared native repair report does not match mapped revolute test range')
+        matches[0]['limit_provenance'] = 'explicit_reduced_revolute_test_range'
     result['scope'] = 'inspected derived graph with explicit repairs; source graph and runtime validation are separate'
     return result
 
+
+
+def attach_mass_provenance(bodies, graph):
+    labels = {
+        'native_link_with_explicit_experimental_mass': 'explicit_experimental_assumption',
+        'native_link_with_explicit_experimental_mass_overriding_source_material_density':
+            'explicit_experimental_assumption_overrides_source_material_density',
+    }
+    for body_id, entry in graph['body_map'].items():
+        label = labels.get(entry.get('physics_provenance'))
+        if label is not None:
+            bodies[body_id]['mass_provenance'] = label
 
 def _record_value(value):
     if isinstance(value, float) and not math.isfinite(value):
@@ -258,6 +307,21 @@ def apply_native_repairs(stage, repairs):
             _fail('source drive is already supported; preserve it rather than neutralizing it')
         pending_drives.append((name, prim, instance, source, requested_drives[name]))
 
+    pending_ranges = []
+    for name, limits in repairs.get('revolute_test_ranges_deg', {}).items():
+        prim = joints.get(name)
+        if not prim or not prim.IsA(UsdPhysics.RevoluteJoint):
+            _fail('revolute_test_ranges_deg must name an existing native revolute joint')
+        joint = UsdPhysics.RevoluteJoint(prim)
+        attrs = [joint.GetLowerLimitAttr(), joint.GetUpperLimitAttr()]
+        source_limits = [attr.Get() for attr in attrs]
+        if (not all(attr.HasAuthoredValueOpinion() for attr in attrs)
+                or any(type(v) not in (int, float) or not math.isfinite(v) for v in source_limits)
+                or source_limits[1] - source_limits[0] < 360
+                or not source_limits[0] <= limits[0] < limits[1] <= source_limits[1]):
+            _fail('revolute test range must reduce an authored full-turn range within its original limits')
+        pending_ranges.append((name, attrs, source_limits, limits))
+
     masses = []
     for name, value in requested_masses.items():
         UsdPhysics.MassAPI.Apply(bodies[name]).CreateMassAttr(value)
@@ -276,9 +340,18 @@ def apply_native_repairs(stage, repairs):
                        'derived': {'type': 'force', 'stiffness': 0., 'damping': 0., 'max_effort': maximum,
                                    'target_position': 0., 'target_velocity': 0.},
                        'provenance': 'explicit_neutral_drive_not_original_behavior'})
-    return {'schema': 'simscene.native_physics_repairs.v1', 'reason': repairs['reason'],
+    ranges = []
+    for name, attrs, source_limits, limits in pending_ranges:
+        for attr, value in zip(attrs, limits):
+            attr.Set(value)
+        ranges.append({'relative_prim_path': name, 'source_limits_deg': source_limits,
+                       'derived_limits_deg': limits, 'provenance': 'explicit_reduced_revolute_test_range'})
+    report = {'schema': 'simscene.native_physics_repairs.v1', 'reason': repairs['reason'],
             'masses': masses, 'drives': drives,
             'material_density_overrides':[{'collider_path':path,**item,
                 'provenance':'authored_material_density_overridden_by_explicit_body_mass'}
                 for path,item in sorted(material_overrides.items())],
             'scope': 'Only the derived layer is edited; source values and original drive behavior are not asserted for the repair.'}
+    if ranges:
+        report['revolute_test_ranges'] = ranges
+    return report

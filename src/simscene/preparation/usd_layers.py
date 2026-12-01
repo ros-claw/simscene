@@ -1,4 +1,5 @@
 """SDK-only layer construction: immutable source snapshot and local derived package."""
+from contextlib import ExitStack
 import hashlib
 import json
 import math
@@ -7,6 +8,7 @@ from pathlib import Path
 import shutil
 from .profiles import PreparationError,validate_parameters,preparation_key,source_identity,PROFILE_VERSION
 from .glb_convert import CONVERTER,validate_glb,convert,probe,predecode_glb
+from .usdz import MAX_PACKAGE_BYTES,TEXTURES,USD_LAYERS,open_native_source
 
 
 def _sha(path):
@@ -82,8 +84,55 @@ def _strip_physics(stage):
             if prop.GetName().startswith(('physics:','physx')):prim.RemoveProperty(prop.GetName())
 
 
-def _localize_flattened(source_stage, destination, output):
+
+def _copy_texture(source, output):
+    digest=_sha(source)
+    destination=output/'derived'/'textures'/(digest+source.suffix.lower())
+    destination.parent.mkdir(exist_ok=True)
+    if not destination.exists():
+        shutil.copyfile(source,destination)
+    return './textures/'+destination.name
+
+
+def _localize_usdz(source_stage, destination, output, allowed_root):
+    from pxr import Usd,Sdf,UsdUtils
+
+    for prim in source_stage.TraverseAll():
+        for attr in prim.GetAttributes():
+            if attr.GetTypeName() in (Sdf.ValueTypeNames.Asset,Sdf.ValueTypeNames.AssetArray) and attr.GetNumTimeSamples():
+                raise PreparationError('physics_profile_unsupported','animated asset dependencies unsupported')
+    flattened=source_stage.Flatten(addSourceFileComment=False)
+    source_directory=Path(source_stage.GetRootLayer().realPath).parent
+    localized={}
+    invalid=set()
+
+    def localize(asset):
+        if not asset:
+            return asset
+        source=(source_directory/asset).resolve()
+        if not source.is_relative_to(allowed_root) or source.suffix.lower() not in TEXTURES or not source.is_file():
+            invalid.add(asset)
+            return asset
+        if source not in localized:
+            localized[source]=_copy_texture(source,output)
+        return localized[source]
+
+    UsdUtils.ModifyAssetPaths(flattened,localize)
+    if invalid:
+        # Avoid persisting the temporary directory in a failure receipt.
+        asset=Path(min(invalid)).name
+        raise PreparationError('dependency_missing',f'unsupported USDZ dependency after flattening: {asset}')
+    if not flattened.Export(str(destination)):
+        raise PreparationError('conversion_failed','cannot write the localized USDZ layer')
+    stage=Usd.Stage.Open(str(destination))
+    if not stage or stage.GetCompositionErrors():
+        raise PreparationError('conversion_failed','cannot open the localized USDZ layer')
+    return stage,[]
+
+def _localize_flattened(source_stage, destination, output, *, allowed_root=None):
     """Flatten compositions, then snapshot every resolved material/texture asset."""
+    if allowed_root is not None:
+        return _localize_usdz(source_stage,destination,output,allowed_root)
     from pxr import Usd,Sdf
     source_stage.Flatten().Export(str(destination))
     stage=Usd.Stage.Open(str(destination));runtime=[]
@@ -103,9 +152,7 @@ def _localize_flattened(source_stage, destination, output):
                     raise PreparationError('dependency_missing',f'unresolved USD dependency: {asset.path}')
                 if source.suffix.lower()=='.mdl':
                     raise PreparationError('dependency_missing','custom MDL requires an explicitly localized module closure')
-                digest=_sha(source);dest=output/'derived'/'textures'/(digest+source.suffix.lower());dest.parent.mkdir(exist_ok=True)
-                if not dest.exists():shutil.copyfile(source,dest)
-                changed.append(Sdf.AssetPath('./textures/'+dest.name))
+                changed.append(Sdf.AssetPath(_copy_texture(source,output)))
             if values and values[0] is not None:
                 attr.Set(changed if attr.GetTypeName()==Sdf.ValueTypeNames.AssetArray else changed[0])
     stage.GetRootLayer().Save()
@@ -135,18 +182,30 @@ def _proxy_covers_surfaces(proxy,surfaces,tolerance):
     return max(errors)
 
 
-def prepare_acquired(acquired, profile, parameters, target, output_dir, *, app=None):
+
+def _remaining_staging_bytes(output, budgets):
+    from .worker import staging_bytes
+
+    return budgets['staging_bytes']-staging_bytes(output)-staging_bytes(output.parent/'source')
+
+def prepare_acquired(acquired, profile, parameters, target, output_dir, *, app=None, budgets=None):
     if profile=='environment_v1':
         from .environment_layer import prepare_environment
         return prepare_environment(acquired,parameters,target,output_dir)
-    from pxr import Usd,UsdGeom,UsdPhysics,UsdShade,Gf,PhysxSchema
+    with ExitStack() as sources:
+        return _prepare_acquired(acquired,profile,parameters,target,output_dir,app,sources,budgets)
+
+
+def _prepare_acquired(acquired,profile,parameters,target,output_dir,app,sources,budgets):
+    from pxr import Usd,UsdGeom,UsdPhysics,UsdShade,Gf
     from .inspect import inspect_stage,hull_fidelity,validate_support
     parameters=validate_parameters(profile,parameters)
     output=Path(output_dir).resolve();output.mkdir(parents=True,exist_ok=True)
     if any(output.iterdir()):raise PreparationError('verification_failed','preparation output must be empty')
     root,source_hash,closure_hash=_snapshot(acquired,output)
     derived=output/'derived';derived.mkdir()
-    is_glb=root.suffix.lower()=='.glb';conversion=None
+    suffix=root.suffix.lower();is_glb=suffix=='.glb';conversion=None
+    package_directory=package_inventory=None
     if is_glb:
         admission=validate_glb(root,rigid=profile=='rigid_prop_v1')
         converter_input=root;predecode=None
@@ -156,9 +215,13 @@ def prepare_acquired(acquired, profile, parameters, target, output_dir, *, app=N
         conversion=convert(converter_input,derived/'converted.usda',app=app)
         if predecode is not None:conversion['predecode']=predecode
         source_stage=Usd.Stage.Open(str(derived/'converted.usda'))
-    elif root.suffix.lower() in {'.usd','.usda','.usdc'}:
-        source_stage=Usd.Stage.Open(str(root))
-    else:raise PreparationError('unsupported_codec','M1 supports GLB or native USD root')
+    elif suffix in USD_LAYERS | {'.usdz'}:
+        maximum=MAX_PACKAGE_BYTES
+        if budgets is not None and suffix=='.usdz':
+            maximum=min(maximum,budgets['unpacked_bytes'],_remaining_staging_bytes(output,budgets))
+        source_stage,package_directory,package_inventory=sources.enter_context(
+            open_native_source(root,max_member_bytes=maximum,scratch_parent=derived))
+    else:raise PreparationError('unsupported_codec','M1 supports GLB, native USD and bounded local USDZ')
     if not source_stage:raise PreparationError('conversion_failed','USD open failed')
     original=inspect_stage(source_stage)
     physics=bool(original['rigid_bodies'] or original['colliders'] or original['joints'] or original['articulations'])
@@ -188,12 +251,23 @@ def prepare_acquired(acquired, profile, parameters, target, output_dir, *, app=N
                 if native_graph['static_collider_paths']:
                     raise PreparationError('physics_profile_unsupported','two-DOF profile does not yet support static colliders outside its rigid links')
                 for entry in native_graph['joint_map'].values():runtime_joint(entry)
-    visual,runtime=_localize_flattened(source_stage,derived/'visual.usda',output)
+    visual,runtime=_localize_flattened(source_stage,derived/'visual.usda',output,allowed_root=package_directory)
+    if package_inventory is not None and budgets is not None and _remaining_staging_bytes(output,budgets)<0:
+        raise PreparationError('budget_exceeded','USDZ localization exceeds the preparation staging cap')
+    sources.close()
     physics_repairs=None
-    if profile=='articulated_prop_v1' and parameters['source_physics_policy']=='repair_explicit':
+    if profile in {'articulated_prop_v1','articulated_prop_v2'} and parameters['source_physics_policy']=='repair_explicit':
         from .native_repairs import apply_native_repairs
         physics_repairs=apply_native_repairs(visual,parameters['native_physics_repairs'])
-        inspect_articulation(visual)
+        if profile=='articulated_prop_v1':
+            inspect_articulation(visual)
+        else:
+            from .articulation_v2 import inspect_articulation_v2,runtime_joint
+            checked=inspect_articulation_v2(visual)
+            if checked['static_collider_paths']:
+                raise PreparationError('physics_profile_unsupported','two-DOF profile does not yet support static colliders outside its rigid links')
+            for entry in checked['joint_map'].values():
+                runtime_joint(entry)
         visual.GetRootLayer().Save()
     if profile=='visual_prop_v1' and physics and parameters['source_physics_policy']!='replace_visual_only':
         raise PreparationError('physics_profile_unsupported','visual profile must explicitly replace source physics')
@@ -230,6 +304,7 @@ def prepare_acquired(acquired, profile, parameters, target, output_dir, *, app=N
         container_report=check_geometry(stage,parameters['container_proxy'],parameters['proxy_tolerance_m'])
         body_map=author_walls(stage,parameters['container_proxy'],parameters)
     elif profile=='rigid_prop_v1':
+        from pxr import PhysxSchema
         shape_report=hull_fidelity(stage,parameters['proxy_tolerance_m'])
         body=stage.GetPrimAtPath('/Asset/Body');UsdPhysics.RigidBodyAPI.Apply(body).CreateRigidBodyEnabledAttr(True)
         UsdPhysics.MassAPI.Apply(body).CreateMassAttr(parameters['mass_kg'])
@@ -271,11 +346,12 @@ def prepare_acquired(acquired, profile, parameters, target, output_dir, *, app=N
             'runtime_verification':'unverified','runtime_validation':{'status':'not_run','physical_steps':0},'physical_steps':0,'conversion':conversion}
     if profile in {'articulated_prop_v1','articulated_prop_v2'}:
         report.update(joint_map=joint_map,articulation_report=articulation_report,
-                      physical_material_assumption=('native materials preserved; explicitly listed experimental masses and neutral drives authored in derived layer' if physics_repairs else 'preserved native source values; no material or mass rewrite'),
+                      physical_material_assumption=('native materials preserved; experiment-specific edits enumerated in physics_repairs' if physics_repairs else 'preserved native source values; no material or mass rewrite'),
                       inertia={'status':('explicit_experimental_mass_inertia_runtime_check_required' if physics_repairs else 'native_mass_preserved_inertia_authored_or_engine_computed_runtime_check_required')})
         if physics_repairs is not None:report['physics_repairs']=physics_repairs
     elif profile=='container_v1':
         report.update(container_report=container_report)
+    if package_inventory is not None:report['source_usdz']=package_inventory
     report['files']=[{'path':f.relative_to(output).as_posix(),'size_bytes':f.stat().st_size,'sha256':_sha(f)} for f in sorted(output.rglob('*')) if f.is_file()]
     _json(output/'manifest.json',report)
     return dict(report,manifest_path=str(output/'manifest.json'),manifest_sha256=_sha(output/'manifest.json'))

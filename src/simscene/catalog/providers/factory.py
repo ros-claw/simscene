@@ -1,7 +1,7 @@
 """Explicit adapter selection; an unknown adapter can never become NVIDIA search."""
 
 
-INDEX_REFRESH_ADAPTERS = frozenset({'abo', 'hf_manifest', 'usdcraft', 'http_assets'})
+INDEX_REFRESH_ADAPTERS = frozenset({'abo', 'hf_manifest', 'usdcraft', 'http_assets', 'neoworld', 'amara', 'molmo'})
 
 
 def make_provider(store, source, config):
@@ -21,6 +21,15 @@ def make_provider(store, source, config):
     if source.adapter=='artvip':
         from .artvip import ArtVIPProvider
         return ArtVIPProvider(store,source,max_index_bytes=min(4*1024**2,cap))
+    if source.adapter=='amara':
+        from .amara import AmaraProvider
+        return AmaraProvider(store,source,max_index_bytes=cap)
+    if source.adapter=='neoworld':
+        from .neoworld import NeoWorldProvider
+        return NeoWorldProvider(store,source,max_index_bytes=cap)
+    if source.adapter=='molmo':
+        from .molmo import MolmoProvider
+        return MolmoProvider(store,source)
     if source.adapter=='simready_package':
         from .simready_package import SimReadyPackageProvider
         return SimReadyPackageProvider(store,source,max_index_bytes=min(4*1024**2,cap))

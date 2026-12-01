@@ -455,6 +455,10 @@ class PreparedArticulationState:
         np=self.np;expected=self.authored['bodies']
         def transform(path):
             body=expected[path];q=body['orientation_wxyz'];return [*body['position'],*q[1:],q[0]]
+        from .initial_state import restore_local_ops
+        # PhysX can respond to USD transform edits even while paused. Restore
+        # the authored ops before setting the final world-space tensor state.
+        restore_local_ops(self.stage, self.authored)
         if self.rigid:
             indices=np.arange(len(self.rigid_paths),dtype=np.uint32)
             self.rigid.set_transforms(np.asarray([transform(p) for p in self.rigid_paths],dtype=np.float32),indices)
@@ -475,16 +479,28 @@ class PreparedArticulationState:
         self.sim.update_articulations_kinematic()
         if self.two_dof_articulations and self._is_paused() is not True:
             raise RuntimeError('timeline resumed during two-DOF initialization')
-        from .initial_state import restore_local_ops
-        restore_local_ops(self.stage,self.authored);self.reset_count=1
+        self.reset_count=1
         observed=self.read();position_error=0.;rotation_error=0.;speed=0.
+        mismatches = {}
         for path,body in expected.items():
-            position_error=max(position_error,float(np.linalg.norm(np.asarray(observed['positions'][path])-body['position'])))
+            body_position_error = float(np.linalg.norm(np.asarray(observed['positions'][path]) - body['position']))
             a=np.asarray(observed['orientations_wxyz'][path]);b=np.asarray(body['orientation_wxyz'])
-            rotation_error=max(rotation_error,float(min(np.linalg.norm(a-b),np.linalg.norm(a+b))))
-            speed=max(speed,float(np.linalg.norm(observed['linear_velocities_m_s'][path])),float(np.linalg.norm(observed['angular_velocities_rad_s'][path])))
-        if position_error>1e-6 or rotation_error>1e-6 or speed>1e-7:
-            raise RuntimeError('native articulation strict authored-pose/zero-velocity reset mismatch')
+            body_rotation_error = float(min(np.linalg.norm(a - b), np.linalg.norm(a + b)))
+            body_speed = max(float(np.linalg.norm(observed['linear_velocities_m_s'][path])),
+                             float(np.linalg.norm(observed['angular_velocities_rad_s'][path])))
+            position_error = max(position_error, body_position_error)
+            rotation_error = max(rotation_error, body_rotation_error)
+            speed = max(speed, body_speed)
+            if body_position_error > 1e-6 or body_rotation_error > 1e-6 or body_speed > 1e-7:
+                mismatches[path] = {
+                    'position_error_m': body_position_error, 'quaternion_error': body_rotation_error,
+                    'authored_position_m': body['position'],
+                    'native_position_m': observed['positions'][path],
+                    'linear_velocity_m_s': observed['linear_velocities_m_s'][path],
+                    'angular_velocity_rad_s': observed['angular_velocities_rad_s'][path],
+                }
+        if mismatches:
+            raise RuntimeError(f'native articulation strict authored-pose/zero-velocity reset mismatch: {mismatches}')
         self._reset_verified=True
         return {'applied':True,'phase':'before_task_start','reset_count':1,'body_paths':self.paths,
                 'authored_pose_capture_phase':self.authored['phase'],'authored_pose_readback_max_error_m':position_error,

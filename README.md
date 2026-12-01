@@ -52,9 +52,12 @@ This table is generated from the
 | [gso-glb](https://huggingface.co/datasets/codepawl/scanned-objects-glb) | enabled | yes | GLB |
 | [usdcraft](https://huggingface.co/datasets/nvidia/USDCraft-10K) | enabled | no | USD |
 | [artvip](https://huggingface.co/datasets/X-Humanoid/ArtVIP) | audited | no | USD |
+| [neoworld-10k](https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K) | audited | no | USDZ |
 | [polyhaven](https://polyhaven.com) | enabled | no | HDRI / material maps (selected IDs) |
 | [simready-central](https://nvidia-simready-central.hf.space) | audited | no | USD locators (metadata only) |
 | [projectsim-public](https://huggingface.co/datasets/projectsim/simready-assets) | audited | no | USD |
+| [amara-spatial-10k](https://huggingface.co/datasets/ZeroOneCreative/amara-spatial-10k) | audited | no | GLB metadata only |
+| [molmospaces-thor](https://huggingface.co/datasets/allenai/molmospaces) | audited | no | USD (eight THOR objects) |
 
 <!-- asset-sources:end -->
 
@@ -73,6 +76,8 @@ formats, licensing scope, and the recorded examples. See
 simscene catalog sources
 simscene catalog search 'notebook' --source abo-glb --limit 4
 simscene catalog search 'cabinet' --source usdcraft --limit 4
+# Available from the current main branch
+simscene catalog search 'microwave oven' --source neoworld-10k --limit 4
 ```
 
 Hugging Face discovery finds **candidate repositories**; it does not automatically

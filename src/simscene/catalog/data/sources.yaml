@@ -260,6 +260,18 @@ sources:
         revision: d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e
         contains_images: false
         contains_code: false
+      - path: Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm
+        format: json
+        size_bytes: null
+        revision: d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e
+        contains_images: false
+        contains_code: false
+      - path: Articulated_objects/small_appliances/microwave/microwave_1
+        format: json
+        size_bytes: null
+        revision: d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e
+        contains_images: false
+        contains_code: false
     acquisition_granularity: dependency_closure
     access:
       visibility: public
@@ -271,13 +283,138 @@ sources:
       per_asset_required: true
       note: Dataset card declaration; no separate per-object license was found.
     capabilities: {}
-    checked_at: '2026-11-16'
+    checked_at: '2026-12-01'
     evidence:
       - scope: static_source_review
         origin: pinned_huggingface_metadata_2026-11-16
         url: https://huggingface.co/datasets/X-Humanoid/ArtVIP/tree/d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e/Articulated_objects/small_furniture/door/door002
         runtime_validation: not_run
-        note: Only the explicitly listed object is indexed; USD dependencies and physics require selected-asset verification.
+        note: The original door002 entry remains pinned. The metadata response does not establish the USD dependency closure.
+      - scope: selected_object_tree_metadata
+        origin: pinned_huggingface_metadata_2026-12-01
+        url: https://huggingface.co/datasets/X-Humanoid/ArtVIP/tree/d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e/Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm
+        runtime_validation: not_run
+        note: The nonrecursive object tree pins one 13,378-byte USD root. The tree does not establish articulation or dependency completeness.
+      - scope: selected_object_tree_metadata
+        origin: pinned_huggingface_metadata_2026-12-01
+        url: https://huggingface.co/datasets/X-Humanoid/ArtVIP/tree/d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e/Articulated_objects/small_appliances/microwave/microwave_1
+        runtime_validation: not_run
+        note: The nonrecursive object tree pins one 29,742-byte USD root. No model files or runtime results were obtained for this selection.
+      - scope: selected_eket_native_hinge
+        profile_id: articulated_prop_v1
+        selected_asset:
+          source_id: artvip
+          asset_id: Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm
+          revision: d22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e
+        accepted_scope:
+          - Cold selected closure of seven files and 615,247 bytes, with original USD and texture content pinned.
+          - The derived stage preserves one native Z hinge and a fixed cabinet base, applies explicit experimental mass assumptions, and neutralizes the unbounded acceleration drive.
+          - The 360-step driven run reached both scheduled positions. The matched no-command control stayed within 0.000003 rad of its initial coordinate.
+        limitations:
+          - Only the pinned cabinet, derived repair and recorded PhysX runtime were checked.
+          - Scheduled hinge movement does not establish passive activation, original drive fidelity, or load capacity.
+          - Only metadata was checked for the microwave entry.
+        origin: simscene-local-artvip-pair-2026-12-01
+        evidence_basis: locally_executed
+        runtime_validation: pass
+        target: *id001
+        public_validation: docs/validation/artvip-eket-evidence.json
+  - schema_version: 1
+    source_id: neoworld-10k
+    kind: asset_dataset
+    homepage: https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K
+    repository: Doxi-AI/NeoWorld-10K
+    adapter: neoworld
+    state: audited
+    default_enabled: false
+    metadata_entries:
+      - path: manifest.jsonl
+        format: jsonl
+        size_bytes: 11674829
+        revision: 2ce0608fac64c3f35b084447deaf395f1a1a9b66
+        contains_images: false
+        contains_code: false
+    acquisition_granularity: asset_package
+    access:
+      visibility: public
+      gated: false
+      credentials_required: false
+    license_policy:
+      status: known
+      license: CC-BY-4.0
+      per_asset_required: true
+      note: Pinned dataset license and card with selected object attribution retained in its sidecars.
+    capabilities: {}
+    checked_at: '2026-12-01'
+    evidence:
+      - scope: static_source_review
+        origin: pinned_huggingface_metadata_2026-12-01
+        url: https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/blob/2ce0608fac64c3f35b084447deaf395f1a1a9b66/README.md
+        runtime_validation: not_run
+        note: Release 0.1 contains 1324 object rows. Selected USDZ and sidecars are content-pinned. Sidecar dynamics remain estimated and mimic requires independent support.
+      - scope: selected_drawer_native_mechanism
+        origin: simscene-local-neoworld-pairs-2026-12-01
+        evidence_basis: locally_executed
+        runtime_validation: pass
+        selected_asset:
+          asset_id: fur_drawer_storage_unit-c7fa4c7f84--00005
+          revision: 2ce0608fac64c3f35b084447deaf395f1a1a9b66
+          source_id: neoworld-10k
+        profile_id: articulated_prop_v1
+        target:
+          engine: physx
+          isaac_version: 6.2.0-rc.14+release.52805.02189a84.gl
+          platform: linux-x86_64
+          usd_version: 0.25.11
+        public_validation: docs/validation/neoworld-mechanisms-evidence.json
+        accepted_scope:
+        - Matched 540-step positive and no-drive control.
+        - An independent rigid payload co-travelled 19.5 cm with the native drawer through observed contact.
+        limitations:
+        - This payload, placement, floor and drive recipe define the verified scope.
+        - The accepted pair is a camera-free mechanical test with explicit experimental drives.
+      - scope: selected_scissors_native_mechanism
+        origin: simscene-local-neoworld-pairs-2026-12-01
+        evidence_basis: locally_executed
+        runtime_validation: pass
+        selected_asset:
+          asset_id: oe_paper_scissors-7170b13eff--00002
+          revision: 2ce0608fac64c3f35b084447deaf395f1a1a9b66
+          source_id: neoworld-10k
+        profile_id: articulated_prop_v1
+        target:
+          engine: physx
+          isaac_version: 6.2.0-rc.14+release.52805.02189a84.gl
+          platform: linux-x86_64
+          usd_version: 0.25.11
+        public_validation: docs/validation/neoworld-mechanisms-evidence.json
+        accepted_scope:
+        - Matched 420-step positive and no-drive control.
+        - The hinge opened to 0.7290 rad and returned toward closed, with independent body-frame agreement.
+        limitations:
+        - Only articulation opening and closing were exercised.
+        - The accepted pair is a camera-free mechanical test with explicit experimental drives.
+      - scope: selected_microwave_native_mechanism
+        origin: simscene-local-neoworld-pairs-2026-12-01
+        evidence_basis: locally_executed
+        runtime_validation: pass
+        selected_asset:
+          asset_id: kit_microwave_oven-c6ad157260--00002
+          revision: 2ce0608fac64c3f35b084447deaf395f1a1a9b66
+          source_id: neoworld-10k
+        profile_id: articulated_prop_v2
+        target:
+          engine: physx
+          isaac_version: 6.2.0-rc.14+release.52805.02189a84.gl
+          platform: linux-x86_64
+          usd_version: 0.25.11
+        public_validation: docs/validation/neoworld-mechanisms-evidence.json
+        accepted_scope:
+        - Matched 510-step positive and selector-drive-removed control.
+        - Two independent revolute coordinates were measured natively and from body frames.
+        limitations:
+        - The derived selector interval is 0 to 90 degrees. The source archive retains the original full-turn interval.
+        - The accepted pair is a camera-free mechanical test with explicit experimental drives.
   - schema_version: 1
     source_id: polyhaven
     kind: asset_dataset
@@ -469,3 +606,72 @@ sources:
           - Zero-download source-closure and prepared-snapshot eviction/restore with exact content identity.
     schema_version: 1
     repository: projectsim/simready-assets
+  - schema_version: 1
+    source_id: amara-spatial-10k
+    kind: asset_dataset
+    homepage: https://huggingface.co/datasets/ZeroOneCreative/amara-spatial-10k
+    repository: ZeroOneCreative/amara-spatial-10k
+    adapter: amara
+    state: audited
+    default_enabled: false
+    metadata_entries:
+      - path: index.parquet
+        format: parquet
+        size_bytes: 5639788
+        revision: 84b55a562bf2c98dd5e47d71b6339edac56870f8
+        contains_images: false
+        contains_code: false
+      - path: manifest.parquet
+        format: parquet
+        size_bytes: 399198
+        revision: 84b55a562bf2c98dd5e47d71b6339edac56870f8
+        contains_images: false
+        contains_code: false
+    acquisition_granularity: null
+    access:
+      visibility: public
+      gated: false
+      credentials_required: false
+    license_policy:
+      status: known
+      license: CC-BY-4.0
+      per_asset_required: true
+    capabilities: {}
+    checked_at: '2026-12-01'
+    evidence:
+      - scope: static_source_review
+        origin: simscene-amara-parquet-review-2026-12-01
+        runtime_validation: not_run
+        note: Two Parquet indexes totalling 6,038,986 bytes and an exact join of 10,071 generated-object IDs. No TAR or embedded metadata preview download. Generated AABB, origin anchors and quality metrics are declared details. No single-asset download or prepared physics role is supported.
+  - schema_version: 1
+    source_id: molmospaces-thor
+    kind: asset_dataset
+    homepage: https://huggingface.co/datasets/allenai/molmospaces
+    repository: allenai/molmospaces
+    adapter: molmo
+    state: audited
+    default_enabled: false
+    metadata_entries:
+      - path: isaac__objects__thor__20260128/pkgs-00000-of-00001.parquet
+        format: parquet
+        size_bytes: 12190
+        revision: 5f802a46816ffc3520e59b5ef49fa8dafee8eeca
+        contains_images: false
+        contains_code: false
+    acquisition_granularity: category_archive
+    access:
+      visibility: public
+      gated: false
+      credentials_required: false
+    license_policy:
+      status: known
+      license: CC-BY-4.0
+      per_asset_required: false
+      attribution: Allen Institute for AI (Ai2), THOR object subset
+    capabilities: {}
+    checked_at: '2026-12-01'
+    evidence:
+      - scope: static_source_review
+        origin: simscene-molmospaces-thor-bounded-range-review-2026-12-01
+        runtime_validation: not_run
+        note: Eight unique default THOR USDA roots with pinned archive and selected member hashes. Three archives contain one object with alternate collider representations and five contain small selected categories. Catalog uses a bundled projection of the 382-row Parquet archive index. Acquisition requires HTTP 206 and exact range and byte count, and keeps the selected USDA, its textures and CC-BY-4.0 attribution. Visual-only replacement is the initial preparation scope.

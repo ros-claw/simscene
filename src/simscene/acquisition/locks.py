@@ -21,7 +21,8 @@ def cache_lock(directory):
         yield
 
 
-def copy_acquired_to_job(acquired, directory, destination, staging_budget_bytes=4 * 1024**3):
+def copy_acquired_to_job(acquired, directory, destination, staging_budget_bytes=4 * 1024**3, *,
+                         expected_cache_lock_bytes=None):
     """Copy verified inputs under the cache lock into an atomic private tree.
 
     The destination must not exist. Its temporary sibling is deliberately not
@@ -38,7 +39,8 @@ def copy_acquired_to_job(acquired, directory, destination, staging_budget_bytes=
         raise ValueError('job input destination already exists')
     destination.parent.mkdir(parents=True, exist_ok=True)
     with cache_lock(cache.directory):
-        result = cache._verified_cached(cache.directory / digest, digest, acquired['source'])
+        result = cache._verified_cached(cache.directory / digest, digest, acquired['source'],
+                                        expected_lock_bytes=expected_cache_lock_bytes)
         manifest = hashlib.sha256(json.dumps(result['files'], sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
         if result.get('manifest_sha256') not in (None, manifest) or acquired.get('manifest_sha256') not in (None, manifest) or acquired.get('source_manifest_hash') not in (None, manifest):
             raise SearchError('acquired manifest changed')
