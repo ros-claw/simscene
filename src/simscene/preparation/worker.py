@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import time
@@ -37,6 +38,21 @@ def terminate_group(process):
     if alive():raise RuntimeError('cancellation_unconfirmed: SDK process group still exists')
 
 
+
+def staging_bytes(directory):
+    """Count preparation files that still exist while the SDK writes scratch."""
+    size = 0
+    for base, _, filenames in os.walk(directory, followlinks=False):
+        for name in filenames:
+            try:
+                info = (Path(base)/name).stat()
+            except FileNotFoundError:
+                continue
+            if stat.S_ISREG(info.st_mode):
+                size += info.st_size
+    return size
+
+
 def run_sdk(root, task, config):
     from ..settings import get
     selected = task.get('plan',{}).get('toolchain_requirements',{}).get('isaac_launcher') or get('isaac_python')
@@ -57,7 +73,7 @@ def run_sdk(root, task, config):
                 if time.monotonic()-started > 1800: raise TimeoutError('SDK preparation exceeded 1800 seconds')
                 output = task.get('output_directory')
                 if output:
-                    used = sum(p.stat().st_size for base in (Path(output),root/'source') for p in base.rglob('*') if p.is_file())
+                    used = staging_bytes(Path(output))+staging_bytes(root/'source')
                     if used > task['plan']['budget_breakdown']['staging_bytes']:
                         raise ValueError('budget_exceeded: preparation staging exceeded hard cap')
                 time.sleep(.2)

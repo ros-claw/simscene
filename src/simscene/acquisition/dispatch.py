@@ -89,6 +89,22 @@ def acquire_selected(plan, *, config=None, job_directory=None):
     source_record = plan.get('source_snapshot', {})
     license_info = plan.get('license_decision')
     provenance = source_record.get('provenance') or {}
+    if descriptor.get('kind') == 'hf_molmo_archive':
+        from ..catalog.registry import load_registry
+        from .molmo import acquire_molmo
+        source = load_registry(config.get('registry_path')).get(ref.source_id)
+        if source.state not in {'audited', 'enabled'} or source.adapter != 'molmo':
+            raise ValueError('MolmoSpaces THOR source is not admitted')
+        return acquire_molmo(descriptor, ref, limits, config, source_record, license_info, provenance,
+                             plan['profile_id'], plan['parameters'], job_directory)
+    if descriptor.get('kind') == 'hf_neoworld_usdz':
+        from ..catalog.registry import load_registry
+        from .neoworld import acquire_neoworld
+        source = load_registry(config.get('registry_path')).get(ref.source_id)
+        if source.state not in {'audited', 'enabled'} or source.adapter != 'neoworld':
+            raise ValueError('NeoWorld source is not admitted')
+        return acquire_neoworld(descriptor, ref, limits, config, source_record, license_info, provenance,
+                                plan['profile_id'], job_directory)
     if descriptor.get('kind') == 'http_files' and ref.source_id=='polyhaven':
         from ..catalog.registry import load_registry
         source=load_registry(config.get('registry_path')).get(ref.source_id)

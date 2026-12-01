@@ -103,7 +103,9 @@ def _summary(record, decision, detail, experimental, provider_rank=0):
         gaps.append('dimensions_unknown')
     if record.physics is None:
         gaps.append('physics_unknown')
-    if availability.get('estimated_download_bytes') is None:
+    if availability.get('status') == 'metadata_only':
+        gaps.append('metadata_only')
+    elif availability.get('estimated_download_bytes') is None:
         gaps.append('acquisition_size_unknown')
     return {'ref': record.ref.to_dict(), 'title': clipped(record.title), '_provider_rank': provider_rank,
             'category': clipped(record.category, 60), 'format': record.format,
@@ -271,7 +273,7 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
 
 
 def resolve_asset(ref, *, index_directory=None, registry_path=_CONFIGURED_REGISTRY):
-    """Resolve only a prior search/index selection; never inspect/fetch models."""
+    """Resolve a prior search/index selection and any bounded selected metadata; never fetch models."""
     from .models import AssetRef
     if isinstance(ref, dict):
         ref = AssetRef.from_dict(ref)
@@ -296,6 +298,18 @@ def resolve_asset(ref, *, index_directory=None, registry_path=_CONFIGURED_REGIST
     if source is not None and source.adapter == 'artvip':
         from .providers.artvip import ArtVIPProvider
         return ArtVIPProvider(store, source).resolve(ref)
+    if source is not None and source.adapter == 'molmo':
+        from .providers.molmo import MolmoProvider
+        return MolmoProvider(store, source).resolve(ref)
+    if ref.source_id == 'molmospaces-thor':
+        raise ValueError('MolmoSpaces THOR must be present in the configured registry before planning')
+    if source is not None and source.adapter == 'neoworld':
+        from .providers.factory import make_provider
+        provider = make_provider(store, source, configuration)
+        provider.configure(time.monotonic()+configuration['search_deadline_seconds'], [])
+        return provider.resolve(ref)
+    if ref.source_id == 'neoworld-10k':
+        raise ValueError('NeoWorld source must be present in the configured registry before planning')
     record = store.get(ref)
     if source is None and isinstance(record.provenance, dict) and record.provenance.get('repository') == 'nvidia/USDCraft-10K':
         raise ValueError('USDCraft source must be present in the configured registry before planning')

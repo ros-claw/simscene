@@ -21,7 +21,7 @@ def source_stage():
     return stage
 
 
-def test_two_dof_profile_is_preserve_only_and_has_distinct_identity():
+def test_two_dof_profile_has_distinct_identity_and_requires_declared_repairs():
     from simscene.preparation.profiles import preparation_key
     p=validate_parameters('articulated_prop_v2',parameters())
     assert p['source_physics_policy']=='preserve_valid'
@@ -116,3 +116,41 @@ def test_two_dof_world_anchor_follows_explicit_rigid_instance_placement(tmp_path
     parent.AddTranslateOp().Set(Gf.Vec3d(1,2,3));parent.AddRotateZOp().Set(35.)
     transform_world_anchors(stage,anchor)
     assert resolve_instance_v2(stage,anchor,manifest)['root_body'].endswith('/Links/Base')
+
+
+def test_two_dof_usdz_explicit_neutral_drive_and_test_range_replay(tmp_path):
+    from zipfile import ZipFile
+    from pxr import Usd, UsdPhysics
+    from simscene.preparation.articulation_v2 import verify_source_graph_v2
+    from simscene.preparation.usd_layers import prepare_acquired
+    from simscene.physics_binding import validate_asset_binding
+
+    stage = source_stage()
+    hinge = UsdPhysics.RevoluteJoint(stage.GetPrimAtPath('/Asset/Joints/Hinge'))
+    hinge.CreateLowerLimitAttr(0)
+    hinge.CreateUpperLimitAttr(360)
+    UsdPhysics.DriveAPI.Apply(hinge.GetPrim(), 'angular').CreateMaxForceAttr(float('inf'))
+    source = tmp_path / 'source.usdz'
+    with ZipFile(source, 'w') as archive:
+        archive.writestr('object.usda', stage.GetRootLayer().ExportToString())
+    before = source.read_bytes()
+    recipe = dict(parameters(), source_physics_policy='repair_explicit', native_physics_repairs={
+        'reason': 'Trial uses a finite drive and a reduced angle window.',
+        'missing_masses_kg': {}, 'neutralize_drives': {'Joints/Hinge': 50},
+        'revolute_test_ranges_deg': {'Joints/Hinge': [0, 90]},
+    })
+    report = prepare_acquired({'root': str(source)}, 'articulated_prop_v2', recipe,
+                              {'engine': 'physx', 'usd_version': '.'.join(map(str, Usd.GetVersion()))},
+                              tmp_path / 'prepared')
+    assert source.read_bytes() == before
+    assert report['source_usdz']['root_member'] == 'object.usda'
+    assert report['physics_repairs']['revolute_test_ranges'][0]['source_limits_deg'] == [0., 360.]
+    calculated = next(j for j in report['joint_map'].values() if j['type'] == 'revolute')
+    assert calculated['limits'] == pytest.approx([0., 1.5707963268])
+    assert calculated['drive']['max_force'] == 50.
+    binding = {'manifest_path': report['manifest_path'], 'manifest_sha256': report['manifest_sha256']}
+    manifest = validate_asset_binding(binding, require_dynamic=True, asset_path=report['asset_path'])
+    assert verify_source_graph_v2(tmp_path / 'prepared', manifest)
+    manifest['physics_repairs']['revolute_test_ranges'][0]['source_limits_deg'] = [0., 720.]
+    with pytest.raises(PreparationError, match='repair report differs'):
+        verify_source_graph_v2(tmp_path / 'prepared', manifest)

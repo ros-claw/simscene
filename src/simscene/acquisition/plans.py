@@ -49,7 +49,9 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
     if availability.get('gated') or availability.get('private'):
         blocking.append({'code':'source_gated','detail':'no automatic gated/private acquisition'})
     descriptor = availability.get('acquisition') or {}
-    if descriptor.get('kind') in {'hf_single_glb','hf_usd_package'} or ref.source_id == 'abo-glb':
+    unpacked_estimate = None
+    source_costs = {}
+    if descriptor.get('kind') in {'hf_single_glb','hf_usd_package','hf_neoworld_usdz'} or ref.source_id == 'abo-glb':
         ref.validate_selection(huggingface=True)
         from ..catalog.registry import load_registry
         source = load_registry(config.get('registry_path')).get(ref.source_id)
@@ -63,6 +65,21 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
             descriptor = dict(descriptor,additional_paths=descriptor.get('additional_paths',['LICENSE-CC-BY-4.0.txt']))
         if descriptor.get('kind')=='hf_usd_package' and not descriptor.get('files'):
             blocking.append({'code':'dependency_missing','detail':'native package requires a selected file content pin'})
+        if descriptor.get('kind') == 'hf_neoworld_usdz':
+            from .neoworld import validate_descriptor
+            from ..catalog.providers.neoworld import ARTICULATED_PROFILES
+            try:
+                validate_descriptor(descriptor, ref)
+            except ValueError as error:
+                blocking.append({'code': 'verification_failed', 'detail': str(error)})
+            if source.adapter != 'neoworld':
+                blocking.append({'code': 'source_unavailable', 'detail': 'NeoWorld source is not admitted'})
+            facts = descriptor.get('selected_articulation') or {}
+            if isinstance(facts, dict) and facts.get('mimic') and profile_id in ARTICULATED_PROFILES:
+                blocking.append({'code': 'physics_profile_unsupported',
+                                 'detail': ('NeoWorld selected sidecars declare mimic coupling. This articulated '
+                                            'profile does not preserve it. Use visual-only scope or inspect the '
+                                            'independent-joint microwave candidate kit_microwave_oven-c6ad157260--00002.')})
     if descriptor.get('kind') in {'hf_glb','hf_single_glb'} or ref.source_id == 'abo-glb':
         if runtime and not runtime.get('predecoder_configuration'):
             blocking.append({'code':'unsupported_codec','detail':'standard GLB preparation requires the verified meshopt predecoder; run asset probe after toolchain setup'})
@@ -79,7 +96,31 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
             blocking.append({'code':'source_unavailable','detail':'HTTP source has no reviewed acquisition adapter'})
         if profile_id!='environment_v1' or descriptor.get('asset_type')!='hdri':
             blocking.append({'code':'physics_profile_unsupported','detail':'selected HTTP files currently prepare only HDRI environment_v1; material maps have no geometry/physics role'})
-    elif descriptor.get('kind') != 'hf_usd_package':
+    elif descriptor.get('kind') == 'hf_molmo_archive':
+        from ..catalog.registry import load_registry
+        from .molmo import estimate_source_sizes, validate_descriptor
+        source = load_registry(config.get('registry_path')).get(ref.source_id)
+        if source.adapter != 'molmo' or source.state not in {'audited', 'enabled'}:
+            blocking.append({'code': 'source_unavailable', 'detail': 'MolmoSpaces THOR is not admitted'})
+        try:
+            selected = validate_descriptor(descriptor, ref)
+            cache_bytes, unpacked_estimate, cold_staging = estimate_source_sizes(selected, config['asset_cache_directory'])
+            source_costs = {'estimated_source_cache_bytes': cache_bytes,
+                            'estimated_cold_staging_bytes': cold_staging,
+                            'warm_source_cache_required': cold_staging > budgets['staging_bytes']}
+            if unpacked_estimate > budgets['unpacked_bytes']:
+                blocking.append({'code': 'budget_exceeded', 'detail': 'known expanded MolmoSpaces archive exceeds unpacked budget'})
+            if cache_bytes > min(budgets['staging_bytes'], config['asset_cache_capacity_bytes']):
+                blocking.append({'code': 'budget_exceeded', 'detail': 'selected MolmoSpaces closure exceeds cache capacity or minimum staging budget'})
+        except ValueError as error:
+            blocking.append({'code': 'verification_failed', 'detail': str(error)})
+        if profile_id != 'visual_prop_v1' or (normalized or {}).get('source_physics_policy') != 'replace_visual_only':
+            blocking.append({'code': 'physics_profile_unsupported',
+                             'detail': 'MolmoSpaces THOR currently admits visual_prop_v1 with replace_visual_only.'})
+    elif availability.get('status') == 'metadata_only':
+        blocking.append({'code': 'source_unavailable',
+                         'detail': 'Catalog metadata only. A bounded single-asset download is unavailable.'})
+    elif descriptor.get('kind') not in {'hf_usd_package', 'hf_neoworld_usdz'}:
         blocking.append({'code':'source_unavailable','detail':'source has no M1 acquisition adapter'})
     estimate = availability.get('estimated_download_bytes')
     if estimate is not None and (type(estimate) is not int or estimate < 0):
@@ -95,9 +136,10 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
         'converter_environment':runtime.get('predecoder_configuration') if runtime else None,
         'budget_breakdown':budgets,'acquisition':descriptor,'files':[], 'files_complete':False,
         'granularity':availability.get('granularity'), 'estimated_download_bytes':estimate,
-        'estimated_unpacked_bytes':None, 'unknown_sizes':True,'runtime_dependencies':[],
+        'estimated_unpacked_bytes':unpacked_estimate, 'unknown_sizes':unpacked_estimate is None,'runtime_dependencies':[],
         'content_identity':'pending_acquisition_content_lock', 'license_decision':license_info,
         'ready_to_fetch':not blocking,'blocking_reasons':blocking}
+    payload.update(source_costs)
     digest = payload_hash(payload); result = dict(payload, plan_id=digest, plan_payload_sha256=digest)
     folder = Path(config['home'])/'asset-plans'; folder.mkdir(parents=True, exist_ok=True)
     with (folder/'.plans.lock').open('a') as lock:

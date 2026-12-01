@@ -8,7 +8,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 class MetadataError(RuntimeError):
-    CODES=frozenset({'metadata_provider_failed','metadata_schema_changed','unsupported_filter','unsupported_query','source_gated','budget_exceeded'})
+    CODES=frozenset({'metadata_provider_failed','metadata_schema_changed','metadata_dependency_missing','unsupported_filter','unsupported_query','source_gated','budget_exceeded'})
     def __init__(self,message='',*,code='metadata_provider_failed'):
         if code not in self.CODES:raise ValueError('unknown metadata failure code')
         super().__init__(message if code=='metadata_provider_failed' else code+': '+message);self.code=code

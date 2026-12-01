@@ -22,16 +22,39 @@ REVISION = 'd22f2095bc9db29fdd4b60f4a3c4f8177e1f5e9e'
 FOLDER = 'Articulated_objects/small_furniture/door/door002'
 ROOT = FOLDER + '/model_door.usd'
 SHA = 'a5e596ad9be87033a4f9e02056d1b3baf125355ef0495a5c63b92d9004cec2be'
-TREE_PATH = '/api/datasets/X-Humanoid/ArtVIP/tree/' + REVISION + '/' + FOLDER + '?recursive=false&expand=true&limit=100'
+EKET = 'Articulated_objects/Ikea_furniture/EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm'
+MICROWAVE = 'Articulated_objects/small_appliances/microwave/microwave_1'
+ROOTS = {
+    FOLDER: (ROOT, 22536, SHA),
+    EKET: (EKET + '/model_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm.usd', 13378,
+           '755053fca818c2ad40c4bc8ea0bf7e3f3b6a71fbdc149c40ad4ba8e3b70213b9'),
+    MICROWAVE: (MICROWAVE + '/model_microwave_1.usd', 29742,
+                'bcc42a0d355dc752e2f241c7f520382563c86aea7b9ad8f87fa964e4cfe7f77f'),
+}
 
 
-def tree_payload():
+def tree_path(folder):
+    return ('/api/datasets/X-Humanoid/ArtVIP/tree/' + REVISION + '/' + folder
+            + '?recursive=false&expand=true&limit=100')
+
+
+TREE_PATH = tree_path(FOLDER)
+
+
+def tree_payload(folder=FOLDER):
     # The official tree metadata describes the root file and directories only.
+    root, size, sha = ROOTS[folder]
     return json.dumps([
-        {'type': 'directory', 'oid': 'a' * 40, 'size': 0, 'path': FOLDER + '/resource'},
-        {'type': 'file', 'oid': 'b' * 40, 'size': 22536, 'path': ROOT,
-         'lfs': {'oid': SHA, 'size': 22536, 'pointerSize': 130}},
+        {'type': 'directory', 'oid': 'a' * 40, 'size': 0, 'path': folder + '/resource'},
+        {'type': 'file', 'oid': 'b' * 40, 'size': size, 'path': root,
+         'lfs': {'oid': sha, 'size': size, 'pointerSize': 130}},
     ]).encode()
+
+
+def door_source():
+    source = load_registry().get('artvip')
+    entry, = (entry for entry in source.metadata_entries if entry.path == FOLDER)
+    return replace(source, metadata_entries=(entry,))
 
 
 class ArtVIPProviderTests(unittest.TestCase):
@@ -41,20 +64,32 @@ class ArtVIPProviderTests(unittest.TestCase):
         self.assertNotIn('artvip', {source.source_id for source in registry.select()})
 
     def test_search_is_metadata_only_and_plan_freezes_root_without_claiming_closure(self):
-        payload = tree_payload()
-        with tempfile.TemporaryDirectory() as directory, metadata_server({TREE_PATH: {'payload': payload}}) as (url, trace):
+        routes = {tree_path(folder): {'payload': tree_payload(folder)} for folder in ROOTS}
+        with tempfile.TemporaryDirectory() as directory, metadata_server(routes) as (url, trace):
             source = load_registry().get('artvip')
+            self.assertEqual({entry.path: entry.revision for entry in source.metadata_entries},
+                             dict.fromkeys(ROOTS, REVISION))
             config = config_fixture(directory)
             provider = make_provider(CatalogStore(config['index_directory']), source, config)
             provider.base_url = url
-            request = SearchRequest('door', source_ids=('artvip',), limit=10)
+            request = SearchRequest('door002', source_ids=('artvip',), limit=10)
             with patch('subprocess.Popen', side_effect=AssertionError('no runtime or downloader during metadata search')):
                 page = search_assets(request, providers={'artvip': provider}, index_directory=config['index_directory'])
                 warm = search_assets(request, providers={'artvip': provider}, index_directory=config['index_directory'])
+                for name, folder in (('eket', EKET), ('microwave', MICROWAVE)):
+                    selected = provider.search(SearchRequest(name)).items
+                    selected_record, = selected
+                    self.assertEqual(selected_record.ref.asset_id, folder)
+                    self.assertIsNone(selected_record.physics)
+                    self.assertFalse(selected_record.has_capability('declared_single_joint'))
+                    root, size, sha = ROOTS[folder]
+                    self.assertEqual(selected_record.availability['acquisition']['files'],
+                                     [{'path': root, 'size': size, 'sha256': sha}])
+                    self.assertFalse(selected_record.availability['acquisition']['files_complete'])
             self.assertEqual(page.status, 'ok')
             self.assertEqual(len(page.items), 1)
-            self.assertEqual([item['path'] for item in trace], [TREE_PATH])
-            self.assertEqual(page.budgets['metadata_bytes'], len(payload))
+            self.assertEqual([item['path'] for item in trace], [tree_path(entry.path) for entry in source.metadata_entries])
+            self.assertEqual(page.budgets['metadata_bytes'], sum(len(route['payload']) for route in routes.values()))
             self.assertEqual(page.budgets['model_bytes'], 0)
             self.assertEqual(warm.budgets['metadata_bytes'], 0)
             record = resolve_asset(page.items[0]['ref'], index_directory=config['index_directory'])
@@ -80,7 +115,7 @@ class ArtVIPProviderTests(unittest.TestCase):
 
     def test_invalid_tree_never_replaces_a_previous_good_index(self):
         routes = {TREE_PATH: {'payload': tree_payload()}}
-        source = load_registry().get('artvip')
+        source = door_source()
         root = json.loads(tree_payload())[1]
         cases = [
             [dict(root, lfs={'oid': 'not-a-sha', 'size': 22536})],
@@ -103,7 +138,7 @@ class ArtVIPProviderTests(unittest.TestCase):
                 self.assertEqual(provider.resolve(record.ref), record)
 
     def test_paginated_tree_is_rejected_instead_of_silently_indexing_a_partial_directory(self):
-        source = load_registry().get('artvip')
+        source = door_source()
         with tempfile.TemporaryDirectory() as directory:
             provider = make_provider(CatalogStore(directory), source, config_fixture(directory))
             def truncated(_url, **kwargs):
@@ -115,7 +150,7 @@ class ArtVIPProviderTests(unittest.TestCase):
             self.assertEqual(provider.snapshot, 'index_not_refreshed')
 
     def test_changed_explicit_selection_cannot_resolve_stale_index(self):
-        source = load_registry().get('artvip')
+        source = door_source()
         with tempfile.TemporaryDirectory() as directory, metadata_server({TREE_PATH: {'payload': tree_payload()}}) as (url, _):
             store = CatalogStore(directory)
             old = make_provider(store, source, config_fixture(directory))
@@ -128,7 +163,7 @@ class ArtVIPProviderTests(unittest.TestCase):
                 new.resolve(record.ref)
 
     def test_removed_source_cannot_resolve_a_cached_artvip_record(self):
-        source = load_registry().get('artvip')
+        source = door_source()
         with tempfile.TemporaryDirectory() as directory, metadata_server({TREE_PATH: {'payload': tree_payload()}}) as (url, _):
             provider = make_provider(CatalogStore(directory), source, config_fixture(directory))
             provider.base_url = url
@@ -138,7 +173,7 @@ class ArtVIPProviderTests(unittest.TestCase):
                     resolve_asset(record.ref, index_directory=directory)
 
     def test_frozen_plan_cannot_download_after_the_selected_registration_is_revoked(self):
-        source = load_registry().get('artvip')
+        source = door_source()
         selected = source.metadata_entries[0]
         other = replace(selected, path=FOLDER + '_other')
         original = replace(source, metadata_entries=(selected, other))
@@ -173,7 +208,7 @@ class ArtVIPProviderTests(unittest.TestCase):
                         download.assert_not_called()
 
     def test_plan_cannot_dispatch_a_package_or_root_outside_its_selected_directory(self):
-        source = load_registry().get('artvip')
+        source = door_source()
         with tempfile.TemporaryDirectory() as directory, metadata_server({TREE_PATH: {'payload': tree_payload()}}) as (url, _):
             config = config_fixture(directory)
             provider = make_provider(CatalogStore(config['index_directory']), source, config)
@@ -203,7 +238,7 @@ class ArtVIPProviderTests(unittest.TestCase):
                         download.assert_not_called()
 
     def test_an_unreviewed_revision_does_not_inherit_the_pinned_card_license(self):
-        source = load_registry().get('artvip')
+        source = door_source()
         unknown_revision = 'f' * 40
         changed = replace(source, metadata_entries=(replace(source.metadata_entries[0], revision=unknown_revision),))
         tree = TREE_PATH.replace(REVISION, unknown_revision)

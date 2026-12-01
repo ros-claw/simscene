@@ -82,21 +82,23 @@ geometry and finite limits. Static source declarations are not enough to prove
 independence: the worker also checks the actual PhysX joint-to-DOF mapping, and
 the dedicated verifier compares native readings with recorded link frames.
 Coupled, geared, mimic and tendon mechanisms, arbitrary link counts, and
-unsupported drives or repairs remain outside this profile. The reproducible
+unsupported drives remain outside this profile unless the preparation recipe explicitly replaces them with neutral finite drives and records the original values. The reproducible
 [two-drawer example](../examples/usdcraft_two_drawer/README.md) demonstrates two
 prismatic axes; two-hinge and mixed-axis models need their own runtime tests.
 
-ArtVIP is an explicitly selected, experimental source. The current registry
-contains **only one curated object directory**, `small_furniture/door/door002`;
-it is not a search index for all objects in the upstream dataset:
+ArtVIP is an explicitly selected, experimental source. The registry lists three
+curated object directories at one pinned revision, covering `door002`, the EKET
+35 cm cabinet with door, and `microwave_1`.
 
 ```bash
-simscene catalog search 'door' --source artvip
+simscene catalog search 'door002' --source artvip
+simscene catalog search 'eket' --source artvip
+simscene catalog search 'microwave' --source artvip
 ```
 
-The first search reads the selected directory's Hugging Face tree metadata at
-the fixed revision, without downloading the USD, textures, previews, or code.
-Its one root USD must have an unambiguous path and LFS SHA-256. The root's size
+The first search reads the three registered Hugging Face object trees at the
+fixed revision. It downloads only metadata. Each root USD must have an
+unambiguous path and LFS SHA-256. Its size
 is known, but the total dependency size is unknown until acquisition. A plan
 can be ready to fetch while the physical profile remains unverified. Selected
 preparation retrieves and checks the USD dependency closure under the normal
@@ -118,8 +120,83 @@ density contributions. It lists each affected collider, material and density.
 The original source closure remains unchanged in the package. This is an
 experiment, not a measurement of the manufactured object or a preservation of
 its original drive behavior. See the [door example](../examples/artvip_door/README.md).
+The EKET cabinet has its own selected preparation and matched articulated
+trial. Its 615,247-byte closure resolved locally, and the repaired native hinge
+passed scheduled open and return checks with a stationary no-command control.
+The [EKET evidence](validation/artvip-eket-evidence.json) records its exact
+source and assumptions. `microwave_1` has a pinned metadata entry only.
 Neither dataset membership nor a metadata result establishes a compatible
 profile, successful simulation, or physical behavior for other objects.
+
+### NeoWorld USDZ packages
+
+```bash
+simscene catalog refresh neoworld-10k
+simscene catalog search 'microwave oven' --source neoworld-10k --limit 5
+```
+
+The opt-in provider reads the pinned NeoWorld manifest with 1,324 entries.
+Resolving a selection reads the two selected articulation and physics sidecars.
+Acquisition records their hashes, the selected `object.usdz`, and the source's
+license and attribution. Preparation admits a bounded local USDZ closure,
+checks its authored asset references and keeps the original archive. The
+derived USD references local textures. A source record's joint descriptions
+and estimated scale remain declarations until the native graph is inspected
+and the resulting mechanism is exercised.
+
+The experimental `repair_explicit` policy can record finite neutral drives
+for unsupported native drives. A full-turn native revolute joint may declare a
+reduced test interval in `native_physics_repairs.revolute_test_ranges_deg`.
+The manifest records both intervals and replays the change from the immutable
+archive. Coupled mimic joints are blocked for both articulated profiles.
+
+Three [selected mechanism pairs](validation/neoworld-mechanisms-evidence.json)
+passed Isaac Sim checks: a drawer carrying an independent rigid box, a scissors
+hinge opening and returning, and a microwave door and selector moving in
+separate phases. Each has a matched control. The final mechanical trials were
+camera-free.
+
+### MolmoSpaces THOR domestic objects
+
+```bash
+simscene catalog search 'side table chair book' --source molmospaces-thor --limit 8
+```
+
+The opt-in catalog ships a curated projection of eight Ai2 THOR objects at the
+pinned Isaac data revision. Search uses the local projection. The download
+estimate covers the compressed source archive: three examples have one object,
+and five share a category archive. The host requests the exact byte range from
+the pinned Hugging Face shard, requires an HTTP 206 response matching that range,
+and checks the archive digest before bounded decompression. Cold acquisition
+requires the `zstd` executable. Plans report the cold staging estimate and
+indicate when only an existing source cache can fit the configured budget. The selected
+USD and local textures are retained with their attribution.
+
+Preparation currently admits the explicit visual-only profile. The original
+USD remains in the package, including its authored collision and joint data.
+The [eight-object evidence](validation/molmo-thor-evidence.json) records visual
+bounds, dependencies, and the inspected native colliders. The checked scope
+covers these THOR entries. Objaverse models and full scenes remain future work.
+
+### Amara lightweight catalog
+
+Install the optional Parquet reader into the Python environment that runs
+SimScene, for example from a source checkout.
+
+```bash
+python -m pip install '.[amara]'
+simscene catalog refresh amara-spatial-10k
+simscene catalog search 'wooden study desk lamp' --source amara-spatial-10k --limit 5
+```
+
+Only the two pinned Parquet metadata indexes are transferred. Together they
+are 6,038,986 bytes and join on 10,071 unique object IDs. Warm searches read the
+local index. Descriptions, categories and generated geometry estimates are
+available in the detail record. The provider keeps generated scale out of
+measured, metre-based search filters because the source includes extreme
+scale estimates. Amara entries report search-only availability. Portable MCP installations use
+the same catalog code. Install the Parquet reader into
+the MCP launcher's Python if that environment will refresh Amara.
 
 ABO is a community conversion of Amazon Berkeley Objects; preserve its source
 identity and CC-BY notices. NVIDIA search indexes upstream libraries with

@@ -269,8 +269,18 @@ class AssetCache:
             finally:
                 if os.path.exists(name): os.unlink(name)
 
-    def _verified_cached(self, target, digest, asset_url, touch=True):
-        lock = json.loads((target / 'simscene-lock.json').read_text())
+    def _verified_cached(self, target, digest, asset_url, touch=True, *, expected_lock_bytes=None):
+        lock_path = target / 'simscene-lock.json'
+        if expected_lock_bytes is None:
+            lock = json.loads(lock_path.read_text())
+        else:
+            if target.is_symlink() or lock_path.is_symlink() or not lock_path.is_file():
+                raise SearchError('verification_failed: cached package lock differs from its pin')
+            with lock_path.open('rb') as stream:
+                encoded = stream.read(len(expected_lock_bytes)+1)
+            if encoded != expected_lock_bytes:
+                raise SearchError('verification_failed: cached package lock differs from its pin')
+            lock = json.loads(encoded)
         if lock.get('package_sha256') != digest or lock.get('source') != asset_url:
             raise SearchError('Cached package lock does not match the request')
         files = lock.get('files')

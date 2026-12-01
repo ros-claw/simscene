@@ -177,3 +177,23 @@ def test_pair_rejects_boolean_result_seed_even_when_it_equals_locked_integer(tmp
         result['seed'] = actual
         update_run(root, result=result)
     assert verify_pair(positive, control)['passed'] is False
+
+
+def test_pair_uses_run_relative_repair_receipts_and_retains_their_digest_check(tmp_path):
+    from simscene.verification.articulated_asset_two_joint_pair import verify_pair
+
+    positive, control = paired_fixture(tmp_path)
+    for root in (positive, control):
+        result = json.loads((root / 'result.json').read_text())
+        result['body_bindings']['cabinet']['native_repairs_ref'] = {
+            'manifest_path': str(root / 'assets' / 'prepared-asset' / 'manifest.json'),
+            'manifest_sha256': 'a' * 64,
+            'json_pointer': '/physics_repairs',
+        }
+        update_run(root, result=result)
+    assert verify_pair(positive, control)['passed']
+
+    result = json.loads((control / 'result.json').read_text())
+    result['body_bindings']['cabinet']['native_repairs_ref']['manifest_sha256'] = 'b' * 64
+    update_run(control, result=result)
+    assert verify_pair(positive, control)['checks']['same_body_bindings'] is False

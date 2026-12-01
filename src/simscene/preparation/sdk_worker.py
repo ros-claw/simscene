@@ -38,7 +38,7 @@ def main():
                 raise ValueError('plan_environment_changed: SDK predecoder differs from frozen plan')
             from simscene.preparation import prepare_acquired
             result = prepare_acquired(task['acquired'], plan['profile_id'], plan['parameters'],
-                                      plan['target'], task['output_directory'], app=app)
+                                      plan['target'], task['output_directory'], app=app, budgets=plan['budget_breakdown'])
             write(task['output'], result)
     except BaseException as error:
         # Kit fast shutdown can exit before Python prints an uncaught exception.

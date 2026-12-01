@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 from .models import SourceRecord
 
-KNOWN_ADAPTERS = frozenset({'nvidia', 'abo', 'hf_manifest', 'usdcraft', 'artvip', 'simready_package', 'http_assets', 'simready_central'})
+KNOWN_ADAPTERS = frozenset({'nvidia', 'abo', 'hf_manifest', 'usdcraft', 'artvip', 'neoworld', 'amara', 'molmo', 'simready_package', 'http_assets', 'simready_central'})
 MAX_REGISTRY_BYTES = 1024 * 1024
 
 
@@ -19,7 +19,19 @@ def validate_source(record: dict) -> SourceRecord:
         raise ValueError('USDCraft adapter requires its audited native source repository')
     if source.adapter == 'artvip' and source.repository != 'X-Humanoid/ArtVIP':
         raise ValueError('ArtVIP adapter requires its audited native source repository')
-    if source.adapter in {'abo','hf_manifest','usdcraft','artvip','simready_package'}:
+    if source.adapter == 'amara':
+        from .providers.amara import validate_amara_source
+        validate_amara_source(source)
+    if source.adapter == 'molmo':
+        from .providers.molmo import validate_molmo_source
+        validate_molmo_source(source)
+    if source.adapter == 'neoworld':
+        from .providers.neoworld import SOURCE_ID, REPOSITORY, REVISION, MANIFEST_PATH
+        entries = source.metadata_entries
+        if (source.source_id != SOURCE_ID or source.repository != REPOSITORY or len(entries) != 1
+                or (entries[0].path, entries[0].format, entries[0].revision) != (MANIFEST_PATH, 'jsonl', REVISION)):
+            raise ValueError('NeoWorld adapter requires its exact pinned source and manifest')
+    if source.adapter in {'abo','hf_manifest','usdcraft','artvip','neoworld','simready_package'}:
         import re
         if not source.repository or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',source.repository):
             raise ValueError('HF adapter requires an explicit repository')

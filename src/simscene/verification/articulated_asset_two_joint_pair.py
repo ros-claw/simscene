@@ -153,7 +153,8 @@ def verify_pair(positive_directory, control_directory, case_path=None):
         control_spec = _document(control_root, 'spec.json')
         checks['same_runtime_seed_device_and_steps'] = _same_runtime(positive_lock, control_lock, positive, control)
         checks['same_body_bindings'] = (isinstance(positive.get('body_bindings'), dict)
-            and positive['body_bindings'] == control.get('body_bindings'))
+            and _normalize(positive['body_bindings'], positive_root)
+            == _normalize(control.get('body_bindings'), control_root))
         checks['same_stage'] = _stage(positive_root) == _stage(control_root)
 
         name, obj = next(iter(positive_case['objects'].items()))

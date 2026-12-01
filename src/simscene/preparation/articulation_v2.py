@@ -328,6 +328,8 @@ def inspect_articulation_v2(stage, root=None):
 
 def runtime_joint(entry):
     """Convert a supported native force drive to the existing SI contract."""
+    if entry['type']=='revolute' and entry['limits'][1]-entry['limits'][0]>=math.tau:
+        _fail('two-DOF runtime requires a revolute interval below one full turn')
     result=copy.deepcopy(entry);drive=entry.get('drive')
     if drive is None:return result
     effort=drive.get('max_force');stiffness=drive.get('stiffness');damping=drive.get('damping')
@@ -338,7 +340,7 @@ def runtime_joint(entry):
     angular=entry['type']=='revolute';gain=180/math.pi if angular else 1.;position=math.pi/180 if angular else 1.
     result['drive']={'stiffness':stiffness*gain,'damping':damping*gain,'max_effort':effort,
         'target_position':target*position,'target_velocity':velocity*position,
-        'provenance':'preserved_native_force_drive_normalized_to_SI'}
+        'provenance':drive.get('provenance','preserved_native_force_drive_normalized_to_SI')}
     return result
 
 
@@ -346,7 +348,6 @@ def verify_source_graph_v2(package,manifest):
     """Compare a preserved source and its prepared physical graph and geometry."""
     from pathlib import Path
     from pxr import Usd
-    from .articulation import _verify_physical_prims
     package=Path(package);source_root=manifest.get('source_root')
     candidates=[item['path'] for item in manifest.get('files',[])
                 if item.get('path','').startswith('source/') and item.get('sha256')==manifest.get('source_sha256')]
@@ -354,8 +355,24 @@ def verify_source_graph_v2(package,manifest):
         if source_root not in candidates:_fail('two-DOF source root differs from its hashed snapshot')
         candidates=[source_root]
     if len(candidates)!=1:_fail('two-DOF source snapshot must identify one native USD root')
-    source=Usd.Stage.Open(str(package/candidates[0]));prepared=Usd.Stage.Open(str(package/manifest['main']))
-    if not source or not prepared:_fail('two-DOF source or prepared USD could not be opened')
+    from .usdz import open_native_source
+    with open_native_source(package/candidates[0]) as (source, _, inventory):
+        if not source:_fail('two-DOF source USD could not be opened')
+        if inventory!=manifest.get('source_usdz'):_fail('USDZ member inventory differs from the hashed source')
+        prepared=Usd.Stage.Open(str(package/manifest['main']))
+        if not prepared:_fail('two-DOF prepared USD could not be opened')
+        return _verify_prepared_graph(source,prepared,manifest)
+
+
+def _verify_prepared_graph(source,prepared,manifest):
+    from pxr import Usd
+    from .articulation import _verify_physical_prims
+    from .native_repairs import apply_native_repairs,annotate_repaired_graph
+    repairs=manifest.get('parameters',{}).get('native_physics_repairs')
+    if repairs is not None:
+        source=Usd.Stage.Open(source.Flatten())
+        if apply_native_repairs(source,repairs)!=manifest.get('physics_repairs'):
+            _fail('source physics repair report differs from the hashed source')
     graph=inspect_articulation_v2(source)
     def wrap(path):return 'Native'+('/'+path if path else '')
     for entry in graph['body_map'].values():
@@ -366,7 +383,9 @@ def verify_source_graph_v2(package,manifest):
         for entry in graph[mapping].values():entry['relative_prim_path']=wrap(entry['relative_prim_path'])
     for key in ('fixed_joint_paths','articulation_root_paths','static_collider_paths'):
         graph[key]=[wrap(p) for p in graph[key]]
-    if graph!=manifest.get('articulation_report'):_fail('two-DOF prepared graph differs from its source')
+    if repairs is not None:
+        graph=annotate_repaired_graph(graph,repairs)
+    if graph!=manifest.get('articulation_report'):_fail('two-DOF prepared graph differs from its source and declared repairs')
     _verify_physical_prims(source,prepared)
     return True
 
@@ -375,6 +394,10 @@ def resolve_instance_v2(stage,anchor,manifest):
     """Resolve and re-inspect a single composed two-coordinate native tree."""
     from pxr import Gf,Usd,UsdGeom
     actual=inspect_articulation_v2(stage,anchor);expected=manifest['articulation_report']
+    repairs=manifest.get('parameters',{}).get('native_physics_repairs')
+    if repairs is not None:
+        from .native_repairs import annotate_repaired_graph
+        actual=annotate_repaired_graph(actual,repairs)
     # A documented instance placement transforms only the world end of a fixed
     # anchor. Compare all other fixed-joint properties and the complete tree.
     comparable=copy.deepcopy(actual)
@@ -405,6 +428,9 @@ def resolve_instance_v2(stage,anchor,manifest):
         'visual_roots':[path(p) for p in entry['visual_relative_prim_paths']],
         'collider_paths':[path(p) for p in entry['collider_relative_prim_paths']]}
         for name,entry in actual['body_map'].items()}
+    if repairs is not None:
+        from .native_repairs import attach_mass_provenance
+        attach_mass_provenance(bodies,actual)
     joints={name:dict(runtime_joint(entry),joint_path=path(entry['relative_prim_path']),
         parent_body=bodies[entry['parent_body_id']]['motion_body'],child_body=bodies[entry['child_body_id']]['motion_body'])
         for name,entry in actual['joint_map'].items()}

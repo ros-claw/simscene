@@ -265,9 +265,7 @@ def verify_source_graph(package, manifest):
     It prevents a self-consistent derived graph from being mislabeled as the
     original source when the immutable source snapshot says otherwise.
     """
-    import copy
     from pathlib import Path
-    from pxr import Usd
     package=Path(package)
     source_root=manifest.get('source_root')
     candidates=[item['path'] for item in manifest.get('files',[])
@@ -276,8 +274,16 @@ def verify_source_graph(package, manifest):
         if source_root not in candidates:_fail('source root differs from the hashed source snapshot')
         candidates=[source_root]
     if len(candidates)!=1:_fail('source snapshot does not uniquely identify its native USD root')
-    source=Usd.Stage.Open(str(package/candidates[0]))
-    if not source:_fail('source snapshot USD could not be opened')
+    from .usdz import open_native_source
+    with open_native_source(package/candidates[0]) as (source, _, inventory):
+        if not source:_fail('source snapshot USD could not be opened')
+        if inventory!=manifest.get('source_usdz'):_fail('USDZ member inventory differs from the hashed source')
+        return _verify_prepared_graph(source,package,manifest)
+
+
+def _verify_prepared_graph(source,package,manifest):
+    import copy
+    from pxr import Usd
     repairs=manifest.get('parameters',{}).get('native_physics_repairs')
     if repairs is not None:
         from .native_repairs import apply_native_repairs
@@ -340,11 +346,8 @@ def resolve_instance(stage, anchor, manifest):
                       'collider_paths':[path(p) for p in entry['collider_relative_prim_paths']]}
             for local_id,entry in actual['body_map'].items()}
     if repairs is not None:
-        for local_id,entry in actual['body_map'].items():
-            if entry.get('physics_provenance') == 'native_link_with_explicit_experimental_mass':
-                bodies[local_id]['mass_provenance']='explicit_experimental_assumption'
-            elif entry.get('physics_provenance') == 'native_link_with_explicit_experimental_mass_overriding_source_material_density':
-                bodies[local_id]['mass_provenance']='explicit_experimental_assumption_overrides_source_material_density'
+        from .native_repairs import attach_mass_provenance
+        attach_mass_provenance(bodies,actual)
     joints={}
     for joint_id,entry in actual['joint_map'].items():
         joints[joint_id]=dict(entry,joint_path=path(entry['relative_prim_path']),

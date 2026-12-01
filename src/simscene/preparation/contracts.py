@@ -124,7 +124,9 @@ def prepared_contract(manifest, *, manifest_path=None, manifest_sha256=None):
             warnings.append('experimental_native_link_masses')
         if native_repairs['neutralize_drives']:
             warnings.append('source_native_drive_neutralized')
-        if native_repairs['material_density_overrides']:
+        if native_repairs.get('revolute_test_ranges_deg'):
+            warnings.append('source_revolute_range_reduced_for_trial')
+        if native_repairs.get('material_density_overrides'):
             physics_report['source_material_densities_overridden'] = True
             warnings.append('experimental_body_mass_overrides_source_material_density')
     if material_count is None:

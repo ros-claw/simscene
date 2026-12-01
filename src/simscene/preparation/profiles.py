@@ -48,7 +48,7 @@ def validate_parameters(profile, parameters):
     if p.get('source_physics_policy') not in {'preserve_valid','replace_visual_only','reject_if_physics','repair_explicit'}:
         _fail('source_physics_policy is required')
     if p['source_physics_policy']=='repair_explicit':
-        if profile!='articulated_prop_v1':_fail('explicit native repairs apply only to articulated_prop_v1')
+        if profile not in {'articulated_prop_v1','articulated_prop_v2'}:_fail('explicit native repairs apply only to articulated profiles')
         from .native_repairs import validate_native_repairs
         p['native_physics_repairs']=validate_native_repairs(p.get('native_physics_repairs'))
     elif 'native_physics_repairs' in p:
@@ -80,7 +80,7 @@ def validate_parameters(profile, parameters):
         if profile in {'articulated_prop_v1','articulated_prop_v2'}:
             if 'container_proxy' in p:
                 _fail('container_proxy applies only to container_v1')
-            policies={'preserve_valid','repair_explicit'} if profile=='articulated_prop_v1' else {'preserve_valid'}
+            policies={'preserve_valid','repair_explicit'}
             if p['source_physics_policy'] not in policies or p['collision_method'] != 'preserve':
                 _fail('articulated profile requires preserved native collision with valid or explicitly repaired physics')
         else:

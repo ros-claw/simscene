@@ -21,6 +21,16 @@ def _no_symlinks(path):
         raise ValueError('prepared package contains a symlink')
 
 
+def _validate_native_repairs(manifest, report):
+    parameters=manifest.get('parameters',{})
+    if parameters.get('source_physics_policy') == 'repair_explicit':
+        from .preparation.native_repairs import validate_repair_report,annotate_repaired_graph
+        repairs=validate_repair_report(parameters.get('native_physics_repairs'),manifest.get('physics_repairs'))
+        if annotate_repaired_graph(report,repairs) != report:
+            raise ValueError('prepared native repair report lacks derived graph provenance')
+    elif manifest.get('physics_repairs') is not None or parameters.get('native_physics_repairs') is not None:
+        raise ValueError('native repair report requires the explicit repair policy')
+
 def validate_asset_binding(binding, *, require_dynamic=False, asset_path=None):
     """Return a prepared manifest only after its complete closure is verified."""
     if not isinstance(binding, dict) or set(binding) != {'manifest_path', 'manifest_sha256'}:
@@ -146,14 +156,7 @@ def validate_asset_binding(binding, *, require_dynamic=False, asset_path=None):
         report=manifest.get('articulation_report')
         if not isinstance(report,dict) or report.get('body_map') != body_map or report.get('joint_map') != manifest.get('joint_map'):
             raise ValueError('articulated prepared maps must match the inspected immutable graph')
-        parameters=manifest.get('parameters',{})
-        if parameters.get('source_physics_policy') == 'repair_explicit':
-            from .preparation.native_repairs import validate_repair_report,annotate_repaired_graph
-            repairs=validate_repair_report(parameters.get('native_physics_repairs'),manifest.get('physics_repairs'))
-            if annotate_repaired_graph(report,repairs) != report:
-                raise ValueError('prepared native repair report lacks derived graph provenance')
-        elif manifest.get('physics_repairs') is not None or parameters.get('native_physics_repairs') is not None:
-            raise ValueError('native repair report requires the explicit repair policy')
+        _validate_native_repairs(manifest, report)
         from .worker.mechanism import validate_binding
         joints={}
         for local_id,entry in manifest.get('joint_map',{}).items():
@@ -169,9 +172,9 @@ def validate_asset_binding(binding, *, require_dynamic=False, asset_path=None):
         report=manifest.get('articulation_report')
         if (not isinstance(report,dict) or report.get('schema')!='simscene.articulation_inspection.v2'
                 or report.get('body_map')!=body_map or report.get('joint_map')!=manifest.get('joint_map')
-                or manifest.get('parameters',{}).get('source_physics_policy')!='preserve_valid'
-                or manifest.get('physics_repairs') is not None):
-            raise ValueError('two-DOF prepared maps must match the preserved inspected graph')
+                or manifest.get('parameters',{}).get('source_physics_policy') not in {'preserve_valid','repair_explicit'}):
+            raise ValueError('two-DOF prepared maps must match the inspected graph')
+        _validate_native_repairs(manifest, report)
         root_id=report.get('root_body_id')
         if root_id not in body_map:raise ValueError('two-DOF prepared graph requires an explicit root body')
         def body_path(local_id):return '/World/validation/'+_relative(body_map[local_id]['relative_prim_path'],allow_root=True)

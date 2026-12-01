@@ -590,6 +590,19 @@ class RuntimeIntegrationTests(unittest.TestCase):
         self.assertEqual(sim.single.calls, [])
         self.assertEqual(sim.rigid.calls, [])
 
+    def test_runtime_reset_overwrites_pose_changes_from_restoring_authored_usd_ops(self):
+        state, sim = self.mixed_state()
+
+        def restore_stage_ops(stage, authored):
+            # PhysX can react to USD xform edits even with its timeline paused.
+            sim.single.root[0, 0] += .26
+            sim.single.update()
+
+        with patch('simscene.worker.initial_state.restore_local_ops', side_effect=restore_stage_ops):
+            report = state.reset_before_task()
+        self.assertLess(report['authored_pose_readback_max_error_m'], 1e-6)
+        self.assertEqual(state.read()['positions'][V1_BASE], [4., 0., 0.])
+
     def test_mixed_graph_rejects_duplicate_dof_and_link_paths(self):
         for mutation in ('joint', 'link'):
             sim = FakeMixedSimulation()

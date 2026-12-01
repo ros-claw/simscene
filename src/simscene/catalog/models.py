@@ -107,7 +107,7 @@ class MetadataEntry(Record):
             raise ValueError('metadata image/code declarations must be explicit booleans')
         if self.contains_images or self.contains_code:
             raise ValueError('metadata-only indexes cannot embed images or executable code')
-        if self.format not in {'json', 'jsonl', 'csv', 'sqlite', 'service'}:
+        if self.format not in {'json', 'jsonl', 'csv', 'sqlite', 'parquet', 'service'}:
             raise ValueError('unsupported metadata-only format')
         from urllib.parse import urlsplit
         parsed = urlsplit(self.path)
@@ -116,6 +116,8 @@ class MetadataEntry(Record):
                 raise ValueError('metadata URL must be credential-free HTTPS')
             if parsed.query or parsed.fragment:
                 raise ValueError('metadata URL must not embed query credentials')
+        if self.format == 'parquet' and not parsed.path.lower().endswith('.parquet'):
+            raise ValueError('Parquet metadata must name a Parquet file')
         if parsed.path.lower().endswith(('.glb', '.gltf', '.usd', '.usda', '.usdc', '.usdz', '.zip', '.tar', '.gz', '.png', '.jpg', '.jpeg', '.py', '.pkl', '.pickle')):
             raise ValueError('model/image/archive/code payload cannot be a metadata index')
         if not parsed.scheme and (self.path.startswith('/') or '\\' in self.path or any(p in {'', '.', '..'} for p in self.path.split('/'))):
