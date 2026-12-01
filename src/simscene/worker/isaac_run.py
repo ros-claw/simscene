@@ -28,7 +28,7 @@ if args.seed is not None:
     random.seed(args.seed);np.random.seed(args.seed)
 startup_spec=json.load(open(args.spec)) if args.spec else {'objects':{}}
 from simscene.capture import camera_config
-from simscene.worker.render_settings import SKIP_MATERIAL_LOADING, material_loading_readback
+from simscene.worker.render_settings import SKIP_MATERIAL_LOADING, material_loading_readback, use_preview_surfaces
 startup_capture = startup_spec.get('presentation',{}).get('capture',{})
 startup_renderer = startup_capture.get('renderer')
 material_loading = camera_config(startup_spec, {'kind':'camera'})['material_loading']
@@ -51,6 +51,7 @@ try:
     if not omni.usd.get_context().open_stage(args.scene):
         raise RuntimeError('Could not open stage')
     stage = omni.usd.get_context().get_stage()
+    preview_surfaces = use_preview_surfaces(stage) if material_loading == 'preview_surface' else []
     if not stage.GetPrimAtPath('/World/PhysicsScene'):
         physics = UsdPhysics.Scene.Define(stage, '/World/PhysicsScene')
         physics.CreateGravityDirectionAttr(Gf.Vec3f(0, 0, -1))
@@ -91,7 +92,7 @@ try:
         # which post-processing settings the renderer has registered.
         update_renderer_before_physics()
     render_settings=configure_render(carb.settings.get_settings(),render_config,update=update_renderer_before_physics)
-    render_settings['material_loading'] = {'startup': startup_material_readback}
+    render_settings['material_loading'] = {'startup': startup_material_readback, 'preview_surfaces': preview_surfaces}
     render_settings['pre_physics_renderer_registration']={
         'before_absolute_physics_step':renderer_before_steps,
         'after_absolute_physics_step':SimulationManager.get_num_physics_steps(),

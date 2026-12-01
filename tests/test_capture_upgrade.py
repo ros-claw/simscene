@@ -7,7 +7,7 @@ class CaptureUpgradeTest(unittest.TestCase):
     def test_capture_material_loading_is_explicit_and_defaults_to_preserve(self):
         camera = {'kind': 'camera'}
         self.assertEqual(camera_config({}, camera)['material_loading'], 'preserve')
-        for policy in ('preserve', 'skip'):
+        for policy in ('preserve', 'preview_surface', 'skip'):
             with self.subTest(policy=policy):
                 scene = {'presentation': {'capture': {'material_loading': policy}}, 'objects': {'cam': camera}}
                 self.assertEqual(validate(scene), [])

@@ -14,6 +14,8 @@ Use the recorded Isaac Sim 6.2.0-rc.14 and OpenUSD 0.25.11 configuration.
 Configure a writable `SIMSCENE_HOME`, `SIMSCENE_CACHE`, and
 `SIMSCENE_ISAAC_PYTHON`. Follow the [preparation setup](../../docs/asset-catalog.md#configure-the-preparation-runtime-explicitly),
 then run these commands from the checkout or the portable bundle root.
+For a portable run, point `PYTHONPATH` at the bundle's `server/vendor` and use
+`python3 -m simscene.cli` in place of `simscene`.
 Set `out` to a new writable absolute directory.
 
 ```bash
@@ -55,11 +57,12 @@ from the `overview` camera, follow the [durable video export workflow](../../doc
 
 ## Export the two camera tracks
 
-The supplied high-angle view uses `presentation.capture.material_loading: skip`.
-Isaac renders native geometry and lighting with its material loader disabled.
-This makes the payload and motion visible when the source material initialization
-stalls this host. The source package retains its original materials and texture
-files. The example records 1280×720 at 30 fps, while physics runs at 60 Hz.
+The supplied high-angle view uses `presentation.capture.material_loading:
+preview_surface`. Isaac renders the asset's authored USD PreviewSurface
+graphs and their local textures. The renderer disconnects the alternate
+MaterialX surface output in the session layer during capture. The prepared
+package retains both original shader branches. The example records 1280×720
+at 30 fps, while physics runs at 60 Hz.
 
 ```bash
 python3 "$example/export.py" --positive "$SIMSCENE_HOME/runs/DRIVEN_RUN_ID" \

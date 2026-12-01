@@ -13,13 +13,16 @@ SCHEMA='simscene.selected_assets.v2'
 def portable(value):
     """Reject local locators rather than silently dropping actual recipe inputs."""
     json.dumps(value,allow_nan=False)
-    def check(item):
+    def check(item, location=()):
         if isinstance(item,str) and not item.startswith(('/World/','/Asset')) and (item.startswith(('/','~','file:')) or re.match(r'^[A-Za-z]:[\\/]',item)):
-            raise ValueError('portable recipe cannot contain a local absolute path')
+            default_prim = (location[-4:]==('source_record','provenance','source_stage','default_prim')
+                            and re.fullmatch(r'/[A-Za-z_][A-Za-z_0-9]*',item))
+            if not default_prim:
+                raise ValueError('portable recipe cannot contain a local absolute path')
         if isinstance(item,dict):
-            for child in item.values():check(child)
+            for key,child in item.items():check(child,location+(key,))
         if isinstance(item,list):
-            for child in item:check(child)
+            for child in item:check(child,location+(None,))
     check(value)
     return deepcopy(value)
 

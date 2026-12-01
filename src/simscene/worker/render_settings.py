@@ -15,10 +15,43 @@ def material_loading_readback(settings, policy):
     """Check the startup policy separately from settings applied after stage load."""
     observed = settings.get(SKIP_MATERIAL_LOADING)
     valid = ((policy == 'skip' and observed is True)
-             or (policy == 'preserve' and (observed is None or observed is False)))
+             or (policy in ('preserve', 'preview_surface') and (observed is None or observed is False)))
     if valid:
         return {'requested': policy, 'skip_material_loading': observed}
     raise RuntimeError(f'renderer material loading policy {policy!r} has unexpected SDK readback {observed!r}')
+
+def use_preview_surfaces(stage):
+    """Select authored USD PreviewSurface graphs in the renderer's session layer."""
+    from pxr import Usd, UsdShade
+
+    overrides = []
+    for prim in stage.Traverse():
+        if not prim.IsA(UsdShade.Material):
+            continue
+        material = UsdShade.Material(prim)
+        alternate = material.GetSurfaceOutput('mtlx')
+        connections = alternate.GetAttr().GetConnections() if alternate else []
+        if not connections:
+            continue
+        preview, _, _ = material.ComputeSurfaceSource()
+        if not preview or preview.GetIdAttr().Get() != 'UsdPreviewSurface':
+            raise RuntimeError(f'material {prim.GetPath()} has no authored UsdPreviewSurface fallback')
+        for output in material.GetSurfaceOutputs():
+            attr = output.GetAttr()
+            if attr.GetName() not in ('outputs:surface', 'outputs:mtlx:surface') and attr.GetConnections():
+                raise RuntimeError(f'material {prim.GetPath()} has a competing surface render context: {attr.GetName()}')
+        overrides.append((material, alternate, preview.GetPath(), connections))
+
+    report = []
+    with Usd.EditContext(stage, stage.GetSessionLayer()):
+        for material, alternate, preview_path, connections in overrides:
+            attr = alternate.GetAttr()
+            if not attr.SetConnections([]) or attr.GetConnections():
+                raise RuntimeError(f'cannot disable MaterialX output for {material.GetPath()}')
+            report.append({'material': str(material.GetPath()), 'layer': 'session',
+                           'disabled_materialx_sources': [str(path) for path in connections],
+                           'selected_preview_shader': str(preview_path)})
+    return report
 
 def desired_settings(config):
     if not config:return {}

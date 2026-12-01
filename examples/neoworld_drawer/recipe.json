@@ -165,7 +165,7 @@
       "presentation": {
         "profile": "preview",
         "capture": {
-          "material_loading": "skip"
+          "material_loading": "preview_surface"
         },
         "diagnostics": {
           "keyframe_interval_s": 3.0

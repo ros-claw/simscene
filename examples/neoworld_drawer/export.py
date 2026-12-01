@@ -25,7 +25,7 @@ def main():
         segments.append({
             "run_directory": str(root.resolve()), "camera": "overview",
             "start_sim_time_s": 1., "end_sim_time_s": end,
-            "title": label + " | Geometry view",
+            "title": label + " | Native camera",
         })
     result = start(segments, str(args.output.resolve()), args.request_id)
     print(json.dumps(result))

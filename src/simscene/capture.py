@@ -34,8 +34,8 @@ def validate_presentation(value):
     if profile not in PROFILES:raise ValueError('unknown presentation profile')
     capture=value.get('capture',{})
     if not isinstance(capture,dict) or set(capture)-({'resolution','fps','material_loading'}|set(DEFAULT_RENDER)):raise ValueError('unsupported capture fields')
-    if capture.get('material_loading','preserve') not in ('preserve','skip'):
-        raise ValueError('material_loading must be preserve or skip')
+    if capture.get('material_loading','preserve') not in ('preserve','preview_surface','skip'):
+        raise ValueError('material_loading must be preserve, preview_surface or skip')
     resolution(capture.get('resolution',PROFILES[profile]['resolution']))
     if type(capture.get('fps',PROFILES[profile]['fps'])) is not int or capture.get('fps',PROFILES[profile]['fps']) not in (1,2,3,4,5,6,10,12,15,20,30):raise ValueError('capture fps must divide 60 and be at most 30')
     if capture.get('anti_aliasing','dlss_quality') not in ('dlss_quality','dlaa'):raise ValueError('anti_aliasing must be dlss_quality or dlaa')
