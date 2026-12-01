@@ -1,6 +1,8 @@
 """Apply opt-in renderer settings after stage load and record their readback."""
 import math
 
+SKIP_MATERIAL_LOADING = '/app/renderer/skipMaterialLoading'
+
 WATCH = ['/rtx/rendermode','/rtx/post/aa/op','/rtx/post/dlss/execMode',
          '/rtx/post/dof/enabled','/rtx/post/motionblur/enabled','/rtx/post/histogram/enabled',
          '/rtx/post/tonemap/op','/rtx/post/tonemap/filmIso','/rtx/post/tonemap/exposureTime',
@@ -8,6 +10,15 @@ WATCH = ['/rtx/rendermode','/rtx/post/aa/op','/rtx/post/dlss/execMode',
 
 def readback(settings):
     return {key:settings.get(key) for key in WATCH}
+
+def material_loading_readback(settings, policy):
+    """Check the startup policy separately from settings applied after stage load."""
+    observed = settings.get(SKIP_MATERIAL_LOADING)
+    valid = ((policy == 'skip' and observed is True)
+             or (policy == 'preserve' and (observed is None or observed is False)))
+    if valid:
+        return {'requested': policy, 'skip_material_loading': observed}
+    raise RuntimeError(f'renderer material loading policy {policy!r} has unexpected SDK readback {observed!r}')
 
 def desired_settings(config):
     if not config:return {}

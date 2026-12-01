@@ -7,7 +7,7 @@ assets, composing editable USD scenes, running NVIDIA Isaac Sim, and producing
 videos from real simulation recordings. Agents can inspect images, measured
 motion, and contacts to check and improve a scene.
 
-**Current public preview** [v0.2.0-dev.2](https://github.com/ros-claw/simscene/releases/tag/v0.2.0-dev.2)
+**Published preview bundle** [v0.2.0-dev.2](https://github.com/ros-claw/simscene/releases/tag/v0.2.0-dev.2)
 · [Supported asset sources](#supported-asset-sources)
 · [Get started](#get-started)
 · [Connect your agent](#connect-your-agent)
@@ -39,9 +39,9 @@ can receive images and results while those files remain on the GPU host.
 ## Supported asset sources
 
 This table is generated from the
-[packaged registry](src/simscene/catalog/data/sources.yaml). The earlier
-`v0.2.0-dev.1` tag has its own
-[source list](https://github.com/ros-claw/simscene/blob/v0.2.0-dev.1/docs/assets/SOURCES.md).
+[source checkout's packaged registry](src/simscene/catalog/data/sources.yaml).
+The published preview bundle uses the
+[dev.2 registry](https://github.com/ros-claw/simscene/blob/v0.2.0-dev.2/src/simscene/catalog/data/sources.yaml).
 
 <!-- asset-sources:start -->
 
@@ -74,11 +74,15 @@ formats, licensing scope, and the recorded examples. See
 
 ```bash
 simscene catalog sources
+simscene catalog refresh abo-glb
 simscene catalog search 'notebook' --source abo-glb --limit 4
 simscene catalog search 'cabinet' --source usdcraft --limit 4
-# Available from the current main branch
+simscene catalog refresh neoworld-10k
 simscene catalog search 'microwave oven' --source neoworld-10k --limit 4
 ```
+
+Use the pinned source installation below for NeoWorld, MolmoSpaces THOR,
+Amara, and the expanded ArtVIP selection.
 
 Hugging Face discovery finds **candidate repositories**; it does not automatically
 register them or certify their models. NVIDIA USD Search and SimReady Central
@@ -97,36 +101,35 @@ it does not execute arbitrary code returned by search.
 
 ### First delivery from the download bundle
 
-Download the [Linux x86_64 / Python 3.10 preview bundle](https://github.com/ros-claw/simscene/releases/tag/v0.2.0-dev.2) and follow the
-[one-object first delivery](examples/first_delivery/README.md). The example
+Download the [Linux x86_64 / Python 3.10 dev.2 bundle](https://github.com/ros-claw/simscene/releases/tag/v0.2.0-dev.2) and follow the
+[tagged one-object first delivery guide](https://github.com/ros-claw/simscene/blob/v0.2.0-dev.2/examples/first_delivery/README.md). The example
 fetches one pinned GSO scan, drops it onto an editable worktop, verifies contact
 and settling, and exports a four-second native video. See the
 [integration results](docs/validation/integration-release-matrix.md) for the tested scope.
 
-### 1. Search metadata in the public preview
+### 1. Install the pinned source and search metadata
 
-Use **Python 3.10+** and pin the public preview. These catalog commands do not
-start Isaac Sim or require the optional GLB decoder:
+Use Git and **Python 3.10+** with venv and pip. Install the source revision that
+includes the expanded catalog. Run these commands in a new working directory.
 
 ```bash
-git clone --branch v0.2.0-dev.2 https://github.com/ros-claw/simscene.git
-cd simscene
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e .
+python -m pip install 'rosclaw-simscene @ git+https://github.com/ros-claw/simscene.git@9199ed91b7f6c52a07997542868546acd3e1b0d3'
 
+simscene catalog validate
 simscene catalog sources
-simscene catalog search 'notebook' --source abo-glb --limit 4
+simscene catalog search 'side table chair book' --source molmospaces-thor --limit 4
 simscene recipe list
 ```
 
-The first query may fetch a bounded metadata index. It does not download the
-model library. For a prebuilt installation, the
-[preview release](https://github.com/ros-claw/simscene/releases/tag/v0.2.0-dev.2)
-includes a Python wheel and a **Linux x86_64 / Python 3.10** client bundle;
-see [installation and relocation](docs/packaging.md).
+MolmoSpaces THOR uses metadata shipped inside the Python package. NeoWorld
+and Amara refresh bounded metadata indexes when explicitly selected. Use the
+[`amara` extra and clean metadata smoke test](docs/packaging.md#install-the-pinned-source)
+to try all three in isolated state. These metadata commands require neither
+Isaac Sim nor model downloads.
 
-### 2. Run a physical example in the public preview
+### 2. Configure the simulation host
 
 | Operation | Additional requirements |
 | --- | --- |
@@ -199,16 +202,15 @@ For a client that accepts an `mcpServers` configuration:
 
 | Client | Integration | Recorded public-preview evidence |
 | --- | --- | --- |
-| Codex | Portable package, matching skills, optional explicit MCP registration | The dev2 release qualification covers the fixed GSO first delivery. The earlier preview recorded two authenticated tasks covering native video/physics and imported GLB preparation/physics. |
+| Codex | Portable package, matching skills, optional explicit MCP registration | The dev.2 release qualification covers the fixed GSO first delivery. The dev.1 preview recorded two authenticated tasks covering native video/physics and imported GLB preparation/physics. |
 | Claude Code | Claude plugin layout and matching skills | Packaged stdio and host skill/MCP loading; no authenticated Claude model task claimed. |
 | DeepSeek Harness | MCP overlay plus skill-directory configuration | Packaged stdio, overlay loading, and tool listing; no authenticated DeepSeek model task claimed. |
 | Other MCP clients | Stdio configuration | Compatibility depends on the client; complete tasks need their own validation. |
 
 See [packaging and client setup](docs/packaging.md) for the exact installation,
 registration, environment-forwarding, and DeepSeek relocation steps, and
-[release qualification](examples/catalog_benchmark/results/release-qualification.json)
-for the scoped Codex results. Package loading is distinct from completing a
-new scene-building task.
+[dev.2 release qualification](https://github.com/ros-claw/simscene/releases/download/v0.2.0-dev.2/release-qualification.json)
+for its scoped Codex result.
 
 MCP registration and skill installation are separate steps. Install the matching
 skills with the portable installer's project option, or use your client's skill

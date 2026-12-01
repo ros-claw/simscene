@@ -85,7 +85,12 @@ def prepared_selection(manifest,acquired,*,manifest_sha256):
         if not isinstance(metadata,dict) or metadata.get('ref')!=manifest['source_ref']:
             raise ValueError('prepared source metadata missing; use full project export')
         # Only fields required to reconstruct an ordinary immutable asset plan.
-        result['source_record']={key:deepcopy(metadata[key]) for key in ('ref','title','format','entry_path','license','availability','provenance') if key in metadata}
+        if ref.source_id == 'molmospaces-thor':
+            # Archive admission compares the selected record against its exact
+            # bundled projection, including immutable evidence and tags.
+            result['source_record'] = deepcopy(metadata)
+        else:
+            result['source_record']={key:deepcopy(metadata[key]) for key in ('ref','title','format','entry_path','license','availability','provenance') if key in metadata}
     return portable(result)
 
 

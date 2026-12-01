@@ -94,6 +94,7 @@ directory, run `python3 deepseek_patch.py` and then
 path to regenerate the overlay after moving the package again.
 '''
 EXAMPLE_DATA={
+    'neoworld_drawer':('README.md','assets.lock.json','case.json','recipe.json','recipe-control.json','check.py','export.py'),
     'first_delivery':('README.md', 'assets.lock.json', 'case.json', 'recipe.json'),
     'automatic_cabinet_layout':('assets.lock.json','case.json','recipe.json','supplemental-checks.json','check.py'),
     'artvip_door':('assets.lock.json','case.json','recipe.json','supplement.json','check.py'),

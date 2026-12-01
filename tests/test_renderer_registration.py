@@ -22,6 +22,23 @@ class Settings:
 
 
 class RendererRegistrationTests(unittest.TestCase):
+    def test_material_loading_readback_records_only_supported_capture_modes(self):
+        settings = Settings()
+        key = '/app/renderer/skipMaterialLoading'
+        settings.values.pop(key, None)
+        self.assertEqual(render.material_loading_readback(settings, 'preserve'),
+                         {'requested': 'preserve', 'skip_material_loading': None})
+        for observed in (None, False, 1):
+            with self.subTest(observed=observed):
+                settings.values[key] = observed
+                with self.assertRaisesRegex(RuntimeError, 'material loading'):
+                    render.material_loading_readback(settings, 'skip')
+        settings.values[key] = True
+        self.assertEqual(render.material_loading_readback(settings, 'skip'),
+                         {'requested': 'skip', 'skip_material_loading': True})
+        with self.assertRaisesRegex(RuntimeError, 'material loading'):
+            render.material_loading_readback(settings, 'preserve')
+
     def test_delayed_native_registration_is_awaited_without_partial_writes(self):
         settings = Settings()
         del settings.values[DOF]

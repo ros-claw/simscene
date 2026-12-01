@@ -14,7 +14,7 @@ MAX_RESPONSE_BYTES = 12 * 1024
 MAX_CANDIDATES_PER_PROVIDER = 100
 _CONFIGURED_REGISTRY = object()
 ALIASES = {'工作台': 'workbench', '桌子': 'table', '椅子': 'chair', '杯子': 'cup',
-           '台灯': 'lamp', '柜子': 'cabinet', '沙发': 'sofa', '盒子': 'box', '球': 'ball'}
+           '台灯': 'lamp', '柜子': 'cabinet', '抽屉': 'drawer', '沙发': 'sofa', '盒子': 'box', '球': 'ball'}
 
 
 class CursorInvalid(ValueError):
@@ -107,7 +107,18 @@ def _summary(record, decision, detail, experimental, provider_rank=0):
         gaps.append('metadata_only')
     elif availability.get('estimated_download_bytes') is None:
         gaps.append('acquisition_size_unknown')
-    return {'ref': record.ref.to_dict(), 'title': clipped(record.title), '_provider_rank': provider_rank,
+    match_reasons = ['text_search'] + (['constraints_satisfied'] if decision['matched'] else [])
+    interaction = (record.provenance or {}).get('interaction_shortlist') if record.ref.source_id == 'neoworld-10k' else None
+    if interaction is not None:
+        match_reasons.append('declared_joint_capability')
+        gaps.append('payload_fit_unverified')
+        profile_status = interaction['articulated_profile']['status']
+        if profile_status == 'runtime_verified':
+            gaps[0] = 'runtime_verification_scoped_to_prior_case'
+            match_reasons.append('selected_profile_prior_case')
+        elif profile_status == 'blocked_mimic':
+            gaps.append('articulated_profile_blocked_by_mimic')
+    result = {'ref': record.ref.to_dict(), 'title': clipped(record.title), '_provider_rank': provider_rank,
             'category': clipped(record.category, 60), 'format': record.format,
             'license': {'status': (record.license or {}).get('status', 'unknown'),
                         'license': (record.license or {}).get('license')},
@@ -115,11 +126,14 @@ def _summary(record, decision, detail, experimental, provider_rank=0):
             'evidence_level': record.evidence_level, 'experimental': experimental,
             'matched': decision['matched'], 'unknown_constraints': decision['unknown'],
             'unmet_constraints': decision['unmet'],
-            'match_reasons': ['text_search'] + (['constraints_satisfied'] if decision['matched'] else []),
+            'match_reasons': match_reasons,
             'key_gaps': list(dict.fromkeys(gaps)),
             'acquisition': {'granularity': availability.get('granularity'),
                             'estimated_download_bytes': availability.get('estimated_download_bytes')},
             'detail_ref': detail}
+    if interaction is not None:
+        result['interaction'] = interaction
+    return result
 
 
 def _page(snapshot, offset, request, elapsed_ms):

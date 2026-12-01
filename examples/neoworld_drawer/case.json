@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "mode": "driven",
+  "physics_dt_s": 0.016666666666666666,
+  "physics_device": "cpu",
+  "schema": "simscene.articulated_asset_smoke.v1",
+  "objects": {
+    "drawer": {
+      "prepared_manifest_sha256": "${drawer.manifest_sha256}",
+      "source_ref": "${drawer.source_ref}",
+      "initial_position": 0.0,
+      "min_travel": 0.185,
+      "limit_tolerance": 0.009,
+      "anchor_tolerance_m": 0.003,
+      "joint_path": "/World/drawer/Asset/Native/Joints/j0",
+      "parent_body": "/World/drawer/Asset/Native/fixed_housing",
+      "child_body": "/World/drawer/Asset/Native/drawer_link",
+      "limits": [
+        0.0,
+        0.25999999046325684
+      ],
+      "position_unit": "m",
+      "joint_id": "main",
+      "waypoints": [
+        {
+          "command_step": 90,
+          "target_position": 0.205,
+          "by_step": 290,
+          "tolerance": 0.01
+        },
+        {
+          "command_step": 325,
+          "target_position": 0.007,
+          "by_step": 505,
+          "tolerance": 0.01
+        }
+      ],
+      "required_contact_actors": [
+        "/World/payload"
+      ]
+    }
+  },
+  "payload_acceptance": {
+    "collider_bounds_local": {
+      "min": [
+        -0.016,
+        -0.016,
+        -0.016
+      ],
+      "max": [
+        0.016,
+        0.016,
+        0.016
+      ]
+    },
+    "support_bounds_local": {
+      "min": [
+        -0.12,
+        0.025,
+        -0.069
+      ],
+      "max": [
+        0.14,
+        0.24,
+        0.004
+      ]
+    },
+    "opening_world_axis": [
+      0,
+      -1,
+      0
+    ],
+    "motion_steps": [
+      90,
+      290
+    ],
+    "min_drawer_travel_m": 0.185,
+    "min_payload_fraction": 0.8,
+    "min_moving_contact_steps": 8,
+    "geometry_basis": "The selected position is above the front part of drawer_link/Colliders/Hull_008 measured in the pinned native model. It fits below the closed housing ceiling. No attachment or existing rigid pose follower is used.",
+    "control_max_drawer_drift_m": 0.01,
+    "control_max_payload_travel_m": 0.003
+  }
+}

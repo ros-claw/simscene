@@ -1,4 +1,4 @@
-"""Conservative, source-pinned motion envelopes for two measured examples.
+"""Conservative, source-pinned motion envelopes for measured examples.
 
 These are geometric preflights, not general joint inference or a physics pass.
 """
@@ -134,13 +134,47 @@ def _inspect_prepared_geometry(asset_path, profile):
                 raise SceneError('native child geometry has empty bounds')
             require_contained_bounds({'min': list(box.GetMin()), 'max': list(box.GetMax())},
                                      motion['initial_child_bounds_owner_m'])
+            region = profile.get('payload_region')
+            if region and region['joint_id'] == motion['joint_id']:
+                pose = xforms.GetLocalToWorldTransform(child_prim)
+                expected_origin = region['child_origin_owner_m']
+                rotation = pose.ExtractRotationQuat()
+                if (not _contains(list(pose.ExtractTranslation()), expected_origin)
+                        or not _contains([rotation.GetReal(), *rotation.GetImaginary()], [1., 0., 0., 0.])):
+                    raise SceneError('measured payload region no longer matches the child frame')
     except SceneError:
         raise
     except Exception as error:
         raise SceneError('could not inspect actual prepared motion geometry: ' + str(error)) from error
 
 
-def check_motion_clearance(scene, owner_id, profile_id, object_ids=None, clearance_m=.05):
+def _check_payload(profile, scene, name, position, orientation):
+    region = profile.get('payload_region')
+    if region is None:
+        raise SceneError('this motion profile has no measured payload region')
+    obj = scene['objects'][name]
+    if obj.get('kind') != 'box' or not obj.get('dynamic') or not obj.get('collision', True):
+        raise SceneError('payload fit requires a separate dynamic box collider')
+    if obj.get('rigid_attachment') or obj.get('pose_follower'):
+        raise SceneError('payload fit requires an independent box')
+    half = [value / 2 for value in obj['size']]
+    collider = {'min': [-value for value in half], 'max': half}
+    from ..verification.drawer_payload_pair import corners_within, payload_corners_local
+
+    origin = rotate(orientation, region['child_origin_owner_m'])
+    child_position = [a + b for a, b in zip(position, origin)]
+    corners = payload_corners_local(obj['position'], obj.get('orientation_wxyz', [1, 0, 0, 0]),
+                                    child_position, orientation, collider)
+    limits = region['bounds_child_m']
+    fits = corners_within(corners, limits)
+    margin = min(min(point[i] - limits['min'][i], limits['max'][i] - point[i])
+                 for point in corners for i in range(3))
+    return {'status': 'fits' if fits else 'does_not_fit', 'object_id': name,
+            'joint_id': region['joint_id'], 'region_child_m': limits, 'minimum_margin_m': margin,
+            'scope': 'closed-pose geometric check against the measured region'}
+
+
+def check_motion_clearance(scene, owner_id, profile_id, object_ids=None, clearance_m=.05, *, payload_id=None):
     """Return named known-joint keepouts and check selected external objects.
 
     The prepared closure, source hash, collision paths and joint metadata must
@@ -170,6 +204,9 @@ def check_motion_clearance(scene, owner_id, profile_id, object_ids=None, clearan
             or any(not isinstance(name, str) or name not in objects for name in selected)
             or len(set(selected)) != len(selected)):
         raise SceneError('motion preflight accepts at most eight distinct existing object IDs')
+    if payload_id is not None and (not isinstance(payload_id, str) or payload_id == owner_id
+                                    or payload_id not in objects or payload_id in selected):
+        raise SceneError('payload must be a separate existing object outside the obstacle list')
     from ..physics_binding import validate_asset_binding
     try:
         manifest = validate_asset_binding(owner['asset_binding'], require_dynamic=True, asset_path=owner['asset_path'])
@@ -178,6 +215,8 @@ def check_motion_clearance(scene, owner_id, profile_id, object_ids=None, clearan
     if not _contains(manifest, profile['qualification_manifest']):
         raise SceneError('prepared source, joint or collider geometry differs from the known motion profile')
     _inspect_prepared_geometry(owner['asset_path'], profile)
+    payload_fit = {} if payload_id is None else {
+        'payload_fit': _check_payload(profile, scene, payload_id, position, orientation)}
     named = []
     for motion in profile['motions']:
         local = swept_local_bounds(motion['kind'], motion['initial_child_bounds_owner_m'],
@@ -205,7 +244,7 @@ def check_motion_clearance(scene, owner_id, profile_id, object_ids=None, clearan
     return {'schema': 'simscene.motion_clearance.v1', 'scene_revision': scene.get('revision'),
             'scene_sha256': scene_identity, 'owner_id': owner_id, 'profile_id': profile_id, 'profile_sha256': identity,
             'owner_manifest_sha256': owner['asset_binding'].get('manifest_sha256'),
-            'keepout_bounds': [entry['bounds'] for entry in named], 'motions': named,
+            'keepout_bounds': [entry['bounds'] for entry in named], 'motions': named, **payload_fit,
             'clearance_m': clearance_m, 'checked_objects': checked, 'conflicts': conflicts,
             'skipped_owner': owner_id in selected,
             'status': 'conflict' if conflicts else 'clear' if checked else 'not_checked',

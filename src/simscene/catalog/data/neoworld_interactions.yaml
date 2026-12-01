@@ -1,0 +1,73 @@
+# Compact projection of the exact Hugging Face tree and selected JSON sidecars.
+# Raw detail and package identity are verified again when planning acquisition.
+schema_version: 1
+revision: 2ce0608fac64c3f35b084447deaf395f1a1a9b66
+objects:
+  fur_drawer_storage_unit-c7fa4c7f84--00005:
+    files:
+      object.usdz:
+        size: 23628474
+        sha256: 65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9
+      articulation.json:
+        size: 154591
+        sha256: 3e0f26699d80104e79164f261bf5f433ce143fa38a26b3c429646648f263bbc0
+      physics.json:
+        size: 10019
+        sha256: 1983370434e1936879b2dddf45f888e682a0accdfd879ab0d285af9e4fc12158
+    movable_joint_types:
+    - prismatic
+    movable_joint_count: 1
+    mimic: []
+    object_source_license: null
+  hh_pedal_waste_bin-28dba1fa18--00001:
+    files:
+      object.usdz:
+        size: 11944912
+        sha256: bb51ba285c70bf68235a79b9c355d5817161e407119164bab5c6d4dede82acfd
+      articulation.json:
+        size: 328647
+        sha256: cd689ec8d7ef721ae9d5e8cf919db000fd4e0026bcd75ab22a9e131a6587284d
+      physics.json:
+        size: 14455
+        sha256: 28c6dc41752d1045694d1795962c26d967960d5bbb39f82793607e20af3ffd91
+    movable_joint_types:
+    - revolute
+    movable_joint_count: 2
+    mimic:
+    - joint: lid_open
+      driver: pedal_press
+      multiplier: 5.921652819266475
+      offset: 0.0
+    object_source_license: null
+  kit_microwave_oven-c6ad157260--00002:
+    files:
+      object.usdz:
+        size: 10733232
+        sha256: f6a50cda65d563265f0d7c0cb8c2a2624a50cac253c3e15b7844928165562207
+      articulation.json:
+        size: 573797
+        sha256: 96d44c8c61ac47330fe34bd6e1ae03fc77783a89ec129db6859adf59a8b18499
+      physics.json:
+        size: 16031
+        sha256: 1e6bb8d17bef6f27713a21e4bc31e871e31f4ac2ec903dff2a8280429e50e725
+    movable_joint_types:
+    - revolute
+    movable_joint_count: 2
+    mimic: []
+    object_source_license: null
+  oe_paper_scissors-7170b13eff--00002:
+    files:
+      object.usdz:
+        size: 12432042
+        sha256: 6904752694e082ca459d162b7096dfbab9d4408ce0abd1a2c4bade9404feca60
+      articulation.json:
+        size: 219153
+        sha256: 40538e387fbaea5e6652afab17331c6fceb042dbf12013104136e457607cb1cb
+      physics.json:
+        size: 10216
+        sha256: bbcb2507e9b98d36472586ef4011306f99d0ec58ae407d2d611c807fa893a3c6
+    movable_joint_types:
+    - revolute
+    movable_joint_count: 1
+    mimic: []
+    object_source_license: null

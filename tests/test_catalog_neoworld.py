@@ -16,10 +16,12 @@ from simscene.catalog.providers.neoworld import (
     ATTRIBUTION_FILES, MANIFEST_SHA256, NeoWorldProvider, SOURCE_ID, REVISION, summarize_sidecars,
 )
 from simscene.catalog.registry import load_registry
+from simscene.catalog.search import CursorInvalid, search_assets
 from simscene.catalog.store import CatalogStore
 from test_catalog_artvip import config_fixture, runtime_fixture
 
 OBJECT_ID = 'hh_pedal_waste_bin-28dba1fa18--00001'
+DRAWER_ID = 'fur_drawer_storage_unit-c7fa4c7f84--00005'
 ROOT = f'objects/{OBJECT_ID}'
 USDZ = f'{ROOT}/object.usdz'
 SIDE_CARS = {
@@ -53,22 +55,34 @@ def row():
                       'annotations': ROOT + '/articulation.json', 'physics': ROOT + '/physics.json'}}
 
 
-def mock_selected():
-    payloads = {name: encoded(values) for name, values in SIDE_CARS.items()}
-    payloads[USDZ] = b'fake bytes: USDZ framing validated by preparation'
+def drawer_row(asset_id=DRAWER_ID):
+    base = row()
+    folder = f'objects/{asset_id}'
+    return dict(base, object_id=asset_id, category='fur_drawer_storage_unit', category_name='Drawer storage unit',
+                subfamily='Drawers', material_categories=['wood'],
+                files={key: path.replace(ROOT, folder) for key, path in base['files'].items()})
+
+
+def mock_selected(sidecars=SIDE_CARS, model_path=USDZ):
+    payloads = {name: encoded(values) for name, values in sidecars.items()}
+    payloads[model_path] = b'fake bytes: USDZ framing validated by preparation'
     entries = []
     for name, content in payloads.items():
         pin = hashlib.sha256(content).hexdigest()
         entry = dict(path=name, type='file', size=len(content),
                      oid=hashlib.sha1(f'blob {len(content)}\0'.encode() + content).hexdigest())
-        if name == USDZ:
+        if name == model_path:
             entry['lfs'] = dict(size=len(content), oid=pin)
         entries.append(entry)
 
-    def fetch(url, **_):
+    def fetch(url, *, ledger=None, **_):
         if '/tree/' in url:
-            return encoded(entries)
-        return payloads[url.split(f'/resolve/{REVISION}/', 1)[1]]
+            content = encoded(entries)
+        else:
+            content = payloads[url.split(f'/resolve/{REVISION}/', 1)[1]]
+        if ledger is not None:
+            ledger.append({'category': 'metadata', 'bytes': len(content)})
+        return content
 
     return payloads, fetch
 
@@ -82,6 +96,104 @@ class SelectedResponse(BytesIO):
 
 
 class NeoWorldTests(unittest.TestCase):
+    def test_warm_interaction_search_reports_scoped_drawer_evidence_and_checks_budgets(self):
+        registry = load_registry()
+        with tempfile.TemporaryDirectory() as directory:
+            store = CatalogStore(directory)
+            provider = NeoWorldProvider(store, registry.get(SOURCE_ID))
+            unseen = drawer_row('fur_drawer_storage_unit-c7fa4c7f84--00006')
+            store.replace_index(SOURCE_ID, [provider._record(item) for item in [drawer_row(), unseen]],
+                                provider.index_marker)
+            options = {'registry': registry, 'providers': {SOURCE_ID: provider}, 'index_directory': directory}
+            filters = {'source_ids': (SOURCE_ID,), 'required_capabilities': ('declared_translational_joint',), 'limit': 1}
+            with patch('simscene.catalog.providers.hf_manifest.fetch_metadata') as manifest_fetch, \
+                 patch('simscene.catalog.providers.neoworld.fetch_metadata') as sidecar_fetch:
+                result = search_assets(SearchRequest('能滑动的抽屉', usage_policy='commercial', **filters), **options)
+                self.assertEqual(len(result.items), 1)
+                item = result.items[0]
+                self.assertEqual(item['ref']['asset_id'], DRAWER_ID)
+                self.assertEqual(item['interaction']['declared_joint_types'], ['prismatic'])
+                self.assertEqual(item['interaction']['joint_evidence'], 'declared')
+                self.assertEqual(item['interaction']['articulated_profile']['status'], 'runtime_verified')
+                self.assertEqual(item['interaction']['articulated_profile']['profile_id'], 'articulated_prop_v1')
+                self.assertEqual(item['interaction']['payload_fit'], 'requires_measured_fit')
+                self.assertEqual(item['acquisition']['estimated_download_bytes'], 23821971)
+                self.assertEqual(result.budgets['metadata_bytes'], 0)
+                self.assertEqual(result.budgets['model_bytes'], 0)
+                self.assertEqual(result.budgets['preview_bytes'], 0)
+                manifest_fetch.assert_not_called()
+                sidecar_fetch.assert_not_called()
+
+            with patch('simscene.catalog.providers.neoworld.fetch_metadata', side_effect=MetadataError('fixture offline')):
+                too_large = search_assets(SearchRequest('drawer', max_acquire_bytes=1, **filters), **options)
+                no_measurement = search_assets(SearchRequest('drawer', size_range_m=(None, 1), **filters), **options)
+            self.assertFalse(too_large.items)
+            self.assertFalse(no_measurement.items)
+
+    def test_only_three_unreviewed_candidates_receive_metadata_probes(self):
+        registry = load_registry()
+        with tempfile.TemporaryDirectory() as directory:
+            store = CatalogStore(directory)
+            provider = NeoWorldProvider(store, registry.get(SOURCE_ID))
+            records, transports = [], []
+            for index in range(6, 10):
+                asset_id = f'fur_drawer_storage_unit-c7fa4c7f84--{index:05}'
+                meta = drawer_row(asset_id)
+                records.append(provider._record(meta))
+                articulation = dict(SIDE_CARS[ROOT+'/articulation.json'], object_id=asset_id,
+                                    joints=[dict(SIDE_CARS[ROOT+'/articulation.json']['joints'][0], joint_type='prismatic')])
+                if index == 6:
+                    articulation['source'] = {'license': 'CC-BY-NC-4.0'}
+                physics = dict(SIDE_CARS[ROOT+'/physics.json'], object_id=asset_id, joints={'press': {'mimic': None}})
+                _, transport = mock_selected({meta['files']['annotations']: articulation,
+                                              meta['files']['physics']: physics}, meta['files']['usd'])
+                transports.append((asset_id, transport))
+            store.replace_index(SOURCE_ID, records, provider.index_marker)
+
+            def fetch(url, **kwargs):
+                self.assertTrue(url.endswith(('/articulation.json', '/physics.json')) or '/tree/' in url)
+                _, transport = next(row for row in transports if row[0] in url)
+                return transport(url, **kwargs)
+
+            options = {'registry': registry, 'providers': {SOURCE_ID: provider}, 'index_directory': directory}
+            request = SearchRequest('drawer', source_ids=(SOURCE_ID,), usage_policy='commercial',
+                                    required_capabilities=('declared_translational_joint',), limit=8)
+            with patch('simscene.catalog.providers.neoworld.fetch_metadata', side_effect=fetch) as http:
+                result = search_assets(request, **options)
+            self.assertEqual(http.call_count, 9)
+            self.assertEqual(len(result.items), 2)
+            self.assertTrue(all(item['interaction']['articulated_profile']['status']=='unverified' for item in result.items))
+            self.assertNotIn(records[0].ref.asset_id, {item['ref']['asset_id'] for item in result.items})
+            self.assertNotIn(records[3].ref.asset_id, {item['ref']['asset_id'] for item in result.items})
+            self.assertGreater(result.budgets['metadata_bytes'], 0)
+            self.assertEqual(result.budgets['model_bytes'], 0)
+            self.assertFalse(store.get(records[1].ref).capabilities)
+
+    def test_interaction_pagination_uses_frozen_rows_and_projection_generation(self):
+        registry = load_registry()
+        with tempfile.TemporaryDirectory() as directory:
+            store = CatalogStore(directory)
+            provider = NeoWorldProvider(store, registry.get(SOURCE_ID))
+            scissors = drawer_row('oe_paper_scissors-7170b13eff--00002')
+            scissors['category_name'] = 'Paper scissors'
+            microwave = drawer_row('kit_microwave_oven-c6ad157260--00002')
+            microwave['category_name'] = 'Microwave oven'
+            store.replace_index(SOURCE_ID, [provider._record(item) for item in [scissors, microwave]],
+                                provider.index_marker)
+            options = {'registry': registry, 'providers': {SOURCE_ID: provider}, 'index_directory': directory}
+            filters = {'source_ids': (SOURCE_ID,), 'required_capabilities': ('declared_rotational_joint',), 'limit': 1}
+            with patch('simscene.catalog.providers.neoworld.fetch_metadata') as http:
+                first = search_assets(SearchRequest('microwave scissors', **filters), **options)
+                self.assertIsNotNone(first.next_cursor)
+                continuation = SearchRequest('microwave scissors', cursor=first.next_cursor, **filters)
+                second = search_assets(continuation, **options)
+                self.assertNotEqual(first.items[0]['ref'], second.items[0]['ref'])
+                self.assertEqual(second.budgets['request_metadata_bytes'], 0)
+                http.assert_not_called()
+                provider.shortlist_marker += ':next_projection'
+                with self.assertRaises(CursorInvalid):
+                    search_assets(continuation, **options)
+
     def test_manifest_refresh_is_content_pinned_and_cold_search_remains_compact(self):
         source = load_registry().get(SOURCE_ID)
         self.assertEqual(source.metadata_entries[0].revision, REVISION)

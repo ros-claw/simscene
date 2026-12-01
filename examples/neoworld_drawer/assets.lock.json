@@ -1,0 +1,210 @@
+{
+  "schema": "simscene.selected_assets.v2",
+  "assets": {
+    "drawer": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "neoworld-10k",
+        "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+        "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+        "variant_id": null
+      },
+      "profile_id": "articulated_prop_v1",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": false,
+        "collision_method": "preserve",
+        "dynamic_friction": 0.5,
+        "native_physics_repairs": {
+          "missing_masses_kg": {},
+          "neutralize_drives": {
+            "Joints/j0": 14.0
+          },
+          "material_density_overrides": {},
+          "reason": "The source force drive has no finite effort authored. Neutralize the derived source drive before independently bounded scheduled trial commands."
+        },
+        "proxy_tolerance_m": 0.005,
+        "restitution": 0.05,
+        "scale_mode": "preserve",
+        "source_physics_policy": "repair_explicit",
+        "static_friction": 0.6
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "openusd",
+        "version": "0.25.11"
+      },
+      "source_sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9",
+      "source_closure_sha256": "b009adc6a8cfcd36752c55832c5a2a31c025c40596bb7977872fb2f5a04fddf7",
+      "source_files": [
+        {
+          "path": "LICENSE",
+          "size_bytes": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 10230,
+          "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0"
+        },
+        {
+          "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/articulation.json",
+          "size_bytes": 154591,
+          "sha256": "3e0f26699d80104e79164f261bf5f433ce143fa38a26b3c429646648f263bbc0"
+        },
+        {
+          "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+          "size_bytes": 23628474,
+          "sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9"
+        },
+        {
+          "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/physics.json",
+          "size_bytes": 10019,
+          "sha256": "1983370434e1936879b2dddf45f888e682a0accdfd879ab0d285af9e4fc12158"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "bf6927585a92af9e701a91171a1893e993411e1db8d9673764e88aedc1915212",
+        "manifest_sha256": "e38e4e2c4c7124d35ea98ad3e81ca14a71ad46cad51003610e1588a613d745e1",
+        "source_manifest_sha256": "f4ec421f1d7c5caec45e501de127f865f6f8a8b11b4ec0570984cc678806a88a",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "ref": {
+          "asset_id": "fur_drawer_storage_unit-c7fa4c7f84--00005",
+          "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "source_id": "neoworld-10k",
+          "variant_id": null
+        },
+        "title": "General-purpose drawer storage unit",
+        "format": "usdz",
+        "entry_path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+        "license": {
+          "basis": "pinned_NeoWorld_dataset_license",
+          "card_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/README.md",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "license_url": "https://huggingface.co/datasets/Doxi-AI/NeoWorld-10K/resolve/2ce0608fac64c3f35b084447deaf395f1a1a9b66/LICENSE",
+          "notices_required": true,
+          "status": "known"
+        },
+        "availability": {
+          "acquisition": {
+            "files": [
+              {
+                "path": "LICENSE",
+                "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+                "size": 18657
+              },
+              {
+                "path": "README.md",
+                "sha256": "4915fc39994d79baaad752289f04eb16275f44dc98cf5f9389bf837fbedfe3c0",
+                "size": 10230
+              },
+              {
+                "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/articulation.json",
+                "sha256": "3e0f26699d80104e79164f261bf5f433ce143fa38a26b3c429646648f263bbc0",
+                "size": 154591
+              },
+              {
+                "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+                "sha256": "65bea23b1373f25fda8a70dc5b1fd1a2746f41ac294e335f38836abb1740fac9",
+                "size": 23628474
+              },
+              {
+                "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/physics.json",
+                "sha256": "1983370434e1936879b2dddf45f888e682a0accdfd879ab0d285af9e4fc12158",
+                "size": 10019
+              }
+            ],
+            "kind": "hf_neoworld_usdz",
+            "path": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz",
+            "repository": "Doxi-AI/NeoWorld-10K",
+            "revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+            "selected_articulation": {
+              "articulation_authority": "motion_hypothesis",
+              "declared_dimensions_m": [
+                0.5460000038146973,
+                0.40700000524520874,
+                0.15000000596046448
+              ],
+              "evidence": "declared",
+              "joint_count": 1,
+              "link_count": 2,
+              "metric_scale": "unverified_from_images",
+              "mimic": [],
+              "movable_joint_count": 1,
+              "movable_joint_types": [
+                "prismatic"
+              ],
+              "physics_authority": "estimated_not_measured",
+              "physics_frame": "canonical_urdf_link_local_z_up",
+              "quality_verdict": "NOT_EVALUATED",
+              "root_link": "fixed_housing",
+              "runtime_verified": false,
+              "up_axis": "+z"
+            }
+          },
+          "estimated_download_bytes": 23821971,
+          "files_complete": true,
+          "granularity": "asset_package",
+          "status": "declared"
+        },
+        "provenance": {
+          "classification": {
+            "category": "fur_drawer_storage_unit",
+            "category_name": "General-purpose drawer storage unit",
+            "domain": "Furniture and general storage",
+            "family": "Drawer and captive-carrier storage",
+            "subfamily": "Linear drawer and tray systems"
+          },
+          "manifest_sha256": "8d18bc34cca79bbcf65ba05836dad2699fa2196cc42d77cf04375dc8a1ea1774",
+          "material_categories": [
+            "metal",
+            "plastic",
+            "rubber"
+          ],
+          "metadata_revision": "2ce0608fac64c3f35b084447deaf395f1a1a9b66",
+          "model_scope": "Manifest joint counts include fixed joints. Selected sidecars identify joint types and mimic.",
+          "repository": "Doxi-AI/NeoWorld-10K",
+          "representations": {
+            "annotations": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/articulation.json",
+            "mesh": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.glb",
+            "physics": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/physics.json",
+            "urdf": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.urdf",
+            "usd": "objects/fur_drawer_storage_unit-c7fa4c7f84--00005/object.usdz"
+          },
+          "selected_articulation": {
+            "articulation_authority": "motion_hypothesis",
+            "declared_dimensions_m": [
+              0.5460000038146973,
+              0.40700000524520874,
+              0.15000000596046448
+            ],
+            "evidence": "declared",
+            "joint_count": 1,
+            "link_count": 2,
+            "metric_scale": "unverified_from_images",
+            "mimic": [],
+            "movable_joint_count": 1,
+            "movable_joint_types": [
+              "prismatic"
+            ],
+            "physics_authority": "estimated_not_measured",
+            "physics_frame": "canonical_urdf_link_local_z_up",
+            "quality_verdict": "NOT_EVALUATED",
+            "root_link": "fixed_housing",
+            "runtime_verified": false,
+            "up_axis": "+z"
+          },
+          "selected_tree_sha256": "67f26a55f343038ceaff5bbb32ffe8035406255623c5616a00a0736b63ab5a22"
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,19 @@ from simscene.scene import SceneStore,SceneError,validate
 from simscene.capture import camera_config
 
 class CaptureUpgradeTest(unittest.TestCase):
+    def test_capture_material_loading_is_explicit_and_defaults_to_preserve(self):
+        camera = {'kind': 'camera'}
+        self.assertEqual(camera_config({}, camera)['material_loading'], 'preserve')
+        for policy in ('preserve', 'skip'):
+            with self.subTest(policy=policy):
+                scene = {'presentation': {'capture': {'material_loading': policy}}, 'objects': {'cam': camera}}
+                self.assertEqual(validate(scene), [])
+                self.assertEqual(camera_config(scene, camera)['material_loading'], policy)
+        for invalid in (False, None, 'replace'):
+            with self.subTest(invalid=invalid):
+                scene = {'presentation': {'capture': {'material_loading': invalid}}, 'objects': {'cam': camera}}
+                self.assertTrue(validate(scene))
+
     def test_profile_optics_native_aspect_and_units(self):
         from simscene.usd_export import export_scene
         from pxr import Usd,UsdGeom

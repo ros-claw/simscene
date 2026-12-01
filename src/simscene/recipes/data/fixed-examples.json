@@ -2,6 +2,28 @@
   "schema": "simscene.fixed_examples.v1",
   "examples": [
     {
+      "id": "neoworld_drawer",
+      "description": "Pinned NeoWorld drawer carries a separate box through measured contact.",
+      "asset_sources": [
+        "neoworld-10k"
+      ],
+      "profiles": [
+        "articulated_prop_v1"
+      ],
+      "asset_lock": "assets.lock.json",
+      "operations": [
+        "recipe.json",
+        "recipe-control.json"
+      ],
+      "case": "case.json",
+      "checker": "check.py",
+      "steps": 540,
+      "seed": 42,
+      "runtime_evidence": "prior_example_only",
+      "requires_new_physical_verification": true,
+      "scope": "One native slider, one independent box, and a matched no-drive control."
+    },
+    {
       "id": "first_delivery",
       "description": "One GSO scanned box drops onto an editable primitive worktop and produces a short native video.",
       "asset_sources": ["gso-glb"],
