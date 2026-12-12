@@ -58,6 +58,8 @@ The published preview bundle uses the
 | [projectsim-public](https://huggingface.co/datasets/projectsim/simready-assets) | audited | no | USD |
 | [amara-spatial-10k](https://huggingface.co/datasets/ZeroOneCreative/amara-spatial-10k) | audited | no | GLB metadata only |
 | [molmospaces-thor](https://huggingface.co/datasets/allenai/molmospaces) | audited | no | USD (eight THOR objects) |
+| [usdcraft-daily](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K) | audited | no | USD (bilingual metadata, five visual props) |
+| [physicl-simready](https://huggingface.co/datasets/physicl/simready-assets) | audited | no | USD (three visual props) |
 
 <!-- asset-sources:end -->
 
@@ -82,7 +84,19 @@ simscene catalog search 'microwave oven' --source neoworld-10k --limit 4
 ```
 
 Use the pinned source installation below for NeoWorld, MolmoSpaces THOR,
-Amara, and the expanded ArtVIP selection.
+Amara, the expanded ArtVIP selection, USDCraft Daily and Physicl.
+
+**Try a visual scene on a CPU.** The [tabletop example](examples/daily_tabletop/README.md)
+uses four objects, nine relative placement rules and a 6 cm clear strip.
+Switch from fruit to breakfast with `--breakfast`. The script verifies the
+exported bounds and textures. Both variants are static.
+
+[![Cross-source breakfast with a pretzel, pear, cereal bowl and mug](docs/media/daily-breakfast.jpg)](examples/daily_tabletop/README.md)
+
+CPU preview of the exported USD. Asset by Physicl (physicl.ai), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Pear from NVIDIA USDCraft Daily. Visual copies have localized textures and source
+physics removed. See [credits](OPEN_SOURCE_NOTICES.md) and the
+[development review in Chinese](docs/validation/scene-modeling-review-20261212.md).
 
 Hugging Face discovery finds **candidate repositories**; it does not automatically
 register them or certify their models. NVIDIA USD Search and SimReady Central
@@ -115,11 +129,16 @@ includes the expanded catalog. Run these commands in a new working directory.
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install 'rosclaw-simscene @ git+https://github.com/ros-claw/simscene.git@9199ed91b7f6c52a07997542868546acd3e1b0d3'
+git clone --filter=blob:none --no-checkout https://github.com/ros-claw/simscene.git simscene-src
+git -C simscene-src sparse-checkout init --cone
+git -C simscene-src sparse-checkout set src examples/daily_tabletop
+git -C simscene-src checkout --detach 1b0fc881dc6d607183c84ae7996f49cc272098b2
+python -m pip install './simscene-src'
 
 simscene catalog validate
 simscene catalog sources
 simscene catalog search 'side table chair book' --source molmospaces-thor --limit 4
+simscene catalog search 'coffee mug' --source physicl-simready
 simscene recipe list
 ```
 
@@ -128,6 +147,21 @@ and Amara refresh bounded metadata indexes when explicitly selected. Use the
 [`amara` extra and clean metadata smoke test](docs/packaging.md#install-the-pinned-source)
 to try all three in isolated state. These metadata commands require neither
 Isaac Sim nor model downloads.
+
+### Optional CPU build from source
+
+The sparse checkout above includes the server and the example scripts.
+Run from the same directory and choose a fresh output path.
+
+```bash
+python -m pip install 'usd-core==26.5'
+python simscene-src/examples/daily_tabletop/build.py ./breakfast-result --breakfast
+```
+
+Open `breakfast-result/tabletop-preview.usda` and read `checks.json` in the same
+folder. Keep the full `tabletop.usda` layer and its local assets beside the preview.
+The [optional preview](examples/daily_tabletop/README.md#optional-preview)
+uses a separate Blender environment. For other roles see the [catalog guide](docs/asset-catalog.md).
 
 ### 2. Configure the simulation host
 

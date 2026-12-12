@@ -94,6 +94,7 @@ directory, run `python3 deepseek_patch.py` and then
 path to regenerate the overlay after moving the package again.
 '''
 EXAMPLE_DATA={
+    'daily_tabletop':('README.md','assets.lock.json','layout.json','case.json','build.py','render_preview.py'),
     'neoworld_showroom':('README.md','assets.lock.json','case.json','recipe.json','recipe-overview.json',
                         'check.py','catalog-selection.json','evidence.json'),
     'neoworld_drawer':('README.md','assets.lock.json','case.json','recipe.json','recipe-control.json','check.py','export.py'),
@@ -157,6 +158,7 @@ import simscene
 assert metadata.version('rosclaw-simscene')==sys.argv[2]
 root=resources.files('simscene')
 for name in ('catalog/data/sources.yaml','recipes/data/recipes.json','preparation/data/package.json',
+             'catalog/data/usdcraft_daily.yaml','catalog/data/physicl.yaml','layout_relations.py',
              'preparation/data/package-lock.json','preparation/worker.py','worker/isaac_run.py',
              'worker/gpu_queue.py','generation/worker.py','generation/backend_worker.py',
              'generation/templates/guide_plate_v1.py','generation/templates/usdcraft_sdk_guide_plate_v1.py',

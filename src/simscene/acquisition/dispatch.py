@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlencode, urlsplit
 from ..assets import USDSearch, SearchError
 from ..cache import AssetCache
+from ..catalog.providers.reviewed_visual import SOURCES as VISUAL_SOURCES
 from ..catalog.config import read as configuration
 from ..catalog.models import AssetRef, canonical_json
 from .glb import acquire_glb
@@ -89,6 +90,9 @@ def acquire_selected(plan, *, config=None, job_directory=None):
     source_record = plan.get('source_snapshot', {})
     license_info = plan.get('license_decision')
     provenance = source_record.get('provenance') or {}
+    if ref.source_id in VISUAL_SOURCES:
+        from ..catalog.providers.reviewed_visual import check_selection
+        check_selection(ref, descriptor, license_info, plan['profile_id'], plan['parameters'])
     if descriptor.get('kind') == 'hf_molmo_archive':
         from ..catalog.registry import load_registry
         from .molmo import acquire_molmo
@@ -115,7 +119,7 @@ def acquire_selected(plan, *, config=None, job_directory=None):
     if descriptor.get('kind') == 'hf_usd_package':
         from ..catalog.registry import load_registry
         source=load_registry(config.get('registry_path')).get(ref.source_id)
-        if (source.state not in {'audited','enabled'} or source.adapter not in {'usdcraft','artvip','simready_package'}
+        if (source.state not in {'audited','enabled'} or source.adapter not in {'usdcraft','usdcraft_daily','physicl','artvip','simready_package'}
                 or descriptor.get('repository') != source.repository or descriptor.get('revision') != ref.revision
                 or descriptor.get('path') != source_record.get('entry_path')):
             raise ValueError('native selection differs from its admitted source descriptor')

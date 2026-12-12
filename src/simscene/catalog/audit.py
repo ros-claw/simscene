@@ -127,6 +127,8 @@ def _text(value):
 def _source_summary(source):
     formats = {
         'nvidia': 'USD', 'abo': 'GLB', 'hf_manifest': 'GLB', 'usdcraft': 'USD',
+        'physicl': 'USD (three visual props)',
+        'usdcraft_daily': 'USD (bilingual metadata, five visual props)',
         'artvip': 'USD', 'neoworld': 'USDZ', 'amara': 'GLB metadata only', 'molmo': 'USD (eight THOR objects)', 'simready_package': 'USD', 'http_assets': 'HDRI / material maps (selected IDs)',
         'simready_central': 'USD locators (metadata only)',
     }.get(source.adapter, 'unknown')

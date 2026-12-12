@@ -1,9 +1,56 @@
 # Automatic measured layout
 
-This development branch adds `scene_plan_layout`, an optional MCP planner for
+`scene_plan_layout` is an optional MCP planner for
 one horizontal support and up to eight existing objects. It proposes regular
 `place_on` operations, leaving the scene and the original USD assets unchanged.
 The v0.2.0-dev.1 release predates this tool.
+
+## Plan from spatial relations
+
+Supply `relations` for the built-in solver. An empty list requests packing
+without pair rules. Omit the field or send null to use the external sampler
+described below. The built-in path needs no extra layout package. Imported
+objects still require host USD bindings and verified prepared assets.
+
+```json
+{
+  "scene_id": "breakfast",
+  "support": "board",
+  "ids": ["pear", "mug", "pastry"],
+  "clearance_m": 0.018,
+  "seed": 42,
+  "relations": [
+    {"type": "left_of", "a": "pastry", "b": "pear"},
+    {"type": "align_y", "a": "pastry", "b": "pear"},
+    {"type": "in_front_of", "a": "pear", "b": "mug"},
+    {"type": "align_x", "a": "pear", "b": "mug"},
+    {"type": "near", "a": "pear", "b": "mug", "max_gap_m": 0.08}
+  ]
+}
+```
+
+Each rule names two distinct placement IDs. Interpret directions in the
+support's local frame, even when the camera or support turns.
+
+| Rule for `a` relative to `b` | Measured condition |
+| --- | --- |
+| `left_of` / `right_of` | Footprint edges are separated by at least `clearance_m` along −X / +X. |
+| `in_front_of` / `behind` | Same rule along −Y / +Y. |
+| `align_x` / `align_y` | Match X centers for a column or Y centers for a row. |
+| `near` | Edge gaps on **both** axes are at most `max_gap_m`. Overlapping projections have zero gap on that axis. Diagonal Euclidean distance can be larger. |
+
+The solver propagates bounds on each axis and branches on overlaps. The
+seed resolves choices among separating directions. It tries at most 2,048
+nodes for up to 32 rules and 96 reserved rectangles. A contradiction returns
+an infeasibility error. Running out of nodes leaves feasibility unknown.
+Neither case returns partial edits. An imported support must use a named
+region recorded in its prepared manifest. The scene may narrow this region
+and add exclusions while preserving the measured height and prior exclusions.
+
+Review `relation_checks`, measured again after a trial application of the
+edits. Apply all operations at the returned revision. Keep the request if you
+want to replan after changing assets. Relations are not persistent constraints
+on future edits. See [two complete examples](../examples/daily_tabletop/README.md).
 
 ## Set up the separate backend
 
@@ -59,7 +106,7 @@ the batch; plan again against the current scene. A saved operation list can be
 reapplied to an equivalent starting scene without re-running the sampler;
 verify the source and resulting scene in that environment.
 
-The worker seeds the upstream and NumPy random generators in a fresh process.
+The external sampler seeds the upstream and NumPy random generators in a fresh process.
 The returned identity records the scene inputs, all installed Python package
 versions, Python, platform and the observed GEOS version. A repeated seed was
 checked in separate processes on one environment; package versions do not pin
@@ -71,8 +118,8 @@ asset lock and run snapshot.
 
 ## What the proposal checks
 
-The worker uses conservative boxes from measured render bounds, samples on the
-declared region, and checks footprints, edge clearance and explicit exclusions.
+Both paths use conservative boxes from measured render bounds and check
+footprints, edge clearance and explicit exclusions on the declared region.
 SimScene independently rechecks the proposed operations before returning them.
 Object orientations stay as supplied. Obstacles and keepouts are conservatively
 projected to support-local XY regardless of height; this can reject feasible

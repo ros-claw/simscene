@@ -1,4 +1,4 @@
-"""SDK-only layer construction: immutable source snapshot and local derived package."""
+"""OpenUSD and Isaac layer construction: immutable source snapshot and local derived package."""
 from contextlib import ExitStack
 import hashlib
 import json
@@ -77,9 +77,12 @@ def _strip_physics(stage):
     for prim in list(stage.Traverse()):
         if prim.IsA(UsdPhysics.Joint):
             prim.SetActive(False);continue
-        for schema in list(prim.GetAppliedSchemas()):
-            if schema.lower().startswith(('physics','physx')):
-                prim.RemoveAPI(schema)
+        # GetAppliedSchemas omits tokens unknown to the current USD build.
+        # Strip authored physics on the flattened copy even without PhysxSchema.
+        authored = prim.GetMetadata('apiSchemas')
+        for schema in authored.GetAppliedItems() if authored else ():
+            if schema.lower().startswith(('physics', 'physx')):
+                prim.RemoveAppliedSchema(schema)
         for prop in list(prim.GetProperties()):
             if prop.GetName().startswith(('physics:','physx')):prim.RemoveProperty(prop.GetName())
 

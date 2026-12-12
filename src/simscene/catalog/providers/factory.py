@@ -1,7 +1,7 @@
 """Explicit adapter selection; an unknown adapter can never become NVIDIA search."""
 
 
-INDEX_REFRESH_ADAPTERS = frozenset({'abo', 'hf_manifest', 'usdcraft', 'http_assets', 'neoworld', 'amara', 'molmo'})
+INDEX_REFRESH_ADAPTERS = frozenset({'abo', 'hf_manifest', 'usdcraft', 'usdcraft_daily', 'physicl', 'http_assets', 'neoworld', 'amara', 'molmo'})
 
 
 def make_provider(store, source, config):
@@ -18,6 +18,12 @@ def make_provider(store, source, config):
     if source.adapter=='usdcraft':
         from .simready_package import USDCraftProvider
         return USDCraftProvider(store,source,max_index_bytes=cap)
+    if source.adapter == 'physicl':
+        from .physicl import PhysiclProvider
+        return PhysiclProvider(store, source)
+    if source.adapter == 'usdcraft_daily':
+        from .usdcraft_daily import DailyProvider
+        return DailyProvider(store, source, max_index_bytes=cap)
     if source.adapter=='artvip':
         from .artvip import ArtVIPProvider
         return ArtVIPProvider(store,source,max_index_bytes=min(4*1024**2,cap))

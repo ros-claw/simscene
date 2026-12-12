@@ -56,6 +56,13 @@ server.run(transport="stdio")
                 plan = result.structuredContent or json.loads(result.content[0].text)
                 assert plan['scene_id'] == 'layout_test' and plan['base_revision'] == 1
                 assert plan['physics_tested'] is False
+                relative = await session.call_tool('scene_plan_layout', {
+                    'scene_id': 'layout_test', 'ids': ['a', 'b'], 'support': 'bench',
+                    'relations': [{'type': 'right_of', 'a': 'a', 'b': 'b'}]})
+                assert not relative.isError
+                measured = relative.structuredContent or json.loads(relative.content[0].text)
+                assert measured['backend']['name'] == 'simscene_relations'
+                assert measured['relation_checks'][0]['edge_gap_m'] >= .01 - 1e-7
                 before_result = await session.call_tool('scene_get', {'scene_id': 'layout_test'})
                 before = before_result.structuredContent or json.loads(before_result.content[0].text)
                 assert before['objects']['a']['position'] == [3, 0, 1]

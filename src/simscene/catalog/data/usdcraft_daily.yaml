@@ -1,0 +1,83 @@
+ds2_V0412_01:
+  folder: deformable/F04_soft_filled/V0412_yoga_block/01_a_rectangular_eva_foam_yoga_block_about_23_by_15
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 151
+    sha256: 5329d9a067ec27c1a54294aff8ad100e44ae799e2a16ab62083f8ad2bdf34b9f
+  - path: meta.json
+    size: 1297
+    sha256: e332c79f99dc03ebe24f3eb914efa41c3bc38b155477959170a00fa6d8b6b2ff
+  - path: physx/model.usdc
+    size: 2087575
+    sha256: 8e492777e31ab01c58e8ebe97fdcb3e87de56a7d82e65ac5c1787d278b0f6fc5
+  dimensions_m:
+  - 0.23
+  - 0.15
+  - 0.08
+ds2_V0472_04:
+  folder: deformable/F05_soft_food/V0472_muffin/04_a_small_bran_muffin_without_a_liner_measuring_ab
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 151
+    sha256: 8f45802bc123a46eebbe29e173c746faf6d38fc98a042f660b3dbc534c89c597
+  - path: meta.json
+    size: 1318
+    sha256: 47ac4e8a8af53edb0641fc5886329ceb7104617352ab059fe5eeb19e52866e6c
+  - path: physx/model.usdc
+    size: 3842841
+    sha256: e0ae6bff779524f9802cec8127402238a81b9c79759cc25b62ae6d3ae8a05cd2
+  dimensions_m:
+  - 0.060949
+  - 0.06
+  - 0.048713
+ds2_V0499_01:
+  folder: deformable/F05_soft_food/V0499_peach/01_a_ripe_peach_with_a_fuzzy_yellow_orange_skin_mea
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 151
+    sha256: 98bd16163b318f2841ce2226f104c8232d3e8f596e584bcea0468a0f294b2485
+  - path: meta.json
+    size: 1297
+    sha256: 57bee0a063db51d2f678ddd94ed03f0c187abad8df2209dd71744fdde9ba9a20
+  - path: physx/model.usdc
+    size: 2051222
+    sha256: fb9b4b416719562d7fe9d8cacc98b676cb6ecc0c7f0b2d7889d54948dced321d
+  dimensions_m:
+  - 0.070639
+  - 0.062033
+  - 0.069528
+ds2_V0500_03:
+  folder: deformable/F05_soft_food/V0500_tomato/03_a_large_ribbed_heirloom_beefsteak_tomato_with_de
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 151
+    sha256: a8bdf8d0bc829adfe2d6a08ee1b8bf8ebe62f4a3279fded9dd725e5e29c0ed64
+  - path: meta.json
+    size: 1294
+    sha256: 1aac775278d7e24238cb2247dd1f736767674ae1b0d413d94986911751d65252
+  - path: physx/model.usdc
+    size: 2142059
+    sha256: 0f21c5869c35a33cdb149493dbc0037178295544a0db4b5c023b0ef76c9a13c1
+  dimensions_m:
+  - 0.111352
+  - 0.111352
+  - 0.070124
+ds2_V0513_04:
+  folder: deformable/F05_soft_food/V0513_pear/04_a_round_russet_asian_pear_with_a_speckled_golden
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 151
+    sha256: 8371e94b4933456343b670e79afcf6e0df2b42661928fb28ec21513a6d3908b8
+  - path: meta.json
+    size: 1316
+    sha256: 1d655b3175d7f7ffddd12a8fffacc25ffd81ba5904c8b10695a5872d16ddc0a5
+  - path: physx/model.usdc
+    size: 766371
+    sha256: 9fdb633c8ebdb7b29b66fbce2c6f463c11d15fe7c7ec6aec20a66982745eb626
+  - path: physx/textures/russet_skin_color.png
+    size: 121357
+    sha256: 73010767c8993906117c87ef7cbcb2b4dcce7e64813e1b5e4a7049ab505e105a
+  dimensions_m:
+  - 0.09
+  - 0.089
+  - 0.0873

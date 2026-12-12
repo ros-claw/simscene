@@ -82,3 +82,16 @@ def probe_runtime():
     observation=run_sdk(root,{'operation':'probe','output':str(root/'observation.json')},config)
     result=save_observation(observation)
     return dict(result,record_path=config['runtime_manifest'],probe_directory=str(root))
+
+
+def visual_runtime():
+    """Identify the host OpenUSD bindings. This is never an Isaac observation."""
+    try:
+        from pxr import Usd
+    except ImportError as error:
+        raise ValueError('source_unavailable: install usd-core for native visual preparation') from error
+    version = '.'.join(map(str, Usd.GetVersion()))
+    return {'target': {'engine': 'openusd', 'isaac_version': 'not_used', 'usd_version': version,
+                       'platform': platform.system().lower() + '-' + platform.machine()},
+            'converter': {'backend': 'openusd', 'version': version},
+            'installation': {'python_version': platform.python_version(), 'usd_version': version}}

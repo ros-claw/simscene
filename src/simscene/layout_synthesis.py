@@ -117,8 +117,29 @@ def _run_backend(request):
         raise SceneError('scene_synthesizer backend returned invalid JSON') from error
 
 
+def _external_proposal(request):
+    seed = request['seed']
+    result = _run_backend(request)
+    backend = result.get('backend') if isinstance(result, dict) else None
+    dependencies = backend.get('dependency_versions') if isinstance(backend, dict) else None
+    native = backend.get('native_versions') if isinstance(backend, dict) else None
+    version_string = lambda value: isinstance(value, str) and 0 < len(value) <= 128
+    if (not isinstance(result, dict) or result.get('schema') != 'simscene.scene_synthesizer.placements.v1' or
+            type(result.get('seed')) is not int or result['seed'] != seed or
+            not isinstance(backend, dict) or backend.get('name') != 'scene_synthesizer' or
+            backend.get('version') != '1.15.0' or not version_string(backend.get('python')) or
+            not version_string(backend.get('platform')) or not version_string(backend.get('geometry')) or
+            not isinstance(dependencies, dict) or not 7 <= len(dependencies) <= 512 or
+            not {'numpy', 'trimesh', 'python-fcl', 'shapely', 'rtree', 'scipy', 'networkx'} <= set(dependencies) or
+            not all(version_string(key) and version_string(value) for key, value in dependencies.items()) or
+            not isinstance(native, dict) or not version_string(native.get('geos')) or
+            not isinstance(result.get('placements'), list)):
+        raise SceneError('scene_synthesizer returned an invalid response or unexpected version')
+    return result
+
+
 def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_m=.01,
-                gap_m=0., avoid_ids=None, keepout_bounds=None):
+                gap_m=0., avoid_ids=None, keepout_bounds=None, relations=None):
     """Return ordinary checked ``place_on`` edits without modifying *scene*.
 
     Support and object positions use metres and Z-up. The optional backend
@@ -228,6 +249,20 @@ def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_
         validate_surfaces({'selected': region})
     except (ValueError, TypeError, KeyError) as error:
         raise SceneError('invalid support surface: ' + str(error)) from error
+    if relations is not None and support_obj.get('kind') == 'asset':
+        # A scene can narrow a prepared region or add exclusions. It cannot
+        # promote an arbitrary area of the asset into a measured support.
+        admitted = manifests[support].get('support_surfaces')
+        try:
+            validate_surfaces(admitted)
+            original = admitted[support_surface]
+        except (KeyError, TypeError, ValueError) as error:
+            raise SceneError('relation layout requires a named prepared support region') from error
+        if (abs(original['z_m'] - region['z_m']) > 1e-6 or
+                any(region['min_xy'][k] < original['min_xy'][k] - 1e-6 or
+                    region['max_xy'][k] > original['max_xy'][k] + 1e-6 for k in (0, 1)) or
+                any(rect not in region.get('exclude', []) for rect in original.get('exclude', []))):
+            raise SceneError('layout would override the prepared support bounds, height or exclusions')
     if support_obj.get('kind') == 'box':
         size = support_obj.get('size', [1, 1, 1])
         if not vector(size) or any(value <= 0 for value in size):
@@ -259,26 +294,16 @@ def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_
     request = {'schema': 'simscene.scene_synthesizer.request.v1', 'seed': seed,
                'support': {'min_xy': list(region['min_xy']), 'max_xy': list(region['max_xy'])},
                'items': items, 'reserved_xy': reserved, 'clearance_m': clearance}
-    result = _run_backend(request)
-    backend = result.get('backend') if isinstance(result, dict) else None
-    dependencies = backend.get('dependency_versions') if isinstance(backend, dict) else None
-    native = backend.get('native_versions') if isinstance(backend, dict) else None
-    version_string = lambda value: isinstance(value, str) and 0 < len(value) <= 128
-    if (not isinstance(result, dict) or result.get('schema') != 'simscene.scene_synthesizer.placements.v1' or
-            type(result.get('seed')) is not int or result['seed'] != seed or
-            not isinstance(backend, dict) or backend.get('name') != 'scene_synthesizer' or
-            backend.get('version') != '1.15.0' or not version_string(backend.get('python')) or
-            not version_string(backend.get('platform')) or not version_string(backend.get('geometry')) or
-            not isinstance(dependencies, dict) or not 7 <= len(dependencies) <= 512 or
-            not {'numpy', 'trimesh', 'python-fcl', 'shapely', 'rtree', 'scipy', 'networkx'} <= set(dependencies) or
-            not all(version_string(key) and version_string(value) for key, value in dependencies.items()) or
-            not isinstance(native, dict) or not version_string(native.get('geos')) or
-            not isinstance(result.get('placements'), list)):
-        raise SceneError('scene_synthesizer returned an invalid response or unexpected version')
+    if relations is None:
+        result = _external_proposal(request)
+    else:
+        from .layout_relations import solve
+        request.update(schema='simscene.relation_layout.request.v1', relations=relations)
+        result = solve(request)
     selected = result['placements']
     if (len(selected) != len(ids) or any(not isinstance(row, dict) or set(row) != {'id', 'offset_xy'} for row in selected) or
             [row.get('id') for row in selected] != ids or any(not vector(row.get('offset_xy'), 2) for row in selected)):
-        raise SceneError('scene_synthesizer returned missing, duplicate or invalid placements')
+        raise SceneError('layout backend returned missing, duplicate or invalid placements')
     probe = copy.deepcopy(scene)
     operations, placements = [], []
     footprints = []
@@ -308,6 +333,12 @@ def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_
                            'orientation_wxyz': copy.deepcopy(item.get('orientation_wxyz', [1, 0, 0, 0])),
                            'support_id': support, 'support_surface': support_surface})
         operations.append(op)
+    extra = {}
+    if relations is not None:
+        from .layout_relations import check_relations
+        measured = {name: _local_box(bounds(probe['objects'][name], probe, name), orientation, position)
+                    for name in ids}
+        extra['relation_checks'] = check_relations(relations, measured, clearance)
     problems = validate(probe)
     if problems:
         raise SceneError('proposed layout would not form a valid scene: ' + str(problems[:5]))
@@ -321,7 +352,7 @@ def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_
                'placements': selected}
     identity = hashlib.sha256(json.dumps(context, sort_keys=True, separators=(',', ':'),
                                          allow_nan=False).encode()).hexdigest()
-    return {'schema': 'simscene.layout_plan.v1', 'base_revision': revision, 'seed': seed,
+    return {**extra, 'schema': 'simscene.layout_plan.v1', 'base_revision': revision, 'seed': seed,
             'plan_sha256': identity, 'backend': result['backend'], 'placements': placements,
             'operations': operations, 'source_pins': source_pins, 'physics_tested': False,
             'scope': ('Conservative rendered-AABB proxies, explicit support/obstacles and unchanged object orientations. '

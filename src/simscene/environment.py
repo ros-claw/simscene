@@ -36,6 +36,19 @@ def probe():
             gpu['devices'] = [line.split(', ') for line in result.stdout.splitlines()]
         except (subprocess.SubprocessError, OSError) as error:
             gpu['error'] = str(error)
-    return {'python':sys.version, 'platform':platform.platform(), 'gpu':gpu, 'isaac':runtime,
+            if isinstance(error, subprocess.CalledProcessError):
+                diagnostic = f'{error.stdout} {error.stderr}'.lower()
+                if 'driver/library version mismatch' in diagnostic:
+                    gpu['reason'] = 'driver_library_mismatch'
+                    gpu['hint'] = 'Check the loaded NVIDIA driver and installed NVML versions before starting Isaac.'
+    shared = {'status': 'unknown', 'free_bytes': None}
+    try:
+        free = shutil.disk_usage('/dev/shm').free
+        shared.update(status='full' if free == 0 else 'space_available', free_bytes=free)
+        if free == 0:
+            shared['hint'] = 'Isaac can fail to open shared memory. Free space on /dev/shm before probing.'
+    except OSError:
+        pass
+    return {'shared_memory': shared, 'python':sys.version, 'platform':platform.platform(), 'gpu':gpu, 'isaac':runtime,
             'usd_search_url':USDSearch().base_url, 'simulation':'experimental',
             'robot_profiles_verified':[], 'agent_clients_verified':[]}

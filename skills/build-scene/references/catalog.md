@@ -7,6 +7,15 @@ revisions. Candidate summary gaps are decisions to resolve, not proof of failure
 Open detailed records only for the few useful candidates. Preview fetching is
 separate; retain the actual query, hit, notices and source relationship.
 
+For small visual compositions, explicitly select `usdcraft-daily` or
+`physicl-simready` and require `reviewed_visual_prop`. Daily indexes English
+and Chinese categories. Query `RIGID` with that filter to list its five visual
+selections. Physicl has three local entries. Review the shape and use before
+assigning a role. Plan these with `visual_prop_v1` and
+`{"source_physics_policy":"replace_visual_only","proxy_tolerance_m":0.001}`.
+Host OpenUSD handles this limited path. A declared mechanism does not qualify
+a collider, working joint, load or soft body. Keep attribution in the receipt.
+
 An empty result, unavailable service, deadline and filtered-out unknown are
 different outcomes. Inspect `source_statuses` and hard constraints before
 repeating. Some captions describe a scene containing an object rather than a

@@ -2,6 +2,21 @@
   "schema": "simscene.fixed_examples.v1",
   "examples": [
     {
+      "id": "daily_tabletop",
+      "description": "Two measured four-prop layouts with USDCraft Daily and optional Physicl assets.",
+      "asset_sources": ["usdcraft-daily", "physicl-simready"],
+      "profiles": ["visual_prop_v1"],
+      "asset_lock": "assets.lock.json",
+      "operations": ["layout.json"],
+      "case": "case.json",
+      "checker": "build.py",
+      "steps": 0,
+      "seed": 42,
+      "runtime_evidence": "visual_only",
+      "requires_new_physical_verification": true,
+      "scope": "OpenUSD visual layout and exported bounds only. No simulation."
+    },
+    {
       "id": "neoworld_showroom",
       "description": "Measured combined drawer, scissors, microwave and two MolmoSpaces furnishings.",
       "asset_sources": [

@@ -1,5 +1,18 @@
 # Catalog and prepared-asset validation
 
+### CPU visual preparation
+
+The [two tabletop exports](../../examples/daily_tabletop/README.md) used
+OpenUSD 0.26.5 on Linux. Five USDCraft Daily and three Physicl preparations
+completed. All eight repeated preparations reused the prepared cache with
+zero model transfer. Both four-prop layouts passed nine spatial relations,
+exported bounds and per-object texture checks. See the
+[observations](daily-tabletop-evidence.json) and
+[scope and review](scene-modeling-review-20261212.md). No simulation steps
+or authenticated model tasks were performed for these examples.
+
+### Earlier catalog and Isaac experiments
+
 These results apply to selected assets and recipes on **Isaac Sim
 6.2.0-rc.14+release.52805.02189a84.gl**, Omni Physics 110.4.4 and OpenUSD
 0.25.11 on Linux with RTX A6000 hardware. CPU physics was requested; loaded

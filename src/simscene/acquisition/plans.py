@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from ..catalog.providers.reviewed_visual import SOURCES as VISUAL_SOURCES
 from ..catalog.config import read as configuration
 from ..catalog.models import AssetRef, canonical_json
 from ..preparation.profiles import validate_parameters, PROFILE_VERSION, PreparationError
@@ -31,9 +32,22 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
         budgets.setdefault(k, default)
         if type(budgets[k]) is not int or budgets[k] <= 0: raise ValueError('positive integer required: '+k)
     blocking = []; normalized = None
-    try: normalized = validate_parameters(profile_id, parameters or {})
-    except PreparationError as error: blocking.append({'code':error.code,'detail':str(error)})
-    try: runtime = runtime or current_runtime(config=config)
+    availability = record.availability or {}
+    metadata_only = (ref.source_id in VISUAL_SOURCES and availability.get('status') == 'metadata_only'
+                     and not availability.get('acquisition'))
+    if not metadata_only:
+        try:
+            normalized = validate_parameters(profile_id, parameters or {})
+        except PreparationError as error:
+            blocking.append({'code': error.code, 'detail': str(error)})
+    try:
+        if metadata_only:
+            runtime = None
+        elif ref.source_id in VISUAL_SOURCES:
+            from ..preparation.environment import visual_runtime
+            runtime = visual_runtime()
+        else:
+            runtime = runtime or current_runtime(config=config)
     except ValueError as error:
         code, _, detail = str(error).partition(':')
         code=getattr(error,'code',None) or (code if detail else 'environment_probe_required')
@@ -45,10 +59,18 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
         blocking.append({'code':'license_unresolved','detail':'asset license requires source-specific review'})
     elif license_info.get('status')=='restricted':
         blocking.append({'code':'license_restricted','detail':'restricted assets require a source-specific audited usage policy; no blanket grant inferred'})
-    availability = record.availability or {}
     if availability.get('gated') or availability.get('private'):
         blocking.append({'code':'source_gated','detail':'no automatic gated/private acquisition'})
     descriptor = availability.get('acquisition') or {}
+    if ref.source_id in VISUAL_SOURCES and not metadata_only:
+        from ..catalog.providers.reviewed_visual import check_selection
+        try:
+            check_selection(ref, descriptor, license_info, profile_id, normalized or {})
+            if availability.get('estimated_download_bytes') != sum(f['size'] for f in descriptor['files']):
+                raise ValueError('download estimate differs from the pinned file sizes')
+        except ValueError as error:
+            blocking.append({'code': 'physics_profile_unsupported' if profile_id != 'visual_prop_v1'
+                             else 'verification_failed', 'detail': str(error)})
     unpacked_estimate = None
     source_costs = {}
     if descriptor.get('kind') in {'hf_single_glb','hf_usd_package','hf_neoworld_usdz'} or ref.source_id == 'abo-glb':
@@ -117,6 +139,9 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
         if not supports_preparation(ref.asset_id, profile_id, normalized or {}):
             blocking.append({'code': 'physics_profile_unsupported',
                              'detail': 'MolmoSpaces THOR admits visual roles and a measured Side_Table_313_1 tabletop proxy.'})
+    elif metadata_only:
+        blocking.append({'code': 'source_unavailable',
+                         'detail': 'Metadata only. Filter for reviewed_visual_prop to find preparable selections.'})
     elif availability.get('status') == 'metadata_only':
         blocking.append({'code': 'source_unavailable',
                          'detail': 'Catalog metadata only. A bounded single-asset download is unavailable.'})
@@ -139,6 +164,8 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
         'estimated_unpacked_bytes':unpacked_estimate, 'unknown_sizes':unpacked_estimate is None,'runtime_dependencies':[],
         'content_identity':'pending_acquisition_content_lock', 'license_decision':license_info,
         'ready_to_fetch':not blocking,'blocking_reasons':blocking}
+    if ref.source_id in VISUAL_SOURCES and not blocking:
+        payload.update(files=descriptor['files'], files_complete=True)
     payload.update(source_costs)
     digest = payload_hash(payload); result = dict(payload, plan_id=digest, plan_payload_sha256=digest)
     folder = Path(config['home'])/'asset-plans'; folder.mkdir(parents=True, exist_ok=True)
@@ -149,7 +176,7 @@ def make_plan(ref, profile_id='visual_prop_v1', parameters=None, target=None, bu
             if json.loads(path.read_text()) != result: raise ValueError('plan identity collision or modified plan')
         else:
             with path.open('x') as f: f.write(encoded)
-    return dict(result, plan_ref=str(path))
+    return dict(json.loads(encoded), plan_ref=str(path))
 
 
 def load_plan(plan_id, *, config=None):

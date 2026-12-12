@@ -696,3 +696,73 @@ sources:
         limitations:
           - One explicit box proxy, selected support region and tested load. The other curated objects retain a visual scope.
         public_validation: docs/validation/molmo-tabletop-support-evidence.json
+  - schema_version: 1
+    source_id: usdcraft-daily
+    kind: asset_dataset
+    homepage: https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K
+    repository: nvidia/USDCraft-Daily-10K
+    adapter: usdcraft_daily
+    state: audited
+    default_enabled: false
+    metadata_entries:
+      - path: manifest.csv
+        format: csv
+        size_bytes: 5622587
+        revision: 132c66e15cc7dec16ee327d0db312d591319ec33
+        contains_images: false
+        contains_code: false
+    acquisition_granularity: dependency_closure
+    access: {visibility: public, gated: false, credentials_required: false}
+    license_policy:
+      status: known
+      license: Apache-2.0
+      per_asset_required: true
+      note: Selected package declarations are retained with the source files.
+    capabilities: {}
+    checked_at: '2026-12-12'
+    evidence:
+      - scope: static_source_review
+        origin: pinned_daily_csv_and_five_selected_packages
+        runtime_validation: not_run
+        note: Bilingual metadata, five measured visual props. No dynamics or deformable simulation.
+  - schema_version: 1
+    source_id: physicl-simready
+    kind: asset_dataset
+    homepage: https://huggingface.co/datasets/physicl/simready-assets
+    repository: physicl/simready-assets
+    adapter: physicl
+    state: audited
+    default_enabled: false
+    metadata_entries:
+      - path: coffee_mug_0986239d/com.nvidia.simready.packaging.json
+        format: json
+        size_bytes: null
+        revision: 7f093aba7523e6f727e4c4a9048ff14a9c9657bd
+        contains_images: false
+        contains_code: false
+      - path: cereal_bowl_5fcfcc3e/com.nvidia.simready.packaging.json
+        format: json
+        size_bytes: null
+        revision: 7f093aba7523e6f727e4c4a9048ff14a9c9657bd
+        contains_images: false
+        contains_code: false
+      - path: breakfast_pastry_62f04f0b/com.nvidia.simready.packaging.json
+        format: json
+        size_bytes: null
+        revision: 7f093aba7523e6f727e4c4a9048ff14a9c9657bd
+        contains_images: false
+        contains_code: false
+    acquisition_granularity: dependency_closure
+    access: {visibility: public, gated: false, credentials_required: false}
+    license_policy:
+      status: known
+      license: CC-BY-4.0
+      per_asset_required: true
+      note: Preserve Physicl attribution and both NOTICE files. Indicate changes to shared derivatives.
+    capabilities: {}
+    checked_at: '2026-12-12'
+    evidence:
+      - scope: static_source_review
+        origin: three_package_descriptors_root_usds_and_bill_of_materials
+        runtime_validation: not_run
+        note: Three selected visual props only. No native physical profile admitted.

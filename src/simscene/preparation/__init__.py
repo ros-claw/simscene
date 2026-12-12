@@ -1,4 +1,4 @@
-"""Asset preparation keeps USD/Isaac imports inside isolated SDK workers."""
+"""Asset preparation keeps USD/Isaac imports inside preparation workers."""
 from .profiles import PreparationError, preparation_key, validate_parameters
 
 
