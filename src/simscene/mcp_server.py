@@ -235,11 +235,15 @@ def scene_measure(scene_id: str, ids: list[str], include_overlap_candidates: boo
 @threaded_tool(annotations=_read_local)
 def scene_plan_layout(scene_id: str, ids: list[str], support: str, support_surface: str | None = None,
                       seed: StrictInt = 0, clearance_m: StrictFloat = .01, gap_m: StrictFloat = 0.,
-                      avoid_ids: list[str] | None = None, keepout_bounds: list[dict] | None = None) -> dict:
+                      avoid_ids: list[str] | None = None, keepout_bounds: list[dict] | None = None,
+                      relations: list[dict] | None = None) -> dict:
     """Propose editable place_on operations for up to eight existing objects on an explicit static support.
 
-    Requires scene_synthesizer 1.15.0 in SIMSCENE_LAYOUT_PYTHON; it operates
-    on measured bounding-box proxies, without editing source USD or the scene.
+    Omit relations for scene_synthesizer 1.15.0. Pass [] for built-in packing
+    or up to 32 rules like {"type":"left_of","a":"cup","b":"plate"}.
+    Types use support-local XY: left_of/right_of (-/+X), in_front_of/behind
+    (-/+Y), align_x/align_y (centers), near (requires max_gap_m on each axis).
+    The planner checks measured bounds without editing source USD or the scene.
     Imported props, obstacles and supports require verified prepared bindings;
     dynamic props require a colliding static support. Compounds with attached
     visuals are not supported.
@@ -251,7 +255,7 @@ def scene_plan_layout(scene_id: str, ids: list[str], support: str, support_surfa
     from .scene import SceneStore
     plan = plan_layout(SceneStore().get(scene_id), ids, support, support_surface=support_surface,
                        seed=seed, clearance_m=clearance_m, gap_m=gap_m, avoid_ids=avoid_ids,
-                       keepout_bounds=keepout_bounds)
+                       keepout_bounds=keepout_bounds, relations=relations)
     return {**plan, 'scene_id': scene_id}
 
 @threaded_tool(annotations=_read_local)

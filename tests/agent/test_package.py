@@ -148,7 +148,9 @@ path.write_text(json.dumps(dict(plan, plan_id=plan_id, plan_payload_sha256=plan_
             wheels=list((output/'wheels').glob('*.whl'));self.assertEqual(len(wheels),1)
             with zipfile.ZipFile(wheels[0]) as archive:
                 members=set(archive.namelist())
-                for name in ('simscene/catalog/data/sources.yaml','simscene/recipes/data/recipes.json',
+                for name in ('simscene/catalog/data/usdcraft_daily.yaml','simscene/catalog/data/physicl.yaml',
+                             'simscene/layout_relations.py',
+                             'simscene/catalog/data/sources.yaml','simscene/recipes/data/recipes.json',
                              'simscene/preparation/data/package-lock.json','simscene/generation/templates/guide_plate_v1.py',
                              'simscene/worker/isaac_run.py','simscene/preparation/worker.py', 'simscene/layout_synthesis_worker.py',
                              'simscene/generation/templates/usdcraft_sdk_guide_plate_v1.py',
@@ -161,7 +163,9 @@ path.write_text(json.dumps(dict(plan, plan_id=plan_id, plan_payload_sha256=plan_
                 stage=root/kind;stage.mkdir()
                 plugin=output/kind/'simscene'
                 self.assertTrue((plugin/'README.md').is_file())
-                for sample in ('examples/first_delivery/README.md',
+                for sample in ('examples/daily_tabletop/build.py', 'examples/daily_tabletop/layout.json',
+                               'examples/daily_tabletop/render_preview.py',
+                               'examples/first_delivery/README.md',
                                'examples/first_delivery/assets.lock.json',
                                'examples/first_delivery/recipe.json',
                                'examples/first_delivery/case.json',

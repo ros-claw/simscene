@@ -131,6 +131,11 @@ def _summary(record, decision, detail, experimental, provider_rank=0):
             'acquisition': {'granularity': availability.get('granularity'),
                             'estimated_download_bytes': availability.get('estimated_download_bytes')},
             'detail_ref': detail}
+    if record.ref.source_id == 'usdcraft-daily':
+        result['category_zh'] = record.provenance['category_zh']
+        result['declared_mechanisms'] = record.provenance['mechanisms']
+    if record.ref.source_id in {'usdcraft-daily', 'physicl-simready'}:
+        result['visual_preparation'] = record.has_capability('reviewed_visual_prop')
     if interaction is not None:
         result['interaction'] = interaction
     return result
@@ -219,7 +224,10 @@ def search_assets(request, *, registry=None, providers=None, index_directory=Non
             ledger = []
             provider_ledgers.append(ledger)
             provider.configure(deadline, ledger)
-            futures[executor.submit(provider.search, provider_request)] = source
+            # Daily indexes the source's Chinese categories verbatim. Global
+            # substring aliases (e.g. 球 -> ball) would split exact category names.
+            query_request = request if source.adapter == 'usdcraft_daily' else provider_request
+            futures[executor.submit(provider.search, query_request)] = source
         for source in sources[request.max_providers:]:
             statuses[source.source_id] = {'status': 'unavailable', 'reason': 'provider_budget'}
         completed, pending = wait(futures, timeout=max(0, deadline - time.monotonic()))
@@ -313,6 +321,16 @@ def resolve_asset(ref, *, index_directory=None, registry_path=_CONFIGURED_REGIST
         source = registry.get(ref.source_id)
     except KeyError:
         source = None
+    if ref.source_id == 'physicl-simready':
+        if source is None:
+            raise ValueError('Physicl must be present in the configured registry before planning')
+        from .providers.physicl import PhysiclProvider
+        return PhysiclProvider(store, source).resolve(ref)
+    if ref.source_id == 'usdcraft-daily':
+        if source is None or source.state not in {'audited', 'enabled'}:
+            raise ValueError('Daily must be present in the configured registry before planning')
+        from .providers.usdcraft_daily import DailyProvider
+        return DailyProvider(store, source).resolve(ref)
     if source is not None and source.adapter == 'usdcraft':
         from .providers.simready_package import USDCraftProvider
         return USDCraftProvider(store, source).resolve(ref)

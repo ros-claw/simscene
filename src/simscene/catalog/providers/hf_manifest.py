@@ -126,11 +126,15 @@ class HFManifestProvider(Provider):
                         'viewer_variant_not_selected':row.get('file_name'),'original_metadata':row,
                         'mass_estimate_note':'metadata estimates are not measured/manufacturer dynamics'},evidence_level='declared',capabilities={})
 
+    def _candidate_ids(self, request):
+        return None
+
     def search(self,request):
         self.check_deadline();start=len(self.ledger)
         if self.snapshot=='index_not_refreshed':self.refresh()
         records, snapshot = self.store.search(self.source_id, request.query, limit=100,
-                                              revision=self.entry.revision, include_snapshot=True)
+                                              revision=self.entry.revision, include_snapshot=True,
+                                              asset_ids=self._candidate_ids(request))
         if not self._valid_snapshot(snapshot):
             raise MetadataError('manifest metadata index changed during search')
         self.check_deadline()

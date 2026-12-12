@@ -58,6 +58,8 @@ The published preview bundle uses the
 | [projectsim-public](https://huggingface.co/datasets/projectsim/simready-assets) | audited | no | USD |
 | [amara-spatial-10k](https://huggingface.co/datasets/ZeroOneCreative/amara-spatial-10k) | audited | no | GLB metadata only |
 | [molmospaces-thor](https://huggingface.co/datasets/allenai/molmospaces) | audited | no | USD (eight THOR objects) |
+| [usdcraft-daily](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K) | audited | no | USD (bilingual metadata, five visual props) |
+| [physicl-simready](https://huggingface.co/datasets/physicl/simready-assets) | audited | no | USD (three visual props) |
 
 <!-- asset-sources:end -->
 

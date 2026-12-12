@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 
+from ..catalog.providers.reviewed_visual import SOURCES as VISUAL_SOURCES
 from .jobs import write
 
 
@@ -112,7 +113,12 @@ def execute(root):
         from .environment import current_runtime
         if load_plan(plan['plan_id'], config=config) != plan:
             raise ValueError('verification_failed: plan snapshot differs from canonical plan')
-        runtime = current_runtime(config=config)
+        visual_only = plan['asset_ref']['source_id'] in VISUAL_SOURCES
+        if visual_only:
+            from .environment import visual_runtime
+            runtime = visual_runtime()
+        else:
+            runtime = current_runtime(config=config)
         if (runtime['target'] != plan['target'] or runtime['installation'] != plan['toolchain_requirements']
                 or runtime['converter'] != plan['converter_selection']
                 or runtime.get('predecoder_configuration') != plan.get('converter_environment')):
@@ -153,8 +159,16 @@ def execute(root):
             from ..physics_binding import validate_asset_binding
             if not reused:
                 output = root/'prepared-staging'
-                result = run_sdk(root, {'operation':'prepare', 'plan':plan, 'acquired':acquired,
-                    'output_directory':str(output), 'output':str(root/'sdk-result.json')}, config)
+                if visual_only:
+                    # The reviewed USD closures have no SDK dependency.
+                    # This process already runs in a detached, frozen worker.
+                    from . import prepare_acquired
+                    result = prepare_acquired(acquired, plan['profile_id'], plan['parameters'],
+                                              plan['target'], output, budgets=plan['budget_breakdown'])
+                    check_cancel(root)
+                else:
+                    result = run_sdk(root, {'operation':'prepare', 'plan':plan, 'acquired':acquired,
+                        'output_directory':str(output), 'output':str(root/'sdk-result.json')}, config)
                 if result['prepared_id'] != key: raise ValueError('verification_failed: prepared content key mismatch')
                 phase('inspecting', 'converter_exited_successfully')
                 validate_asset_binding({'manifest_path':str(output/'manifest.json'), 'manifest_sha256':file_sha(output/'manifest.json')})

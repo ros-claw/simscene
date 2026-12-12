@@ -1,0 +1,160 @@
+coffee_mug_0986239d:
+  title: Coffee mug
+  tags:
+  - 咖啡杯
+  - 马克杯
+  - cup
+  dimensions_m:
+  - 0.147
+  - 0.093
+  - 0.102
+  package_id: simready.hf.physicl.simready-assets.coffee_mug_0986239d.2026.12.11_00
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 928
+    sha256: f7519587f2b5a8a403232a405eed7c7b99a38786a565ae34abf96e23784c6868
+  - path: .metadata/com.nvidia.simready.packaging.bom.json
+    size: 3343
+    sha256: 4994115737aa3e784136bf6915b4f5673fdf63473db9e52ff173ae19b814e742
+  - path: NOTICE.txt
+    size: 419
+    sha256: 7ddc727946f87af7aa6c42031f7ec2c7ec99b2a9ebb147ad01b001a258e05421
+  - path: usd/NOTICE.txt
+    size: 425
+    sha256: 026cd27842192b1edb9337567ed269b566fddba7d5ba4ffd6b63de3ca7a6bd8d
+  - path: usd/coffee_mug_0986239d.usda
+    size: 1959
+    sha256: 64f35fae5b6c4f070dac3bee1af33f2cf03ba5e34e82f58e6d9a1a2d3308809d
+  - path: usd/layers/collision_far.usdc
+    size: 7716
+    sha256: a6679cd6231974e71fb2c9e3c82afb54948558646b2e6195d99caf1cbb3e9a50
+  - path: usd/layers/collision_interact.usdc
+    size: 8041
+    sha256: 25f6d64bd8c3bd329e53c41d37b6bde1745119fe5e7c385786d0d85a6c41ccd9
+  - path: usd/layers/collision_sdf.usdc
+    size: 1456
+    sha256: 58ed87538571e49889c3b5c64b5532da6fc95b3920fee65183966b94c95e3199
+  - path: usd/layers/collision_view.usdc
+    size: 86742
+    sha256: dffa9e7440638c78ae036cd992d7f05eadb3d8d6209d9ac5a0809ac04cf95a59
+  - path: usd/layers/physics.usda
+    size: 3147
+    sha256: 8369f32b07a3b1d4249656eeac7e0acdc3aebbc446041c2efa7e8c6618c51230
+  - path: usd/layers/textures/a_d.png
+    size: 1770173
+    sha256: a3f509d0a4c38ba250bff2aa58d71dc5e4aee0e48442c5270ab1f5f6c4a827d5
+  - path: usd/layers/visual.usdc
+    size: 176999
+    sha256: 9ddb1d6f267d07bd186a80f7757e3c718e9311a5dec393abc4461ffbb6c41560
+  - path: .metadata/com.nvidia.simready.root_usds.json
+    size: 86
+    sha256: 25d846d83ff75f559a60a0eda21bca20a79ee4fe24d9daa70d999fc4d3255844
+cereal_bowl_5fcfcc3e:
+  title: Cereal bowl
+  tags:
+  - 碗
+  - 饭碗
+  - 麦片碗
+  dimensions_m:
+  - 0.159
+  - 0.159
+  - 0.054
+  package_id: simready.hf.physicl.simready-assets.cereal_bowl_5fcfcc3e.2026.12.11_00
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 929
+    sha256: 86dfb7bb6d0b141feea1c9c2d0d0f9b8c0fc7d80dd39171bcfe3906026378ac0
+  - path: .metadata/com.nvidia.simready.packaging.bom.json
+    size: 3249
+    sha256: 3b5975f53b795535fd8b74eb3b446df456c47711f1f09ca2fa72ee1d3acc6921
+  - path: .metadata/com.nvidia.simready.root_usds.json
+    size: 87
+    sha256: 2a26ee5aa60394b3ce472f3669d4cdfef629990154f246c0ef95a039fea78608
+  - path: NOTICE.txt
+    size: 419
+    sha256: 7ddc727946f87af7aa6c42031f7ec2c7ec99b2a9ebb147ad01b001a258e05421
+  - path: usd/NOTICE.txt
+    size: 425
+    sha256: 026cd27842192b1edb9337567ed269b566fddba7d5ba4ffd6b63de3ca7a6bd8d
+  - path: usd/cereal_bowl_5fcfcc3e.usda
+    size: 1621
+    sha256: d956c162f7e3204a099b60cb1190510a9a30825eab21bf64016a8ab5a844f65f
+  - path: usd/layers/collision_far.usdc
+    size: 7708
+    sha256: 0eed5ace26357f4b55d6d21227814250d1306ac3494b75acc512e6856ca68264
+  - path: usd/layers/collision_interact.usdc
+    size: 8040
+    sha256: bd1c1edac9dc7e6cafd789b7a304224562ab4b482949b021e148a7cbe3e1c397
+  - path: usd/layers/collision_sdf.usdc
+    size: 1456
+    sha256: 0b7399a89a0f2725b988eed3a984a12d393d63b466c3165d4e661aa70c78703a
+  - path: usd/layers/collision_view.usdc
+    size: 70781
+    sha256: ecd31b2dbee0d8ac799f9f4602e21756e393d894f93452d708095ea4a58ac953
+  - path: usd/layers/physics.usda
+    size: 3116
+    sha256: e72077633b2cc5a0dd370833c48ce0e290e9fd8caa83f711397e5823ef0c2c88
+  - path: usd/layers/textures/a_d.png
+    size: 17174
+    sha256: c13efebb398e65e4c4b733b5a20777abc90b2879119c5c2c9c27dee4952fdfc7
+  - path: usd/layers/visual.usdc
+    size: 165846
+    sha256: 4498edbda6e745795a0eb7d7cfaa6d53276da59a4a3f90d31204f3f35387a581
+breakfast_pastry_62f04f0b:
+  title: Breakfast pastry
+  tags:
+  - 早餐
+  - 点心
+  - 糕点
+  - pastry
+  dimensions_m:
+  - 0.1503029
+  - 0.1237485
+  - 0.0379902
+  package_id: simready.hf.physicl.simready-assets.breakfast_pastry_62f04f0b.2026.12.11_00
+  files:
+  - path: com.nvidia.simready.packaging.json
+    size: 934
+    sha256: ed871f7efe82c7dd46e4e0193a19a76b255fbc43be38634cca6a72e1aa54f7b8
+  - path: .metadata/com.nvidia.simready.packaging.bom.json
+    size: 4131
+    sha256: 322374e47457ecdae41dd5c1cdc7fe57eae228611905ab94ec98db601acbacdf
+  - path: NOTICE.txt
+    size: 419
+    sha256: 7ddc727946f87af7aa6c42031f7ec2c7ec99b2a9ebb147ad01b001a258e05421
+  - path: usd/NOTICE.txt
+    size: 425
+    sha256: 026cd27842192b1edb9337567ed269b566fddba7d5ba4ffd6b63de3ca7a6bd8d
+  - path: usd/breakfast_pastry_62f04f0b.usda
+    size: 1638
+    sha256: e510eec3619736946fddaae7326163f1219d9125a739289d423763edfce6c05d
+  - path: usd/layers/collision_far.usdc
+    size: 7698
+    sha256: b4a7cba86016d2b8414cb0f70d2e93ac3330448c660de6ffe4d00a5e8c439d20
+  - path: usd/layers/collision_interact.usdc
+    size: 1825
+    sha256: 0bf1eb75a1e253c49a5588baa1c67af5a26181569b4514410b0482b149bdcd99
+  - path: usd/layers/collision_sdf.usdc
+    size: 1446
+    sha256: e4d014dce55e9051e3da0817b954a22bec5b01fcfc403db0f0926f3a02fa7dda
+  - path: usd/layers/collision_view.usdc
+    size: 42413
+    sha256: 7e68426e116dccca50caa9dc1147765be8b8aa9e5f0f94565bb9be3d5af3e556
+  - path: usd/layers/physics.usda
+    size: 3099
+    sha256: 566b4283c2b075fb5c5677924db3c95de8c9a26c8d65c1d7bebd7856922dad09
+  - path: usd/layers/textures/a_d.png
+    size: 3098202
+    sha256: 66166650dc1cd3b66c6c6879bb6e55489bb75ad2817be3a7c487cf20b177f82b
+  - path: usd/layers/textures/a_n.png
+    size: 3933469
+    sha256: 9c0d88440958d0f5214b5cfd9e8e4079cd97c7115f77f3cb68f3f4482686f534
+  - path: usd/layers/textures/a_r.png
+    size: 1530333
+    sha256: d685be5f8d6d4c91ec4cb23f910dd642563e47fdc3bbe4354d03227a2007f8dc
+  - path: usd/layers/visual.usdc
+    size: 170906
+    sha256: e01e1ab101fb20e1b399598c4ae10d2dc43cb4d91432f3d50c56c73469719158
+  - path: .metadata/com.nvidia.simready.root_usds.json
+    size: 92
+    sha256: 8fba3b69e81fae25181da2ec43bca0d2e66feb52ba32a8736870e778be207764

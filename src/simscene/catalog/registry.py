@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 from .models import SourceRecord
 
-KNOWN_ADAPTERS = frozenset({'nvidia', 'abo', 'hf_manifest', 'usdcraft', 'artvip', 'neoworld', 'amara', 'molmo', 'simready_package', 'http_assets', 'simready_central'})
+KNOWN_ADAPTERS = frozenset({'nvidia', 'abo', 'hf_manifest', 'usdcraft', 'usdcraft_daily', 'physicl', 'artvip', 'neoworld', 'amara', 'molmo', 'simready_package', 'http_assets', 'simready_central'})
 MAX_REGISTRY_BYTES = 1024 * 1024
 
 
@@ -19,6 +19,12 @@ def validate_source(record: dict) -> SourceRecord:
         raise ValueError('USDCraft adapter requires its audited native source repository')
     if source.adapter == 'artvip' and source.repository != 'X-Humanoid/ArtVIP':
         raise ValueError('ArtVIP adapter requires its audited native source repository')
+    if source.adapter == 'usdcraft_daily' or source.source_id == 'usdcraft-daily':
+        from .providers.usdcraft_daily import validate_source as validate_daily
+        validate_daily(source)
+    if source.adapter == 'physicl' or source.source_id == 'physicl-simready':
+        from .providers.physicl import validate_source as validate_physicl
+        validate_physicl(source)
     if source.adapter == 'amara':
         from .providers.amara import validate_amara_source
         validate_amara_source(source)

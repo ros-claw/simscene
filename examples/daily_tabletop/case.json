@@ -1,0 +1,25 @@
+{
+  "board": {"kind": "box", "size": [0.36, 0.30, 0.024], "position": [0, 0, 0.728], "color": [0.40, 0.24, 0.12]},
+  "top_m": 0.74,
+  "right_strip_start_m": 0.12,
+  "minimum_gap_m": 0.018,
+  "texture_sha256": {
+    "pear": ["73010767c8993906117c87ef7cbcb2b4dcce7e64813e1b5e4a7049ab505e105a"],
+    "pastry": [
+      "66166650dc1cd3b66c6c6879bb6e55489bb75ad2817be3a7c487cf20b177f82b",
+      "9c0d88440958d0f5214b5cfd9e8e4079cd97c7115f77f3cb68f3f4482686f534",
+      "d685be5f8d6d4c91ec4cb23f910dd642563e47fdc3bbe4354d03227a2007f8dc"
+    ],
+    "bowl": ["c13efebb398e65e4c4b733b5a20777abc90b2879119c5c2c9c27dee4952fdfc7"],
+    "mug": ["a3f509d0a4c38ba250bff2aa58d71dc5e4aee0e48442c5270ab1f5f6c4a827d5"]
+  },
+  "rows": [["peach", "pear"], ["muffin", "tomato"]],
+  "maximum_gaps_m": [0.045, 0.04],
+  "breakfast": {
+    "board": {"kind": "box", "size": [0.50, 0.38, 0.024], "position": [0, 0, 0.728], "color": [0.40, 0.24, 0.12]},
+    "right_strip_start_m": 0.19,
+    "rows": [["pastry", "pear"], ["bowl", "mug"]],
+    "maximum_gaps_m": [0.08, 0.08]
+  },
+  "scope": "Static render bounds and dependencies. No collision, stability or simulation verdict."
+}

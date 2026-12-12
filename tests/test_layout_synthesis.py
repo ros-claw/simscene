@@ -324,3 +324,99 @@ def test_real_backend_is_repeatable_across_processes_and_rejects_impossible_layo
     with pytest.raises(SceneError, match='no valid proxy placement'):
         plan_layout(original, ['cup'], 'bench', seed=100)
     assert original == before
+
+
+def test_relative_layout_measures_local_edges_on_rotated_support_and_replays():
+    original = scene()
+    rules = [
+        {'type': 'left_of', 'a': 'cup', 'b': 'box'},
+        {'type': 'align_y', 'a': 'cup', 'b': 'box'},
+        {'type': 'near', 'a': 'cup', 'b': 'box', 'max_gap_m': .04},
+    ]
+    with patch('simscene.layout_synthesis._run_backend', side_effect=AssertionError):
+        plan = plan_layout(original, ['cup', 'box'], 'bench', clearance_m=.03, relations=rules)
+        assert plan == plan_layout(original, ['cup', 'box'], 'bench', clearance_m=.03, relations=rules)
+    assert original == scene() and not plan['physics_tested']
+    assert plan['backend']['name'] == 'simscene_relations'
+    assert len(plan['relation_checks']) == 3 and all(c['satisfied'] for c in plan['relation_checks'])
+    from simscene.placement import place_on
+    for op in plan['operations']:
+        place_on(original, op)
+    a, b = (bounds(original['objects'][name]) for name in ['cup', 'box'])
+    assert .03-1e-7 <= b['min'][1]-a['max'][1] <= .04+1e-7
+    assert a['min'][0] == pytest.approx(b['min'][0])
+    changed = copy.deepcopy(rules)
+    changed[-1]['max_gap_m'] = .05
+    other = plan_layout(scene(), ['cup', 'box'], 'bench', clearance_m=.03, relations=changed)
+    assert other['plan_sha256'] != plan['plan_sha256']
+
+
+def test_internal_layout_replans_around_keepouts_and_detects_conflict():
+    original = scene()
+    original['objects']['bench'].pop('orientation_wxyz')
+    keepout = [{'min': [.6, 1.5, 0], 'max': [1.4, 2.5, 2]}]
+    rules = [{'type': 'in_front_of', 'a': 'cup', 'b': 'box'},
+             {'type': 'align_x', 'a': 'cup', 'b': 'box'}]
+    plan = plan_layout(original, ['cup', 'box'], 'bench', keepout_bounds=keepout, relations=rules)
+    a, b = [p['position_m'] for p in plan['placements']]
+    assert abs(a[0]-1) >= .51-1e-7 and a[0] == pytest.approx(b[0])
+    assert a[1]+.21 <= b[1]+1e-7
+    with pytest.raises(SceneError, match='infeasible'):
+        plan_layout(original, ['cup', 'box'], 'bench', relations=rules + [
+            {'type': 'behind', 'a': 'cup', 'b': 'box'}])
+    with pytest.raises(SceneError, match='infeasible'):
+        plan_layout(original, ['cup', 'box'], 'bench', relations=[
+            {'type': 'near', 'a': 'cup', 'b': 'box', 'max_gap_m': .005}])
+    with pytest.raises(SceneError, match='infeasible'):
+        plan_layout(original, ['box'], 'bench', relations=[],
+                    keepout_bounds=[{'min': [0, 0, 0], 'max': [3, 3, 3]}])
+
+
+@pytest.mark.parametrize('rules', [
+    {}, [None], [{'type': 'near', 'a': 'cup', 'b': 'box', 'max_gap_m': True}],
+    [{'type': 'near', 'a': 'cup', 'b': 'box', 'max_gap_m': float('nan')}],
+    [{'type': 'left_of', 'a': 'cup', 'b': 'cup'}], [{'type': 'on', 'a': 'cup', 'b': 'box'}],
+    [{'type': 'align_x', 'a': 'cup', 'b': 'box', 'extra': 'x'}],
+    [{'type': 'align_y', 'a': 'cup', 'b': 'bench'}], [{'type': 'align_y', 'a': 'cup', 'b': 'box'}]*33,
+])
+def test_invalid_relations_fail_closed(rules):
+    with pytest.raises(SceneError, match='relation'):
+        plan_layout(scene(), ['cup', 'box'], 'bench', relations=rules)
+
+
+def test_relative_layout_checks_plan_independently_after_place_on():
+    from simscene.placement import place_on
+    def misplace(probe, op):
+        place_on(probe, dict(op, offset_xy=[.45 if op['id'] == 'cup' else -.45, 0]))
+    with patch('simscene.layout_synthesis.place_on', side_effect=misplace):
+        with pytest.raises(SceneError, match='relation'):
+            plan_layout(scene(), ['cup', 'box'], 'bench', relations=[
+                {'type': 'left_of', 'a': 'cup', 'b': 'box'}])
+
+
+def test_relations_cannot_expand_a_prepared_tabletop_or_drop_exclusions(tmp_path):
+    package = tmp_path / 'table'
+    support = prepared_package(package, support=True)
+    top = {'min_xy': [.2, -.1], 'max_xy': [.4, .1], 'z_m': .2,
+           'exclude': [{'min_xy': [.2, -.1], 'max_xy': [.215, .1]}]}
+    path = package / 'manifest.json'
+    manifest = json.loads(path.read_text())
+    path.write_text(json.dumps(dict(manifest, support_surfaces={'top': top})))
+    support['asset_binding']['manifest_sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+    original = scene()
+    original['objects']['bench'] = support
+    original['objects']['cup']['size'] = [.05]*3
+    for change in ({'max_xy': [.5, .1]}, {'z_m': .3}, {'exclude': []}):
+        support['support_surfaces'] = {'top': dict(top, **change)}
+        with pytest.raises(SceneError, match='prepared support'):
+            plan_layout(original, ['cup'], 'bench', support_surface='top', relations=[])
+    support['support_surfaces'] = {'top': dict(top, max_xy=[.36, .08])}
+    plan = plan_layout(original, ['cup'], 'bench', support_surface='top', relations=[])
+    assert plan['placements'][0]['position_m'][2] == pytest.approx(4.225)
+
+
+def test_layout_search_limit_never_claims_infeasibility(monkeypatch):
+    from simscene import layout_relations
+    monkeypatch.setattr(layout_relations, 'MAX_NODES', 1)
+    with pytest.raises(SceneError, match='feasibility unknown'):
+        plan_layout(scene(), ['cup', 'box'], 'bench', relations=[])

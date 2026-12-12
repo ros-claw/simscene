@@ -32,7 +32,17 @@ worktop contact and settling. Apply the recorded orientation and offset from
 the usable rectangle center. Express that placement in the support-local
 coordinates for `place_on`, measure it, and verify a new physical run.
 
-For repeatable sampled placement of 1–8 existing props, call
+For a brief that specifies relative positions, pass `relations` to
+`scene_plan_layout`. Use at most 32 rules such as
+`{"type":"left_of","a":"pear","b":"mug"}`. The support's local axes define
+`left_of` / `right_of` (−X / +X) and `in_front_of` / `behind` (−Y / +Y).
+Use `align_x` for a column and `align_y` for a row. For `near`, also give
+`max_gap_m` as the maximum edge gap along either axis. Inspect
+`relation_checks` before applying. A search limit means feasibility is unknown.
+Explicit `[]` uses the built-in solver for simple packing. Imported supports
+must retain a named measured region and exclusions from their prepared manifest.
+
+For sampled placement of 1–8 existing props, omit `relations` and call
 `scene_plan_layout(scene_id, ids, support, support_surface, seed, clearance_m,
 gap_m, avoid_ids, keepout_bounds)`. Omit `support_surface` for a primitive box
 top. It requires an isolated `scene_synthesizer==1.15.0` environment available

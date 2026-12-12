@@ -1,0 +1,23 @@
+{
+  "source_id": "usdcraft-daily",
+  "revision": "132c66e15cc7dec16ee327d0db312d591319ec33",
+  "profile_id": "visual_prop_v1",
+  "parameters": {"source_physics_policy": "replace_visual_only", "proxy_tolerance_m": 0.001},
+  "download_budget_bytes": 9000000,
+  "breakfast": {
+    "source_id": "physicl-simready",
+    "revision": "7f093aba7523e6f727e4c4a9048ff14a9c9657bd",
+    "download_budget_bytes": 13000000,
+    "roles": {
+      "pastry": {"query": "点心", "asset_id": "breakfast_pastry_62f04f0b"},
+      "bowl": {"query": "饭碗", "asset_id": "cereal_bowl_5fcfcc3e"},
+      "mug": {"query": "咖啡杯", "asset_id": "coffee_mug_0986239d"}
+    }
+  },
+  "roles": {
+    "peach": {"query": "桃子", "asset_id": "ds2_V0499_01"},
+    "pear": {"query": "梨", "asset_id": "ds2_V0513_04"},
+    "muffin": {"query": "玛芬", "asset_id": "ds2_V0472_04"},
+    "tomato": {"query": "番茄", "asset_id": "ds2_V0500_03"}
+  }
+}

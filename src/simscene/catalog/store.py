@@ -115,29 +115,36 @@ class CatalogStore:
                 db.executemany('INSERT INTO record_fts VALUES (?,?,?)', [(r[0], r[1], r[5]) for r in prepared])
             db.execute('INSERT OR REPLACE INTO indexes VALUES (?,?)', (source_id, snapshot))
 
-    def search(self, source_id, query, *, limit=100, revision=None, include_snapshot=False):
+    def search(self, source_id, query, *, limit=100, revision=None, include_snapshot=False, asset_ids=None):
         """Read candidates and, when requested, their marker in one SQLite snapshot."""
         tokens = re.findall(r'[^\W_]+', query, re.UNICODE)[:16]
         if not tokens and not include_snapshot:
             return ()
         marker = None
+        filters, args = '', []
+        if revision is not None:
+            filters += ' AND r.revision=?'
+            args.append(revision)
+        if asset_ids is not None:
+            filters += ' AND r.asset_id IN (' + ','.join('?' for _ in asset_ids) + ')'
+            args.extend(asset_ids)
         with self.connect() as db:
             if include_snapshot:
                 db.execute('BEGIN')
                 row = db.execute('SELECT snapshot FROM indexes WHERE source=?', (source_id,)).fetchone()
                 marker = row[0] if row else None
-            if not tokens:
+            if not tokens or (asset_ids is not None and not asset_ids):
                 rows = ()
             elif self.fts:
                 match = ' OR '.join('"' + t.replace('"', '""') + '"' for t in tokens)
                 rows = db.execute('SELECT r.payload FROM record_fts f JOIN records r ON r.key=f.key WHERE record_fts MATCH ? AND r.source=?' +
-                                  (' AND r.revision=?' if revision is not None else '') + ' ORDER BY rank, r.asset_id LIMIT ?',
-                                  (match, source_id, *([revision] if revision is not None else []), limit)).fetchall()
+                                  filters + ' ORDER BY rank, r.asset_id LIMIT ?',
+                                  (match, source_id, *args, limit)).fetchall()
             else:
                 clauses = ' OR '.join('LOWER(text) LIKE ? ESCAPE \'\\\'' for _ in tokens)
                 terms = ['%' + t.lower().replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%' for t in tokens]
-                rows = db.execute(f'SELECT payload FROM records WHERE source=? AND ({clauses})' +
-                                  (' AND revision=?' if revision is not None else '') + ' ORDER BY asset_id LIMIT ?',
-                                  (source_id, *terms, *([revision] if revision is not None else []), limit)).fetchall()
+                rows = db.execute(f'SELECT payload FROM records r WHERE source=? AND ({clauses})' +
+                                  filters + ' ORDER BY asset_id LIMIT ?',
+                                  (source_id, *terms, *args, limit)).fetchall()
         records = tuple(AssetRecord.from_dict(json.loads(row[0])) for row in rows)
         return (records, marker) if include_snapshot else records
