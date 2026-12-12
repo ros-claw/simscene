@@ -2,6 +2,11 @@
 
 ## 0.2.0.dev3 — development preview
 
+- Optional USDCraft Daily and Physicl catalogs with eight selected visual packages,
+  OpenUSD preparation on a CPU, and two verified tabletop exports.
+- Built-in support-local spatial relations, measured post-edit checks and explicit
+  search limits for the layout planner. Omitting relations keeps the existing sampler.
+- Host diagnostics for full shared memory and NVIDIA driver/library mismatch.
 - Pinned NeoWorld USDZ with explicit native mechanism preparation, sourced interaction
   candidates, and an editable drawer and payload example with an independent control.
 - Audited ArtVIP, MolmoSpaces THOR and Amara entries preserve their selected preparation,

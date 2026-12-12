@@ -214,6 +214,38 @@ different terms: an asset's license can remain unknown even when search works.
 A blocked plan explains unresolved licensing, access, codec, or budget facts.
 Do not treat the registry as a redistribution grant.
 
+## USDCraft Daily and Physicl on a CPU
+
+Both sources are optional on the dev.3 source checkout. The Daily adapter
+indexes 8,000 rows at the [pinned manifest](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K/blob/132c66e15cc7dec16ee327d0db312d591319ec33/manifest.csv).
+The [Physicl selection](../src/simscene/catalog/data/physicl.yaml) contains
+three local metadata entries. Searches of that projection use no network.
+
+```sh
+simscene catalog refresh usdcraft-daily
+simscene catalog search '桃子' --source usdcraft-daily
+simscene catalog search '麦片碗' --source physicl-simready
+echo '{"required_capabilities":["reviewed_visual_prop"]}' > visual.json
+simscene catalog search RIGID --source usdcraft-daily --filters visual.json
+```
+
+The last query finds the five reviewed Daily packages. A search for a
+broader class can include metadata-only entries with `visual_preparation=false`.
+Daily supports `declared_single_rigid`, `declared_surface_deformable`,
+`declared_volume_deformable` and `declared_rod` as source declarations.
+A single rigid selection has one part, one declared rigid body and zero joints.
+All simulation verdicts remain separate.
+
+For the eight selected objects only, install `usd-core==26.5` in the server
+environment. Supply `visual_prop_v1` with
+`{"source_physics_policy":"replace_visual_only","proxy_tolerance_m":0.001}`.
+Use the original scale. The host checks the pinned package descriptor,
+individual file hashes, byte budget and license metadata. Preparation keeps
+the source closure, removes physics from the visual copy and localizes textures.
+Keep both Physicl notices and indicate changes when sharing. See
+[credits](../OPEN_SOURCE_NOTICES.md) and [two worked layouts](../examples/daily_tabletop/README.md).
+The rest of the preparation profiles keep their existing runtime requirements.
+
 ## Configure the preparation runtime explicitly
 
 The verified GLB pipeline uses Isaac Sim's asset converter and an isolated
