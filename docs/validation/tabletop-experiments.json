@@ -366,6 +366,39 @@
           "min_xy_margin_m": 0.13900427343281374,
           "max_linear_m_s": 0.0,
           "max_angular_rad_s": 0.0
+        },
+        "cold_rebuild": {
+          "lock": "examples/first_delivery/crunch.lock.json",
+          "lock_sha256": "f3d6bdcd88ab18535a9de6ba3a1cc77f1713ec44de5f96eaea4bd066e1168fed",
+          "actual_download_bytes": 517236,
+          "manifest_sha256": "ea9ed8cedf8237390c0c2d72c530eb4ee5aa00d1f7faf00593ad6175750e2dea",
+          "passed": true,
+          "evidence": {
+            "positive": {
+              "job_id": "20e5b903f79b451b92bc54b56dbdeff8",
+              "run_id": "13c91cd9dc964f9880ae2d27af0b5a5c",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "1f25d13fbd1cabad69b86f58dcfed63f993a26b24c068e5e77fbdc4153579c2c",
+              "lock_sha256": "b51eb0d21521265011c25429b8246d78cd54fe03aa0f3e5b519edf241fc2bf6c"
+            },
+            "control": {
+              "job_id": "dbf8a58b096e4035ab161de782d29854",
+              "run_id": "33172e1d8ca941fea51708ee3d78701e",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "6c42fb2ec7e8e44a28f03513cd607e36e6aee1a28b8272db8af5e048f5308de2",
+              "lock_sha256": "3969e7c0c6daae665a4d28a2f79a456e29742b40f54b63a98fe7c525da1a7759"
+            }
+          },
+          "identical_fields": [
+            "schema",
+            "worktop_xy_m",
+            "edge_clearance_m",
+            "source_ref",
+            "source_sha256",
+            "positive",
+            "control",
+            "passed"
+          ]
         }
       },
       {
@@ -433,6 +466,39 @@
           "min_xy_margin_m": 0.13930945329305372,
           "max_linear_m_s": 0.0,
           "max_angular_rad_s": 0.0
+        },
+        "cold_rebuild": {
+          "lock": "examples/first_delivery/assets.lock.json",
+          "lock_sha256": "0e00806db9f5b48e5766f3d05b404fe5eb9537337ff73f4dfdeea95896b233fd",
+          "actual_download_bytes": 274856,
+          "manifest_sha256": "fb02867735835f7737a6eb4b66a7e968bfead078918b90ea9695f73364d21eb4",
+          "passed": true,
+          "evidence": {
+            "positive": {
+              "job_id": "bd35293b9b30447dbd79bd1743c03506",
+              "run_id": "7213bf4e783942f79aeb748489e16d48",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "2ff96783eb922f6b8fe81e85ade85e969b6688cc31f03484cf01c7b2b792fd57",
+              "lock_sha256": "12c980a3f9da3f0e31337d4ed773cf6ae2d072be09961c888df729e7d20f2d64"
+            },
+            "control": {
+              "job_id": "d6b5830a13de4f31b3752d19bdeff799",
+              "run_id": "2b1f433562414169970bf6a6a1994bc7",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "fb21c5dd5797a4e2c7d0762db5dc7f92e2797741b38f259dc9eaaaa907d9b8a8",
+              "lock_sha256": "60121c3ba77baa8101489d7babd244f08cbd5fca90059acad2b7899562ef0754"
+            }
+          },
+          "identical_fields": [
+            "schema",
+            "worktop_xy_m",
+            "edge_clearance_m",
+            "source_ref",
+            "source_sha256",
+            "positive",
+            "control",
+            "passed"
+          ]
         }
       },
       {
@@ -500,6 +566,39 @@
           "min_xy_margin_m": 0.12498663697892215,
           "max_linear_m_s": 0.0,
           "max_angular_rad_s": 0.0
+        },
+        "cold_rebuild": {
+          "lock": "examples/first_delivery/notebook.lock.json",
+          "lock_sha256": "cace98c0f4f429b7cf0c19fdb10a5eb9c17d48953c5585b832a25f11b81560c1",
+          "actual_download_bytes": 539247,
+          "manifest_sha256": "92588584668ec2919348c660cbee5d07c7ddf54da50fffe1beb3ab7879d00e43",
+          "passed": true,
+          "evidence": {
+            "positive": {
+              "job_id": "df1a9fb6ca5f48a6b4d61fbf1b6a2e59",
+              "run_id": "f505d57f3cc94b89a7bfdce62686600d",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "a87cd3ad2074a5f4e68aa5583a0cb9476f2864f912b829906ee5e99aae3e506d",
+              "lock_sha256": "e23175246b0d6392e2b8a90ffc0cdfbcb3cc8776be52438b1d89103dd8d06032"
+            },
+            "control": {
+              "job_id": "d344209fd2ce4004b4f686e945cccffc",
+              "run_id": "ed8dafb5314e4465bd2154f131c1f08b",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "d073b92d8a7f0e5a4698de97610977161b913892e3a37777d1446a7bab993aa4",
+              "lock_sha256": "a121b7a8b7a2a09c20abb6eb3d2c8c2aa6228cc2d6328875b0661d90ce2bf136"
+            }
+          },
+          "identical_fields": [
+            "schema",
+            "worktop_xy_m",
+            "edge_clearance_m",
+            "source_ref",
+            "source_sha256",
+            "positive",
+            "control",
+            "passed"
+          ]
         }
       }
     ],

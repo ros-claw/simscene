@@ -91,6 +91,15 @@ uses four objects, nine relative placement rules and a 6 cm clear strip.
 Switch from fruit to breakfast with `--breakfast`. The script verifies the
 exported bounds and textures. Both variants are static.
 
+**Start with a sentence.** Try `simscene catalog tabletop 'muffin left of fruit, mug behind fruit'`.
+The offline planner chooses among eight reviewed visual props by role, dimensions
+and transfer budget. It returns pinned references, preview resources and a
+proposed layout. See [two verified briefs and their renders](docs/validation/tabletop-experiments.md).
+
+For physics, [reserve a loaded drawer's motion](docs/scene-layout.md#motion-envelopes-for-three-pinned-examples)
+or [compare three rigid objects on a smaller worktop](docs/validation/worktop-transfer.md#repeat-a-matched-pair-on-a-different-rectangle).
+Each experiment uses separate driven or supported runs and matched controls.
+
 [![Cross-source breakfast with a pretzel, pear, cereal bowl and mug](docs/media/daily-breakfast.jpg)](examples/daily_tabletop/README.md)
 
 CPU preview of the exported USD. Asset by Physicl (physicl.ai), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -132,7 +141,7 @@ python3 -m venv .venv
 git clone --filter=blob:none --no-checkout https://github.com/ros-claw/simscene.git simscene-src
 git -C simscene-src sparse-checkout init --cone
 git -C simscene-src sparse-checkout set src examples/daily_tabletop
-git -C simscene-src checkout --detach 1b0fc881dc6d607183c84ae7996f49cc272098b2
+git -C simscene-src checkout --detach 2d44f41fa7e560253379e5b94e85ba8840d8deb4
 python -m pip install './simscene-src'
 
 simscene catalog validate
@@ -162,6 +171,18 @@ Open `breakfast-result/tabletop-preview.usda` and read `checks.json` in the same
 folder. Keep the full `tabletop.usda` layer and its local assets beside the preview.
 The [optional preview](examples/daily_tabletop/README.md#optional-preview)
 uses a separate Blender environment. For other roles see the [catalog guide](docs/asset-catalog.md).
+
+For a narrower board, let the planner choose a fruit that fits. The first
+command runs locally. The build retrieves the selected models.
+
+```bash
+brief='muffin left of fruit, coffee mug behind muffin, mug behind fruit'
+simscene catalog tabletop "$brief" --width-m .19 --depth-m .26
+python simscene-src/examples/daily_tabletop/build.py ./small-result --brief "$brief" --xy .19 .26
+```
+
+Read `small-result/selection.json` for the reason the pear was excluded.
+See [supported terms](examples/daily_tabletop/README.md#choose-props-from-a-short-brief).
 
 ### 2. Configure the simulation host
 

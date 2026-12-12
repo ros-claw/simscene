@@ -3,7 +3,7 @@
 ## Install the pinned source
 
 Use Git and Python 3.10 or later with venv and pip. The commands below install
-the catalog expansion from [one source commit](https://github.com/ros-claw/simscene/commit/1b0fc881dc6d607183c84ae7996f49cc272098b2)
+the catalog expansion from [one source commit](https://github.com/ros-claw/simscene/commit/2d44f41fa7e560253379e5b94e85ba8840d8deb4)
 into a fresh virtual environment and keep its catalog, config, and caches in a
 new directory. The `amara` extra supplies the Parquet reader.
 
@@ -15,7 +15,7 @@ python3 -m venv .venv
 git clone --filter=blob:none --no-checkout https://github.com/ros-claw/simscene.git simscene-src
 git -C simscene-src sparse-checkout init --cone
 git -C simscene-src sparse-checkout set src examples/daily_tabletop
-git -C simscene-src checkout --detach 1b0fc881dc6d607183c84ae7996f49cc272098b2
+git -C simscene-src checkout --detach 2d44f41fa7e560253379e5b94e85ba8840d8deb4
 python -m pip install './simscene-src[amara]'
 
 export XDG_CONFIG_HOME="$WORK/config"
@@ -40,6 +40,10 @@ simscene catalog search RIGID --source usdcraft-daily --filters visual.json
 Physicl searches three packaged records locally. Daily reads an 8,000-row CSV
 and the last command selects the five reviewed visual objects. For a selected
 CPU build see the [tabletop example](../examples/daily_tabletop/README.md).
+The wheel includes eight small rendered JPEGs. The local MCP resource
+`simscene://catalog/tabletop/{role}` returns one on request. The portable
+build also carries the matched worktop runner, three input locks and the
+[loaded drawer clearance trial](../examples/neoworld_drawer/README.md#add-a-nearby-obstacle).
 The example scripts ship in the checkout and plugin layouts. A wheel installs
 the server and source metadata.
 
