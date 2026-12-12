@@ -97,8 +97,9 @@ EXAMPLE_DATA={
     'daily_tabletop':('README.md','assets.lock.json','layout.json','case.json','build.py','render_preview.py'),
     'neoworld_showroom':('README.md','assets.lock.json','case.json','recipe.json','recipe-overview.json',
                         'check.py','catalog-selection.json','evidence.json'),
-    'neoworld_drawer':('README.md','assets.lock.json','case.json','recipe.json','recipe-control.json','check.py','export.py'),
-    'first_delivery':('README.md', 'assets.lock.json', 'case.json', 'recipe.json'),
+    'neoworld_drawer':('README.md','assets.lock.json','case.json','recipe.json','recipe-control.json','check.py','export.py','plan_obstacle.py'),
+    'first_delivery':('README.md', 'assets.lock.json', 'case.json', 'recipe.json',
+                      'notebook.lock.json', 'crunch.lock.json'),
     'automatic_cabinet_layout':('assets.lock.json','case.json','recipe.json','supplemental-checks.json','check.py'),
     'artvip_door':('assets.lock.json','case.json','recipe.json','supplement.json','check.py'),
     'usdcraft_two_drawer':('assets.lock.json','case.json','recipe.json','recipe-control.json'),
@@ -106,7 +107,7 @@ EXAMPLE_DATA={
     'usdcraft_sdk_guide':('assets.lock.json','case.json','recipe-short.json','recipe-long.json','check_pair.py'),
 }
 EXAMPLE_HELPERS=('acquire_recipe_assets.py','apply_scene_recipe.py','freeze_recipe_case.py',
-                 'check_motion_clearance.py','assemble_integration_receipt.py','run_cabinet_mcp.py','run_first_delivery.py')
+                 'run_worktop_transfer.py','check_motion_clearance.py','assemble_integration_receipt.py','run_cabinet_mcp.py','run_first_delivery.py')
 def write(path, value):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(value,indent=2)+'\n')

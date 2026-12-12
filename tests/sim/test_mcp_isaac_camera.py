@@ -31,7 +31,7 @@ class IsaacMCPTest(unittest.TestCase):
                     for _ in range(150):
                         state = await call('job_status', {'job_id':info['job_id']})
                         body = state.structuredContent or json.loads(state.content[0].text)
-                        if body['state'] != 'running': break
+                        if body['state'] not in ('queued', 'running'): break
                         await asyncio.sleep(2)
                     self.assertEqual(body['state'], 'completed', str(body))
                     image = await call('scene_observe', {'job_id':info['job_id'],'camera':'camera'})

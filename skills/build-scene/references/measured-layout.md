@@ -42,6 +42,15 @@ Use `align_x` for a column and `align_y` for a row. For `near`, also give
 Explicit `[]` uses the built-in solver for simple packing. Imported supports
 must retain a named measured region and exclusions from their prepared manifest.
 
+With a measured mechanism, include `motion_owners` in `scene_plan_layout`.
+Each entry gives `owner_id` and `profile_id`. Use `usdcraft_lift_cabinet_v1`,
+`usdcraft_two_drawer_v1` or `neoworld_drawer_v1` only with its matching
+prepared asset. The last profile supports `payload_id` for an independent
+box already in the drawer. Keep these roles separate from support, moving
+props and `avoid_ids`. Check `motion_reservations`, apply at the same revision
+and verify the actual run. For other geometry provide conservative explicit
+keepouts. Closed-pose fit alone cannot confirm a payload stays inside.
+
 For sampled placement of 1–8 existing props, omit `relations` and call
 `scene_plan_layout(scene_id, ids, support, support_surface, seed, clearance_m,
 gap_m, avoid_ids, keepout_bounds)`. Omit `support_surface` for a primitive box

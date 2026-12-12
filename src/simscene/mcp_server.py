@@ -28,6 +28,20 @@ def threaded_tool(*decorator_args, **decorator_kwargs):
 _read_local = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 _read_network = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 
+@threaded_tool(annotations=_read_local)
+def catalog_plan_tabletop(brief: str, width_m: StrictFloat = .50, depth_m: StrictFloat = .38,
+                          clearance_m: StrictFloat = .018, budget_bytes: StrictInt = 16_000_000,
+                          source_ids: list[str] | None = None) -> dict:
+    """Offline visual selection for the optional usdcraft-daily and physicl-simready sources.
+    List pear, peach, muffin, tomato, yoga block, mug, bowl, pastry, fruit or snack.
+    Comma-separated rules support left of, right of, in front of, behind and leave right clear
+    (6 cm). Example: 面包在梨左边，杯子在梨后方，右边留空. References require normal catalog
+    search and asset_plan. Remeasure prepared props via scene_plan_layout with returned layout.
+    """
+    from .catalog.tabletop import plan_tabletop
+    return plan_tabletop(brief, width_m, depth_m, clearance_m, budget_bytes, source_ids)
+
+
 @threaded_tool(annotations=_read_network)
 def catalog_search(query: str, filters: dict | None = None, limit: int = 8, cursor: str | None = None) -> dict:
     """Search reviewed sources with bounded metadata only. Read known source IDs from simscene://catalog/sources or simscene catalog sources; copy those IDs into filters.source_ids for explicit selection. Detailed records are linked. A recovery hint identifies a source that needs explicit refresh."""
@@ -74,6 +88,16 @@ def asset_prepare(plan_id: str, request_id: str | None = None) -> dict:
     """Start a persistent acquisition/preparation job; poll job_status. Preparation alone does not establish runtime physics success. Reuse request_id to reconnect."""
     from .preparation.jobs import start
     return start(plan_id,request_id)
+
+@server.resource('simscene://catalog/tabletop/{role}', mime_type='image/jpeg')
+def tabletop_preview(role: str) -> bytes:
+    """Read one packaged still for a candidate returned by catalog_plan_tabletop."""
+    from importlib.resources import files
+    from .catalog.tabletop import ROLES
+    if role not in ROLES:
+        raise ValueError('unknown tabletop role')
+    return files('simscene.catalog').joinpath('data/tabletop/' + role + '.jpg').read_bytes()
+
 
 @server.resource('simscene://catalog/sources')
 def catalog_sources_resource() -> str:
@@ -236,7 +260,7 @@ def scene_measure(scene_id: str, ids: list[str], include_overlap_candidates: boo
 def scene_plan_layout(scene_id: str, ids: list[str], support: str, support_surface: str | None = None,
                       seed: StrictInt = 0, clearance_m: StrictFloat = .01, gap_m: StrictFloat = 0.,
                       avoid_ids: list[str] | None = None, keepout_bounds: list[dict] | None = None,
-                      relations: list[dict] | None = None) -> dict:
+                      relations: list[dict] | None = None, motion_owners: list[dict] | None = None) -> dict:
     """Propose editable place_on operations for up to eight existing objects on an explicit static support.
 
     Omit relations for scene_synthesizer 1.15.0. Pass [] for built-in packing
@@ -248,14 +272,17 @@ def scene_plan_layout(scene_id: str, ids: list[str], support: str, support_surfa
     dynamic props require a colliding static support. Compounds with attached
     visuals are not supported.
     Apply all operations at the returned base_revision. Explicitly include any
-    obstacles and moving-mechanism keepouts. Actual colliders, joint sweeps and
+    obstacles. For motion_owners use 1..4 entries with owner_id, profile_id
+    (neoworld_drawer_v1, usdcraft_two_drawer_v1 or usdcraft_lift_cabinet_v1)
+    and optional payload_id for the measured NeoWorld cargo region. This
+    reserves housing and full travel in XY. Actual colliders, joint sweeps and
     dynamic stability require physical inspection and a new simulation.
     """
     from .layout_synthesis import plan_layout
     from .scene import SceneStore
     plan = plan_layout(SceneStore().get(scene_id), ids, support, support_surface=support_surface,
                        seed=seed, clearance_m=clearance_m, gap_m=gap_m, avoid_ids=avoid_ids,
-                       keepout_bounds=keepout_bounds, relations=relations)
+                       keepout_bounds=keepout_bounds, relations=relations, motion_owners=motion_owners)
     return {**plan, 'scene_id': scene_id}
 
 @threaded_tool(annotations=_read_local)

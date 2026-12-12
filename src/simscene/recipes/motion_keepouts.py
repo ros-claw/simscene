@@ -155,7 +155,10 @@ def _check_payload(profile, scene, name, position, orientation):
     obj = scene['objects'][name]
     if obj.get('kind') != 'box' or not obj.get('dynamic') or not obj.get('collision', True):
         raise SceneError('payload fit requires a separate dynamic box collider')
-    if obj.get('rigid_attachment') or obj.get('pose_follower'):
+    if (obj.get('rigid_attachment') or obj.get('pose_follower') or obj.get('collision_exclusions')
+            or 'spawn_step' in obj or not vector(obj.get('position')) or not vector(obj.get('size'))
+            or min(obj['size']) <= 0 or not vector(obj.get('orientation_wxyz', [1, 0, 0, 0]), 4)
+            or abs(math.hypot(*obj.get('orientation_wxyz', [1, 0, 0, 0])) - 1) > 1e-6):
         raise SceneError('payload fit requires an independent box')
     half = [value / 2 for value in obj['size']]
     collider = {'min': [-value for value in half], 'max': half}
@@ -191,7 +194,8 @@ def check_motion_clearance(scene, owner_id, profile_id, object_ids=None, clearan
         raise SceneError('motion preflight requires a dynamic prepared articulated owner')
     forbidden = {'size', 'scale', 'variants', 'pose_follower', 'rigid_attachment', 'asset_metrics',
                  'physics', 'mass_kg', 'collision_exclusions'} & set(owner)
-    if forbidden or owner.get('collision', True) is not True:
+    if (forbidden or owner.get('collision', True) is not True or 'spawn_step' in owner
+            or owner.get('asset_physics', 'preserve') != 'preserve'):
         raise SceneError('motion geometry cannot be reused with owner geometry or physics overrides')
     position = owner.get('position', [0, 0, 0])
     orientation = owner.get('orientation_wxyz', [1, 0, 0, 0])
@@ -252,3 +256,56 @@ def check_motion_clearance(scene, owner_id, profile_id, object_ids=None, clearan
             'scope': ('Known source and prepared geometry only; full-turn revolute or native-limit slider '
                       'envelopes and selected rendered bounds. Unlisted objects, future joint integrity, '
                       'actual contacts, parent drift and dynamic stability require separate checks.')}
+
+
+def layout_reservations(scene, owners, occupied):
+    """Reserve each housing, native child sweep and any measured cargo corridor."""
+    if not isinstance(owners, list) or not 1 <= len(owners) <= 4:
+        raise SceneError('motion_owners requires 1..4 profiles')
+    used, reports = set(occupied), []
+    for entry in owners:
+        if (not isinstance(entry, dict) or not {'owner_id', 'profile_id'} <= entry.keys()
+                or set(entry) - {'owner_id', 'profile_id', 'payload_id'}
+                or any(not isinstance(value, str) or not value for value in entry.values())):
+            raise SceneError('expected owner_id, profile_id and optional payload_id')
+        owner_id, payload = entry['owner_id'], entry.get('payload_id')
+        for name in (owner_id, payload):
+            if name is None:
+                continue
+            if name in used or name not in scene['objects']:
+                raise SceneError('motion owners and payloads must have separate existing layout roles')
+            used.add(name)
+        info = check_motion_clearance(scene, **entry, clearance_m=0.)
+        owner = scene['objects'][owner_id]
+        housing = bounds(owner, scene, owner_id)
+        if not _box(housing):
+            raise SceneError('invalid measured housing')
+        report = {key: info[key] for key in ('owner_id', 'owner_manifest_sha256', 'profile_id',
+                                             'profile_sha256', 'scene_sha256', 'motions')}
+        report['housing'] = housing
+        regions = [housing, *info['keepout_bounds']]
+        if payload:
+            fit = info['payload_fit']
+            if fit['status'] != 'fits':
+                raise SceneError('payload does not fit the measured closed region')
+            profile = load_profile(entry['profile_id'])
+            region = profile['payload_region']
+            child = next(m for m in profile['motions'] if m['joint_id'] == region['joint_id'])
+            local = {key: [a+b for a, b in zip(values, region['child_origin_owner_m'])]
+                     for key, values in region['bounds_child_m'].items()}
+            corridor = swept_local_bounds(child['kind'], local, child['axis_owner'],
+                                          child['limits'], child['pivot_owner_m'])
+            cargo = _world_bounds(corridor, owner.get('position', [0, 0, 0]),
+                                  owner.get('orientation_wxyz', [1, 0, 0, 0]))
+            report.update(payload_fit=fit, cargo_sweep=cargo)
+            regions.append(cargo)
+        # Match the whole-asset world AABB tracked by the physics worker.
+        # Separate rectangles underestimate corners when a narrow slider
+        # extends past a wider housing. Allow 5 mm for small pose drift.
+        pad = report['padding_m'] = .005
+        report['keepout_bounds'] = [{
+            'min': [min(box['min'][k] for box in regions) - pad for k in range(3)],
+            'max': [max(box['max'][k] for box in regions) + pad for k in range(3)],
+        }]
+        reports.append(report)
+    return reports

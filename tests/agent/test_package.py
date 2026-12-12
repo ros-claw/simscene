@@ -49,6 +49,7 @@ CatalogStore(root/'index').replace_index('abo-glb',[record],revision+':original-
 from simscene.recipes.registry import list_recipes
 assert list_recipes()['recipes']
 assert resources.files('simscene.generation.templates').joinpath('guide_plate_v1.py').is_file()
+assert resources.files('simscene.catalog').joinpath('data/tabletop/mug.jpg').is_file()
 assert resources.files('simscene.generation.templates').joinpath('usdcraft_sdk_guide_plate_v1.py').is_file()
 from simscene.verification.articulated_asset_two_joint_pair import verify_pair
 from simscene.catalog.providers.artvip import ArtVIPProvider
@@ -165,7 +166,11 @@ path.write_text(json.dumps(dict(plan, plan_id=plan_id, plan_payload_sha256=plan_
                 self.assertTrue((plugin/'README.md').is_file())
                 for sample in ('examples/daily_tabletop/build.py', 'examples/daily_tabletop/layout.json',
                                'examples/daily_tabletop/render_preview.py',
+                               'examples/neoworld_drawer/plan_obstacle.py',
+                               'experiments/run_worktop_transfer.py',
                                'examples/first_delivery/README.md',
+                               'examples/first_delivery/notebook.lock.json',
+                               'examples/first_delivery/crunch.lock.json',
                                'examples/first_delivery/assets.lock.json',
                                'examples/first_delivery/recipe.json',
                                'examples/first_delivery/case.json',

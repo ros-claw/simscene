@@ -131,9 +131,36 @@ Render bounds are not the collision geometry or a stability certificate.
 `physics_tested` remains false. Check actual USD bindings, collider clearance,
 joint travel, contacts, and settling in a fresh Isaac run using a frozen case.
 
-## Motion envelopes for two pinned examples
+## Motion envelopes for three pinned examples
 
-The installed examples provide source-specific profiles
+Use `motion_owners` with either layout backend. The planner accepts one to
+four entries. Each owner and payload must be distinct from other roles.
+This request places one prop on the measured front strip in the
+[drawer trial](../examples/neoworld_drawer/README.md).
+
+```json
+{
+  "scene_id": "drawer_test", "ids": ["marker"], "support": "floor",
+  "support_surface": "front", "clearance_m": 0.035, "relations": [],
+  "motion_owners": [
+    {"owner_id": "drawer", "profile_id": "neoworld_drawer_v1", "payload_id": "payload"}
+  ]
+}
+```
+
+The optional `payload_id` is supported only by the NeoWorld profile.
+All eight corners of the independent box must fit in the measured closed
+region. The planner sweeps that entire region with the slider. It combines
+housing, moving child bounds and any cargo corridor into one conservative
+world AABB per owner, adds a fixed 5 mm margin, then projects it onto the
+support. This covers corners of the aggregate asset bounds. The margin
+allows for small pose changes observed in the example. Larger base motion,
+motion of the placed prop, and other unlisted obstacles still need separate
+checks. Owners are reserved for the new placements. The planner does not
+compare owners with one another. `motion_reservations` records the component
+bounds, scene and asset hashes. Returned edits retain the combined keepouts.
+
+The other two source-specific profiles are
 `usdcraft_lift_cabinet_v1` and `usdcraft_two_drawer_v1`. Their recorded
 owner-local geometry comes from the selected source's zero-state child bounds,
 including its collision geometry. The hinge uses a conservative full-turn

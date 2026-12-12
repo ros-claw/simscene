@@ -18,7 +18,7 @@ class OrbitCameraTest(unittest.TestCase):
             job=start('orbit',120,17)
             for _ in range(180):
                 state=status(job['job_id'])
-                if state['state']!='running':break
+                if state['state'] not in ('queued', 'running'):break
                 time.sleep(1)
             self.assertEqual(state['state'],'completed',str(state))
             directory=Path(root)/'runs'/job['run_id'];run=json.loads((directory/'result.json').read_text())

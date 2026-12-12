@@ -1,0 +1,785 @@
+{
+  "schema": "simscene.tabletop_experiments.v1",
+  "visual": [
+    {
+      "brief": "把面包放在梨左边，喝咖啡的杯子在梨后方，装麦片的碗在杯子左边，右边留空",
+      "board_xy_m": [
+        0.5,
+        0.38
+      ],
+      "right_strip_m": 0.06,
+      "selected_bytes": 12028510,
+      "items": [
+        {
+          "id": "pastry",
+          "matched_role": "pastry",
+          "ref": {
+            "source_id": "physicl-simready",
+            "asset_id": "breakfast_pastry_62f04f0b",
+            "revision": "7f093aba7523e6f727e4c4a9048ff14a9c9657bd",
+            "variant_id": null
+          },
+          "download_bytes": 8797030,
+          "source_manifest_hash": "2d47eecdf490e756b19238e1ce39adde60e9d3bb6bf038379aeec15ae898a3a7"
+        },
+        {
+          "id": "pear",
+          "matched_role": "pear",
+          "ref": {
+            "source_id": "usdcraft-daily",
+            "asset_id": "ds2_V0513_04",
+            "revision": "132c66e15cc7dec16ee327d0db312d591319ec33",
+            "variant_id": null
+          },
+          "download_bytes": 889195,
+          "source_manifest_hash": "ca4a68e681cf435f85a5f1cf1bae1ca3edebea8b02ac1a7cf98ffec128efcd28"
+        },
+        {
+          "id": "mug",
+          "matched_role": "mug",
+          "ref": {
+            "source_id": "physicl-simready",
+            "asset_id": "coffee_mug_0986239d",
+            "revision": "7f093aba7523e6f727e4c4a9048ff14a9c9657bd",
+            "variant_id": null
+          },
+          "download_bytes": 2061434,
+          "source_manifest_hash": "b72d413f6070f253fb4b7e334377bb7ac862697f05eb358c391bd845a6b55674"
+        },
+        {
+          "id": "bowl",
+          "matched_role": "bowl",
+          "ref": {
+            "source_id": "physicl-simready",
+            "asset_id": "cereal_bowl_5fcfcc3e",
+            "revision": "7f093aba7523e6f727e4c4a9048ff14a9c9657bd",
+            "variant_id": null
+          },
+          "download_bytes": 280851,
+          "source_manifest_hash": "e2e2b3db377bfdf01ea74b03bfdea7a1eef59427635505598ebb5d1b34852e0a"
+        }
+      ],
+      "rejected": [],
+      "relation_checks": [
+        {
+          "a": "pastry",
+          "b": "pear",
+          "type": "left_of",
+          "edge_gap_m": 0.017999999999999988,
+          "satisfied": true
+        },
+        {
+          "a": "mug",
+          "b": "pear",
+          "type": "behind",
+          "edge_gap_m": 0.03537427338957786,
+          "satisfied": true
+        },
+        {
+          "a": "bowl",
+          "b": "mug",
+          "type": "left_of",
+          "edge_gap_m": 0.017999999999999988,
+          "satisfied": true
+        }
+      ],
+      "bounds_m": {
+        "board": [
+          [
+            -0.25,
+            -0.1899999976158142,
+            0.7159999998956919
+          ],
+          [
+            0.25,
+            0.1899999976158142,
+            0.7400000001043081
+          ]
+        ],
+        "pastry": [
+          [
+            -0.12915143409371377,
+            -0.15037427508831025,
+            0.74
+          ],
+          [
+            0.02115143051743508,
+            -0.02662572675943374,
+            0.7779901938140392
+          ]
+        ],
+        "pear": [
+          [
+            0.03915143051743507,
+            -0.10000000187754632,
+            0.74
+          ],
+          [
+            0.12915143409371377,
+            -0.011000000327825547,
+            0.8273000025749206
+          ]
+        ],
+        "mug": [
+          [
+            0.015000002846121782,
+            0.024374273061752313,
+            0.74
+          ],
+          [
+            0.1619999990016222,
+            0.11737427526712417,
+            0.8419999955296527
+          ]
+        ],
+        "bowl": [
+          [
+            -0.1619999990016222,
+            -0.008625726759433752,
+            0.74
+          ],
+          [
+            -0.002999997153878206,
+            0.15037427508831025,
+            0.7940000014007091
+          ]
+        ]
+      },
+      "usd_version": [
+        0,
+        26,
+        5
+      ],
+      "preview_sha256": "853fe115fa149b94a71cd29f10138d7ab996a186a63d6b1f93b13796577fa0dc",
+      "export_sha256": "c9095fb8970e4ffa581210c3e526de89902e4b2429656e0a93c99253fb6683c1",
+      "physics_tested": false
+    },
+    {
+      "brief": "muffin left of fruit, coffee mug behind muffin, mug behind fruit",
+      "board_xy_m": [
+        0.19,
+        0.26
+      ],
+      "right_strip_m": 0.0,
+      "selected_bytes": 7958414,
+      "items": [
+        {
+          "id": "muffin",
+          "matched_role": "muffin",
+          "ref": {
+            "source_id": "usdcraft-daily",
+            "asset_id": "ds2_V0472_04",
+            "revision": "132c66e15cc7dec16ee327d0db312d591319ec33",
+            "variant_id": null
+          },
+          "download_bytes": 3844310,
+          "source_manifest_hash": "ffd7b30ee2708251605eda4a90c858c274751621cd65f7f7e2ce29d644a82fb6"
+        },
+        {
+          "id": "peach",
+          "matched_role": "fruit",
+          "ref": {
+            "source_id": "usdcraft-daily",
+            "asset_id": "ds2_V0499_01",
+            "revision": "132c66e15cc7dec16ee327d0db312d591319ec33",
+            "variant_id": null
+          },
+          "download_bytes": 2052670,
+          "source_manifest_hash": "25c522b5fac6c4fc274cae92c374dec7f3243483bfcfa72da9d687f4f7430e24"
+        },
+        {
+          "id": "mug",
+          "matched_role": "mug",
+          "ref": {
+            "source_id": "physicl-simready",
+            "asset_id": "coffee_mug_0986239d",
+            "revision": "7f093aba7523e6f727e4c4a9048ff14a9c9657bd",
+            "variant_id": null
+          },
+          "download_bytes": 2061434,
+          "source_manifest_hash": "b72d413f6070f253fb4b7e334377bb7ac862697f05eb358c391bd845a6b55674"
+        }
+      ],
+      "rejected": [
+        {
+          "ids": [
+            "muffin",
+            "pear",
+            "mug"
+          ],
+          "reason": "infeasible",
+          "bytes": 6794939
+        }
+      ],
+      "relation_checks": [
+        {
+          "a": "muffin",
+          "b": "peach",
+          "type": "left_of",
+          "edge_gap_m": 0.018000000000000002,
+          "satisfied": true
+        },
+        {
+          "a": "mug",
+          "b": "muffin",
+          "type": "behind",
+          "edge_gap_m": 0.019016501337289812,
+          "satisfied": true
+        },
+        {
+          "a": "mug",
+          "b": "peach",
+          "type": "behind",
+          "edge_gap_m": 0.018000000000000002,
+          "satisfied": true
+        }
+      ],
+      "bounds_m": {
+        "board": [
+          [
+            -0.0949999988079071,
+            -0.12999999523162842,
+            0.7159999998956919
+          ],
+          [
+            0.0949999988079071,
+            0.12999999523162842,
+            0.7400000001043081
+          ]
+        ],
+        "muffin": [
+          [
+            -0.07479399947077037,
+            -0.08550000043213368,
+            0.74
+          ],
+          [
+            -0.013844999872148038,
+            -0.025500001773238183,
+            0.7887129986286163
+          ]
+        ],
+        "peach": [
+          [
+            0.004155000127851964,
+            -0.08651650176942349,
+            0.74
+          ],
+          [
+            0.07479399947077037,
+            -0.024483500435948373,
+            0.8095279985666275
+          ]
+        ],
+        "mug": [
+          [
+            -0.0734999980777502,
+            -0.006483500435948371,
+            0.74
+          ],
+          [
+            0.0734999980777502,
+            0.08651650176942349,
+            0.8419999955296527
+          ]
+        ]
+      },
+      "usd_version": [
+        0,
+        26,
+        5
+      ],
+      "preview_sha256": "c601e8a8b55877e23b6dbb73918ab09def423adf3ba7dfa963bcbf83126ec8a0",
+      "export_sha256": "ce37acedca12731ecc5eec62e72c7e1a418ff6037e93910e8a3f05563495fa0c",
+      "physics_tested": false
+    }
+  ],
+  "physics": {
+    "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "device": "cpu",
+    "physics_hz": 60,
+    "seed": 42,
+    "worktop_steps_per_run": 240,
+    "worktop_pairs": [
+      {
+        "schema": "simscene.worktop_transfer.v1",
+        "worktop_xy_m": [
+          0.48,
+          0.4
+        ],
+        "edge_clearance_m": 0.02,
+        "source_ref": {
+          "asset_id": "Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box",
+          "revision": "75e8895e4f4e854cddd7009a7e60f86812041012",
+          "source_id": "gso-glb",
+          "variant_id": null
+        },
+        "source_sha256": "9b90e9d43ba10a81dbb0f5f8da258f1d58d45094269fa0263431ffb1306860c7",
+        "manifest_sha256": "670192b1557d68b836346d690c1d83c83f54d595eb56bcec90d8162792a41614",
+        "evidence": {
+          "positive": {
+            "job_id": "8023112944e44665bb3680a55e03dfb8",
+            "run_id": "e178fbcd5a844b629200e9f4ef44ac42",
+            "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+            "result_sha256": "cb9a13588edcc1418308542eaf7e5bb2a95acc9e07db5f0ab370dc0c2ea5e238",
+            "lock_sha256": "0eb3294e8090e84b082ef385d573da4109b2fa1252f7dfa9855257af2f925a34"
+          },
+          "control": {
+            "job_id": "5847adbc51924d7f8d3b65962fecca15",
+            "run_id": "74227a6197474afa98d26660d7c0f849",
+            "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+            "result_sha256": "cf8dcb7899ed5aa2cbc56721972c4072a2f1cdf1c8d384b504faa72ce50586e1",
+            "lock_sha256": "29bde0e70be9d6733cc77a686ef7c4e6f89b7c29a7792eb2cd734037094e92fd"
+          }
+        },
+        "passed": true,
+        "positive": {
+          "checks": {
+            "centered_drop": true,
+            "direct_support_only": true,
+            "rest_height": true,
+            "settled": true,
+            "inside_edges": true
+          },
+          "contact_counts": {
+            "table": 24,
+            "floor": 0
+          },
+          "final_bottom_m": 0.7164323650433768,
+          "min_xy_margin_m": 0.12546578114263468,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 2.528810910653642e-06
+        },
+        "control": {
+          "checks": {
+            "centered_drop": true,
+            "direct_support_only": true,
+            "rest_height": true,
+            "settled": true,
+            "below_table": true
+          },
+          "contact_counts": {
+            "table": 0,
+            "floor": 25
+          },
+          "final_bottom_m": -0.003567698460971672,
+          "min_xy_margin_m": 0.13900427343281374,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 0.0
+        },
+        "cold_rebuild": {
+          "lock": "examples/first_delivery/crunch.lock.json",
+          "lock_sha256": "f3d6bdcd88ab18535a9de6ba3a1cc77f1713ec44de5f96eaea4bd066e1168fed",
+          "actual_download_bytes": 517236,
+          "manifest_sha256": "ea9ed8cedf8237390c0c2d72c530eb4ee5aa00d1f7faf00593ad6175750e2dea",
+          "passed": true,
+          "evidence": {
+            "positive": {
+              "job_id": "20e5b903f79b451b92bc54b56dbdeff8",
+              "run_id": "13c91cd9dc964f9880ae2d27af0b5a5c",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "1f25d13fbd1cabad69b86f58dcfed63f993a26b24c068e5e77fbdc4153579c2c",
+              "lock_sha256": "b51eb0d21521265011c25429b8246d78cd54fe03aa0f3e5b519edf241fc2bf6c"
+            },
+            "control": {
+              "job_id": "dbf8a58b096e4035ab161de782d29854",
+              "run_id": "33172e1d8ca941fea51708ee3d78701e",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "6c42fb2ec7e8e44a28f03513cd607e36e6aee1a28b8272db8af5e048f5308de2",
+              "lock_sha256": "3969e7c0c6daae665a4d28a2f79a456e29742b40f54b63a98fe7c525da1a7759"
+            }
+          },
+          "identical_fields": [
+            "schema",
+            "worktop_xy_m",
+            "edge_clearance_m",
+            "source_ref",
+            "source_sha256",
+            "positive",
+            "control",
+            "passed"
+          ]
+        }
+      },
+      {
+        "schema": "simscene.worktop_transfer.v1",
+        "worktop_xy_m": [
+          0.48,
+          0.4
+        ],
+        "edge_clearance_m": 0.02,
+        "source_ref": {
+          "asset_id": "ReadytoUse_Rolled_Fondant_Pure_White_24_oz_box",
+          "revision": "75e8895e4f4e854cddd7009a7e60f86812041012",
+          "source_id": "gso-glb",
+          "variant_id": null
+        },
+        "source_sha256": "5454424606ed780b806c99a5a3ffc0f4b0b9ade2fc9afa9c63fbf932ea187949",
+        "manifest_sha256": "c45ba70366299e5cac38750a7a80bd8b049954bddc94fe4f13de0252789108d1",
+        "evidence": {
+          "positive": {
+            "job_id": "1be0d3d7578f459eaf6c2046dae8db59",
+            "run_id": "1438486732a3405c99182daebd05e760",
+            "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+            "result_sha256": "0bedbf1655c0c62479bfacdb0d7018bdb91363867258ac37c98cf51b4cc86c5b",
+            "lock_sha256": "963c13b33c4b2303e05e249858256cbc22615b71e9d7bd7e156a36a8102c4e76"
+          },
+          "control": {
+            "job_id": "772f013419e8421185785e9b14973a48",
+            "run_id": "9acc6403fb7446fbb983273c6c5440d5",
+            "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+            "result_sha256": "f2941c95476c1518fad0e13028a9420730b56780c724a06ed6d9878727072625",
+            "lock_sha256": "c00cd3bfa8fe2523c5d2e61e320097027db5aeec6604f6c08637e59b2673e6b1"
+          }
+        },
+        "passed": true,
+        "positive": {
+          "checks": {
+            "centered_drop": true,
+            "direct_support_only": true,
+            "rest_height": true,
+            "settled": true,
+            "inside_edges": true
+          },
+          "contact_counts": {
+            "table": 24,
+            "floor": 0
+          },
+          "final_bottom_m": 0.7175875793683248,
+          "min_xy_margin_m": 0.13832076938273397,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 0.0
+        },
+        "control": {
+          "checks": {
+            "centered_drop": true,
+            "direct_support_only": true,
+            "rest_height": true,
+            "settled": true,
+            "below_table": true
+          },
+          "contact_counts": {
+            "table": 0,
+            "floor": 25
+          },
+          "final_bottom_m": -0.002290050781332872,
+          "min_xy_margin_m": 0.13930945329305372,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 0.0
+        },
+        "cold_rebuild": {
+          "lock": "examples/first_delivery/assets.lock.json",
+          "lock_sha256": "0e00806db9f5b48e5766f3d05b404fe5eb9537337ff73f4dfdeea95896b233fd",
+          "actual_download_bytes": 274856,
+          "manifest_sha256": "fb02867735835f7737a6eb4b66a7e968bfead078918b90ea9695f73364d21eb4",
+          "passed": true,
+          "evidence": {
+            "positive": {
+              "job_id": "bd35293b9b30447dbd79bd1743c03506",
+              "run_id": "7213bf4e783942f79aeb748489e16d48",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "2ff96783eb922f6b8fe81e85ade85e969b6688cc31f03484cf01c7b2b792fd57",
+              "lock_sha256": "12c980a3f9da3f0e31337d4ed773cf6ae2d072be09961c888df729e7d20f2d64"
+            },
+            "control": {
+              "job_id": "d6b5830a13de4f31b3752d19bdeff799",
+              "run_id": "2b1f433562414169970bf6a6a1994bc7",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "fb21c5dd5797a4e2c7d0762db5dc7f92e2797741b38f259dc9eaaaa907d9b8a8",
+              "lock_sha256": "60121c3ba77baa8101489d7babd244f08cbd5fca90059acad2b7899562ef0754"
+            }
+          },
+          "identical_fields": [
+            "schema",
+            "worktop_xy_m",
+            "edge_clearance_m",
+            "source_ref",
+            "source_sha256",
+            "positive",
+            "control",
+            "passed"
+          ]
+        }
+      },
+      {
+        "schema": "simscene.worktop_transfer.v1",
+        "worktop_xy_m": [
+          0.48,
+          0.4
+        ],
+        "edge_clearance_m": 0.02,
+        "source_ref": {
+          "asset_id": "B01DN8TB5U",
+          "revision": "c7c8293fed3b7ab122ef5d7896521a187e0962d7",
+          "source_id": "abo-glb",
+          "variant_id": null
+        },
+        "source_sha256": "67d61db31084d820ca9b1b0d2d3761662f6a5532944573afceee8f57c8151845",
+        "manifest_sha256": "6cdd6d93d8719181c156f3a3349f3a652dab57998af9c02b0986406781816086",
+        "evidence": {
+          "positive": {
+            "job_id": "39c9abf0a2c24b36a56179b80c7d3596",
+            "run_id": "6c3f463148d641b1bd3202b3afeb6824",
+            "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+            "result_sha256": "0ae089dfe87e860d7662992dae97ddbbc8635a4f92e14cd3066c37c527002e6a",
+            "lock_sha256": "39f880a47dde6a7c6af4f0504824d0e0d37b9890013cd705e92cc2ccca340646"
+          },
+          "control": {
+            "job_id": "9aaac6e7cd924358a110a35309b81598",
+            "run_id": "c2e46ff0da074bc3a57a801f894c56d3",
+            "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+            "result_sha256": "7ee84ce40b125eebb2ce3cf50f6e9afb560596d01cdfc6e27bfe48df667d9df7",
+            "lock_sha256": "5805b96f8934e0f1ecefc346c8ad9766301c2c6217a72ac9283e2b5ebd53a18a"
+          }
+        },
+        "passed": true,
+        "positive": {
+          "checks": {
+            "centered_drop": true,
+            "direct_support_only": true,
+            "rest_height": true,
+            "settled": true,
+            "inside_edges": true
+          },
+          "contact_counts": {
+            "table": 25,
+            "floor": 0
+          },
+          "final_bottom_m": 0.7198234929909508,
+          "min_xy_margin_m": 0.12498663718880354,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 2.528810910653642e-06
+        },
+        "control": {
+          "checks": {
+            "centered_drop": true,
+            "direct_support_only": true,
+            "rest_height": true,
+            "settled": true,
+            "below_table": true
+          },
+          "contact_counts": {
+            "table": 0,
+            "floor": 25
+          },
+          "final_bottom_m": -0.00017658793642617943,
+          "min_xy_margin_m": 0.12498663697892215,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 0.0
+        },
+        "cold_rebuild": {
+          "lock": "examples/first_delivery/notebook.lock.json",
+          "lock_sha256": "cace98c0f4f429b7cf0c19fdb10a5eb9c17d48953c5585b832a25f11b81560c1",
+          "actual_download_bytes": 539247,
+          "manifest_sha256": "92588584668ec2919348c660cbee5d07c7ddf54da50fffe1beb3ab7879d00e43",
+          "passed": true,
+          "evidence": {
+            "positive": {
+              "job_id": "df1a9fb6ca5f48a6b4d61fbf1b6a2e59",
+              "run_id": "f505d57f3cc94b89a7bfdce62686600d",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "a87cd3ad2074a5f4e68aa5583a0cb9476f2864f912b829906ee5e99aae3e506d",
+              "lock_sha256": "e23175246b0d6392e2b8a90ffc0cdfbcb3cc8776be52438b1d89103dd8d06032"
+            },
+            "control": {
+              "job_id": "d344209fd2ce4004b4f686e945cccffc",
+              "run_id": "ed8dafb5314e4465bd2154f131c1f08b",
+              "runtime": "6.2.0-rc.14+release.52805.02189a84.gl",
+              "result_sha256": "d073b92d8a7f0e5a4698de97610977161b913892e3a37777d1446a7bab993aa4",
+              "lock_sha256": "a121b7a8b7a2a09c20abb6eb3d2c8c2aa6228cc2d6328875b0661d90ce2bf136"
+            }
+          },
+          "identical_fields": [
+            "schema",
+            "worktop_xy_m",
+            "edge_clearance_m",
+            "source_ref",
+            "source_sha256",
+            "positive",
+            "control",
+            "passed"
+          ]
+        }
+      }
+    ],
+    "drawer_pair": {
+      "trials": {
+        "positive": {
+          "passed": true,
+          "min_gap_m": 0.04570316464255897,
+          "marker_contact": false,
+          "steps": 540,
+          "run_id": "757aa9a559bc45b8a6a296b987cb0dad",
+          "plan_sha256": "6fb2f97404b7380e17175a9426bca2366040d210514e28828181da43919edaba",
+          "marker_bounds_m": {
+            "min": [
+              -0.3890000009536744,
+              -0.355,
+              0.0
+            ],
+            "max": [
+              -0.3190000009536743,
+              -0.28500000000000003,
+              0.07
+            ]
+          },
+          "result_sha256": "f0ca6bf702572178554bf1fdeec5d6750877f5090229ed793db937efeb5e45ec"
+        },
+        "control": {
+          "passed": true,
+          "min_gap_m": 0.07501861070182217,
+          "marker_contact": false,
+          "steps": 540,
+          "run_id": "4a4c07ed821e4d059e8c498300139b09",
+          "plan_sha256": "fed591c8adee8785567ad41cf537b66237c83d87c8fa9acc0e1f166508370650",
+          "marker_bounds_m": {
+            "min": [
+              -0.3890000009536744,
+              -0.355,
+              0.0
+            ],
+            "max": [
+              -0.3190000009536743,
+              -0.28500000000000003,
+              0.07
+            ]
+          },
+          "result_sha256": "d828621b918970bc783454bec926c969c39c76b3777d944d869ed8759c943eb9"
+        }
+      },
+      "clearance_m": 0.035,
+      "physical_pair": {
+        "passed": true,
+        "checks": {
+          "distinct_runs": true,
+          "matched_case_and_runtime": true,
+          "only_drive_commands_omitted": true,
+          "driven_case_passed": true,
+          "control_has_valid_input_and_complete_evidence": true,
+          "drawer_travel": true,
+          "payload_co_travel": true,
+          "moving_drawer_contact": true,
+          "inside_measured_region": true,
+          "control_omits_driven_motion": true,
+          "control_has_bounded_drawer_drift": true,
+          "control_payload_stays_put": true,
+          "control_payload_stays_inside": true
+        },
+        "drawer_travel_m": 0.19511261116713285,
+        "payload_travel_m": 0.19505073130130768,
+        "moving_contact_steps": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195
+        ],
+        "contained_samples": 201,
+        "observed_samples": 201,
+        "control_drawer_drift_m": 0.005030949600040913,
+        "control_payload_3d_drift_m": 0.0
+      },
+      "passed": true
+    }
+  }
+}

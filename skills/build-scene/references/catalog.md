@@ -7,6 +7,15 @@ revisions. Candidate summary gaps are decisions to resolve, not proof of failure
 Open detailed records only for the few useful candidates. Preview fetching is
 separate; retain the actual query, hit, notices and source relationship.
 
+For a visual tabletop, try `catalog_plan_tabletop` with board width, depth
+and byte budget. Use short clauses such as `muffin left of fruit, mug behind
+fruit`. Read the returned `preview_uri` for a packaged still. Check source,
+size and the requested use. When status is `planned`, look up each selected
+ref using the returned query and source, prepare it, then run
+`scene_plan_layout` on the measured objects using the returned `layout` and
+a matching centered board. Provisional offsets use rounded dimensions.
+Never use a visual selection as evidence of physical contact.
+
 For small visual compositions, explicitly select `usdcraft-daily` or
 `physicl-simready` and require `reviewed_visual_prop`. Daily indexes English
 and Chinese categories. Query `RIGID` with that filter to list its five visual

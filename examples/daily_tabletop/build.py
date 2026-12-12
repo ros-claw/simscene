@@ -1,4 +1,4 @@
-"""Build the four-prop example through the installed server's stdio interface."""
+"""Build a reviewed tabletop through the installed server's stdio interface."""
 import argparse
 import asyncio
 import hashlib
@@ -21,6 +21,24 @@ def load(name):
 
 def save(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+
+
+def check_brief(boxes, selection):
+    """Read actual geometry back from USD, including pairs without an explicit rule."""
+    from simscene.layout_relations import check_relations
+    actual = {}
+    gap = selection['layout']['clearance_m']
+    for item in selection['items']:
+        name = item['id']
+        lo, hi = boxes[name]
+        if any(abs(hi[i]-lo[i]-item['size_m'][i]) > 2e-6 for i in range(3)):
+            raise ValueError('Unexpected dimensions for ' + name)
+        for other in actual.values():
+            if all(hi[i] + gap > other['min'][i] + 1e-6 and
+                   other['max'][i] + gap > lo[i] + 1e-6 for i in range(2)):
+                raise ValueError('Insufficient spacing for ' + name)
+        actual[name] = dict(min=lo, max=hi)
+    check_relations(selection['layout']['relations'], actual, gap)
 
 
 def inspect_export(path, case):
@@ -62,6 +80,9 @@ def inspect_export(path, case):
         if (abs(bottom[2] - hi[2]) > 1e-6 or top[0] + pad > case['right_strip_start_m']
                 or any(bottom[i] < lo[i] + pad or top[i] > hi[i] - pad for i in (0, 1))):
             raise ValueError('Support or reserved strip check failed for ' + name)
+    if 'selection' in case:
+        check_brief(boxes, case['selection'])
+        return boxes
     for axis, pairs in enumerate((case['rows'], zip(*case['rows']))):
         for a, b in pairs:
             left, right = boxes[a], boxes[b]
@@ -110,7 +131,7 @@ def write_preview(path, destination):
     return {'visible_meshes': len(visible), 'excluded_mtlx_nodes': len(alternate)}
 
 
-async def build(session, out, breakfast):
+async def build(session, out, breakfast, brief=None):
     async def call(tool, **params):
         response = await session.call_tool(tool, params)
         if response.isError:
@@ -127,18 +148,34 @@ async def build(session, out, breakfast):
         rule['a'], rule['b'] = slots[rule['a']], slots[rule['b']]
         if breakfast and rule['type'] == 'near':
             rule['max_gap_m'] = variant['max_gap_m']
-    index = await call('catalog_refresh', source_id=lock['source_id'])
-    save(out/'index.json', index)
+    if brief is not None:
+        selection = await call('catalog_plan_tabletop', **brief)
+        save(out/'selection.json', selection)
+        if selection['status'] != 'planned':
+            raise ValueError('Tabletop selection failed: ' + selection['status'])
+        layout = selection['layout']
+        roles = {item['id']: dict(item['ref'], query=item['query']) for item in selection['items']}
+        remaining = selection['budget_bytes']
+        case['board']['size'][:2] = selection['board_xy_m']
+        case.update(selection=selection, rows=[list(roles)], minimum_gap_m=layout['clearance_m'],
+                    right_strip_start_m=selection['board_xy_m'][0]/2 - selection['right_strip_m'])
+    else:
+        roles = {}
+        for name in slots.values():
+            selected = lock if name in lock['roles'] else lock['breakfast']
+            roles[name] = dict(selected['roles'][name], source_id=selected['source_id'], revision=selected['revision'])
+        remaining = (lock['breakfast'] if breakfast else lock)['download_budget_bytes']
+    if any(r['source_id'] == lock['source_id'] for r in roles.values()):
+        index = await call('catalog_refresh', source_id=lock['source_id'])
+        save(out/'index.json', index)
     objects = {'board': case['board']}
     receipts = {}
-    remaining = (lock['breakfast'] if breakfast else lock)['download_budget_bytes']
-    for name in slots.values():
-        selected = lock if name in lock['roles'] else lock['breakfast']
-        role, source = selected['roles'][name], selected['source_id']
+    for name, role in roles.items():
+        source = role['source_id']
         page = await call('catalog_search', query=role['query'],
                           filters={'source_ids': [source], 'required_capabilities': ['reviewed_visual_prop']})
         matches = [hit for hit in page['items'] if hit['ref']['asset_id'] == role['asset_id']
-                   and hit['ref']['revision'] == selected['revision']]
+                   and hit['ref']['revision'] == role['revision']]
         if len(matches) != 1:
             raise ValueError('Pinned selection missing for ' + name)
         hit, = matches
@@ -188,19 +225,30 @@ async def build(session, out, breakfast):
     print(f"Verified {len(receipts)} visual props and {len(plan['relation_checks'])} relations in {path}")
 
 
-async def main(out, breakfast):
+async def main(out, breakfast, brief=None):
     out.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, SIMSCENE_HOME=str(out/'state'), SIMSCENE_V2_CONFIG=str(out/'v2.json'),
                SIMSCENE_CATALOG_DIRECTORY=str(out/'index'), SIMSCENE_CACHE=str(out/'assets'))
     server = StdioServerParameters(command=sys.executable, args=['-m', 'simscene.cli', 'mcp'], env=env)
     async with stdio_client(server) as streams, ClientSession(*streams) as session:
         await session.initialize()
-        await build(session, out, breakfast)
+        await build(session, out, breakfast, brief)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='New directory for scene, assets and receipts')
-    parser.add_argument('--breakfast', action='store_true', help='Use three Physicl props and the Daily pear')
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument('--breakfast', action='store_true', help='Use three Physicl props and the Daily pear')
+    variant.add_argument('--brief', help='Select reviewed props with a bounded English or Chinese brief')
+    parser.add_argument('--xy', nargs=2, type=float, help='Board width and depth in metres for --brief')
+    parser.add_argument('--budget-bytes', type=int, help='Selected-package budget for --brief')
     args = parser.parse_args()
-    asyncio.run(main(args.output.expanduser().resolve(), args.breakfast))
+    if args.brief is None and (args.xy or args.budget_bytes is not None):
+        parser.error('--xy and --budget-bytes require --brief')
+    params = None if args.brief is None else {'brief': args.brief}
+    if args.xy:
+        params.update(width_m=args.xy[0], depth_m=args.xy[1])
+    if args.budget_bytes is not None:
+        params.update(budget_bytes=args.budget_bytes)
+    asyncio.run(main(args.output.expanduser().resolve(), args.breakfast, params))
