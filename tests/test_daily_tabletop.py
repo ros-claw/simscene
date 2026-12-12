@@ -94,3 +94,31 @@ def test_preview_layer_retains_original_and_requires_a_bound_preview_surface(tmp
     stage.GetRootLayer().Save()
     with pytest.raises(ValueError, match='UsdPreviewSurface'):
         write_preview(path, tmp_path/'invalid.usda')
+
+
+def test_reopened_brief_checks_sizes_spacing_and_relative_positions():
+    pytest.importorskip('pxr.Usd')
+    from examples.daily_tabletop.build import check_brief
+    from simscene.catalog.tabletop import plan_tabletop
+    from simscene.scene import SceneError
+
+    selection = plan_tabletop('pear left of peach')
+    boxes = {}
+    for row in selection['items']:
+        x = -.1 if row['id'] == 'pear' else .04
+        w, d, h = row['size_m']
+        boxes[row['id']] = ([x, 0., .74], [x+w, d, .74+h])
+        assert (ROOT/row['preview']).is_file()
+    check_brief(boxes, selection)
+    boxes['pear'][1][2] += .02
+    with pytest.raises(ValueError, match='dimensions'):
+        check_brief(boxes, selection)
+    boxes['pear'][1][2] -= .02
+    for v in boxes['pear']:
+        v[0] += .11
+    with pytest.raises(ValueError, match='spacing'):
+        check_brief(boxes, selection)
+    for v in boxes['pear']:
+        v[0] += .15
+    with pytest.raises(SceneError, match='relation'):
+        check_brief(boxes, selection)

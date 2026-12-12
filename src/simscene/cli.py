@@ -29,10 +29,14 @@ def main():
     parser.add_argument("--search-url")
     commands = parser.add_subparsers(dest="command", required=True)
     catalog=commands.add_parser('catalog',help='bounded online metadata catalog')
-    catalog.add_argument('action',choices=['sources','refresh','search','validate','build-list','discover','audit'])
+    catalog.add_argument('action',choices=['sources','refresh','search','validate','build-list','discover','audit','tabletop'])
     catalog.add_argument('query',nargs='?',default='');catalog.add_argument('--source',action='append')
     catalog.add_argument('--filters');catalog.add_argument('--limit',type=int,default=8);catalog.add_argument('--cursor');catalog.add_argument('--output')
     catalog.add_argument('--budget',help='discovery budget JSON file')
+    catalog.add_argument('--width-m',type=float,default=.50)
+    catalog.add_argument('--depth-m',type=float,default=.38)
+    catalog.add_argument('--clearance-m',type=float,default=.018)
+    catalog.add_argument('--budget-bytes',type=int,default=16_000_000)
     recipe=commands.add_parser('recipe',help='compile editable role-based scene operations without running physics')
     recipe.add_argument('action',choices=['list','compile']);recipe.add_argument('identifier',nargs='?')
     recipe.add_argument('--parameters');recipe.add_argument('--bindings');recipe.add_argument('--scene');recipe.add_argument('--output')
@@ -117,6 +121,9 @@ def main():
                 if args.action=='validate':result={'valid':True,'source_count':len(result['sources']),'scope':'registry schema, not runtime acceptance'}
             elif args.action=='refresh':result=service.refresh(args.query)
             elif args.action=='discover':result=service.discover(args.query,_load(args.budget) if args.budget else None,args.cursor)
+            elif args.action=='tabletop':
+                from .catalog.tabletop import plan_tabletop
+                result=plan_tabletop(args.query,args.width_m,args.depth_m,args.clearance_m,args.budget_bytes,args.source)
             elif args.action=='audit':
                 from .catalog.audit import audit_source
                 result=audit_source(_load(args.query)).to_dict()

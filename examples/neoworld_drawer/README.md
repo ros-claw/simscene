@@ -77,3 +77,21 @@ simscene wait --job VIDEO_EXPORT_JOB_ID --receipt "$out/export-wait.json" --time
 The export job records the source hashes and physical-to-output frame map in
 `drawer-pair.edit.json`. Inspect the exported MP4 and review both labeled tracks
 before sharing it.
+
+## Add a nearby obstacle
+
+After preparing the drawer bindings above, run this independent pair with
+the same Isaac installation. It uses two new scenes and skips camera capture.
+
+```sh
+python examples/neoworld_drawer/plan_obstacle.py \
+  --bindings "$out/bindings.json" --output "$out/clearance"
+```
+
+A 7 cm static cube starts in the extension path. The planner rejects that
+position and places it on a strip outside the loaded drawer's full stroke.
+The script runs the original drive and its passive control with the marker
+in place. It requires the existing pair checker to pass, at least 35 mm of
+separation in every recorded frame and no reported marker contact. See
+`clearance.json` and the two saved plans. Repeat with the same directory,
+bindings and SimScene home to collect the same jobs.

@@ -167,3 +167,92 @@ def test_neoworld_slide_has_measured_payload_volume_and_keeps_cargo_separate(mon
                                         [], .0, payload_id='payload')
     assert report['payload_fit']['status'] == 'does_not_fit'
     assert report['physics_tested'] is False
+
+
+def test_layout_reserves_housing_full_stroke_and_cargo(monkeypatch):
+    from simscene import layout_synthesis
+    mod = implementation()
+    profile = mod.load_profile('neoworld_drawer_v1')
+    monkeypatch.setattr('simscene.physics_binding.validate_asset_binding',
+                        lambda *a, **k: profile['qualification_manifest'])
+    monkeypatch.setattr(mod, '_inspect_prepared_geometry', lambda *a: None)
+    monkeypatch.setattr(mod, 'bounds', lambda *a: {'min': [-.273, -.205, .002], 'max': [.273, .202, .152]})
+    monkeypatch.setattr(layout_synthesis, 'validate', lambda _: [])
+    scene = {'revision': 0, 'objects': {
+        'support': {'kind': 'box', 'position': [0., -.335, -.05], 'size': [.4, .13, .1]},
+        'drawer': {'kind': 'asset', 'dynamic': True, 'position': [0., 0., .002],
+                   'asset_path': '/prepared/main.usda', 'asset_binding': {'manifest_sha256': '1'*64}},
+        'payload': {'kind': 'box', 'size': [.032]*3, 'position': [.055, -.125, .048], 'dynamic': True},
+        'prop': {'kind': 'box', 'size': [.06]*3},
+    }}
+    request = dict(owner_id='drawer', profile_id='neoworld_drawer_v1', payload_id='payload')
+
+    def plan(owners):
+        return layout_synthesis.plan_layout(scene, ['prop'], 'support', motion_owners=owners, relations=[])
+
+    assert plan(None)['placements']
+    with pytest.raises(SceneError, match='infeasible'):
+        plan([request])
+    scene['objects']['support']['size'][0] = 1.5
+    original = copy.deepcopy(scene)
+    result = plan([request])
+    assert scene == original and not result['physics_tested']
+    assert abs(result['placements'][0]['position_m'][0]) > .27
+    assert len(result['operations'][0]['keepout_bounds']) == 1
+    combined, = result['operations'][0]['keepout_bounds']
+    assert combined['min'][0] <= -.278 and combined['min'][1] < -.465
+    reservation, = result['motion_reservations']
+    assert reservation['payload_fit']['minimum_margin_m'] > .02
+    assert reservation['cargo_sweep']['min'][1] < -.41
+    assert reservation['housing']['min'][0] <= -.273
+    for invalid in ([request, request], [dict(request, payload_id='prop')], [dict(request, force=True)], [{}]):
+        with pytest.raises(SceneError):
+            plan(invalid)
+    scene['objects']['payload']['position'][0] += .001
+    assert plan([request])['plan_sha256'] != result['plan_sha256']
+    scene['objects']['payload']['size'][2] = .25
+    with pytest.raises(SceneError, match='payload'):
+        plan([request])
+
+
+def test_replay_requires_actual_clearance_at_every_step_and_no_contact():
+    from examples.neoworld_drawer.plan_obstacle import observe_clearance
+    marker = {'min': [-.04, -.40, 0], 'max': [.04, -.30, .08]}
+    box = {'min': [-.2, -.25, 0], 'max': [.2, .2, .15]}
+    rows = [dict(physics_steps=i, bounds=dict(drawer=box, payload=box), contact_pairs=[]) for i in range(1, 541)]
+    result = dict(samples=rows, body_contact_counts={}, partial=False, samples_truncated=False,
+                  contacts_truncated=False, contact_geometry_incomplete=False)
+    assert observe_clearance(result, marker)['min_gap_m'] == pytest.approx(.05)
+    with pytest.raises(ValueError):
+        observe_clearance(dict(result, samples=rows[:-1]), marker)
+    rows[303]['bounds']['drawer'] = dict(box, min=[-.2, -.27, 0])
+    assert not observe_clearance(result, marker)['passed']
+    rows[303]['bounds']['drawer'] = box
+    rows[260]['contact_pairs'] = [{'actor_paths': ['/World/marker', '/World/payload']}]
+    assert not observe_clearance(result, marker)['passed']
+
+
+@pytest.mark.parametrize('profile_id,count', [('usdcraft_lift_cabinet_v1', 1), ('usdcraft_two_drawer_v1', 2)])
+def test_rotated_cabinet_keeps_every_joint_and_housing_in_one_obstacle(monkeypatch, profile_id, count):
+    mod = implementation()
+    profile = mod.load_profile(profile_id)
+    monkeypatch.setattr('simscene.physics_binding.validate_asset_binding',
+                        lambda *a, **k: profile['qualification_manifest'])
+    monkeypatch.setattr(mod, '_inspect_prepared_geometry', lambda *a: None)
+    housing = {'min': [0., -1., .1], 'max': [2., 1., .5]}
+    monkeypatch.setattr(mod, 'bounds', lambda *a: housing)
+    scene = {'revision': 0, 'objects': {'cabinet': {
+        'kind': 'asset', 'dynamic': True, 'position': [1., 0., .3],
+        'orientation_wxyz': [math.sqrt(.5), 0., 0., math.sqrt(.5)],
+        'asset_path': '/prepared/main.usda', 'asset_binding': {'manifest_sha256': 'f'*64},
+    }}}
+    owner = dict(owner_id='cabinet', profile_id=profile_id)
+    reservation, = mod.layout_reservations(scene, [owner], [])
+    assert len(reservation['motions']) == count
+    combined, = reservation['keepout_bounds']
+    for region in [housing, *(m['bounds'] for m in reservation['motions'])]:
+        assert all(combined['min'][k] < region['min'][k] < region['max'][k] < combined['max'][k]
+                   for k in range(3))
+    scene['objects']['cabinet']['asset_physics'] = 'visual_only'
+    with pytest.raises(SceneError, match='overrides'):
+        mod.layout_reservations(scene, [owner], [])

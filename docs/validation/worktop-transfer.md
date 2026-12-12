@@ -54,3 +54,37 @@ The filter runs locally and performs no catalog downloads. The checked-in
 finite cases with measured motion and support. The dev2 download provides the
 original GSO first-delivery recipe. The fit resource is a post-release addition
 to the source branch.
+
+## Repeat a matched pair on a different rectangle
+
+Use this checkout with host USD bindings, the compatible Isaac launcher,
+Node decoder and writable state and source caches. Follow the simulation
+host setup in [first delivery](../../examples/first_delivery/README.md)
+using the current source installation for these commands. The dev2
+distribution predates these additional locks and runner.
+
+```bash
+simscene asset probe
+for role in assets notebook crunch; do
+  python experiments/acquire_recipe_assets.py "examples/first_delivery/$role.lock.json" \
+    --cache "$SIMSCENE_CACHE" --asset-download-bytes 1048576 \
+    --catalog-output "$WORK/$role.json" || exit 1
+  python experiments/run_worktop_transfer.py --bindings "$WORK/$role.json" \
+    --output "$WORK/pairs/$role" --xy .48 .40 --edge .02 || exit 1
+done
+```
+
+The original `assets` lock selects the fondant box. The other two select
+the ABO notebook and GSO candy box. Input validation compares each source
+revision, model digest, physical parameters and available margin with the
+recorded worktop observations. This new experiment centers every rendered
+footprint, keeps the recorded orientation and sets a 232.5 mm drop gap.
+It omits the pedestal so the negative control can fall to the floor.
+
+The runner verifies both job receipts, input and result integrity, matched
+runtime and scene content, every step and the two-second settling window.
+Only table collision changes. Read `pair.json` alongside `positive.json` and
+`control.json`. After an interruption, repeat just the runner command with
+the original output, bindings, paths and state directory to reuse the job
+IDs. Keep the original runs for independent inspection. See the
+[recorded experiment](tabletop-experiments.md).

@@ -28,4 +28,4 @@ simscene = "simscene.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-simscene = ["catalog/data/*.yaml", "preparation/data/*.json", "recipes/data/*.json"]
+simscene = ["catalog/data/*.yaml", "catalog/data/tabletop/*.jpg", "preparation/data/*.json", "recipes/data/*.json"]

@@ -104,3 +104,11 @@ The export destination should be on a local filesystem that supports hard
 links. After worker or host failure, use the job record as the completion
 authority. An uncertain status leaves any remaining files available for
 diagnosis.
+
+## Additional matched trials in the source checkout
+
+Use the [worktop transfer instructions](../../docs/validation/worktop-transfer.md)
+to compare the fondant box, notebook and candy box on a smaller worktop.
+Each selection is independently locked. The physical control disables
+tabletop collision while leaving the floor in place. These are separate
+physics experiments without a video delivery step.

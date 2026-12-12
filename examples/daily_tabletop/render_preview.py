@@ -21,7 +21,7 @@ def material(obj, rgb):
 
 def render(folder):
     checks = json.loads((folder / 'checks.json').read_text(encoding='utf8'))
-    if len(checks['assets']) != 4 or not all(c['satisfied'] for c in checks['relation_checks']):
+    if not 1 <= len(checks['assets']) <= 8 or not all(c['satisfied'] for c in checks['relation_checks']):
         raise ValueError('Build and verify the tabletop first')
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -47,7 +47,8 @@ def render(folder):
     material(bpy.context.object, (.19, .28, .32))
     bpy.ops.object.camera_add(location=(.17, -.57, 1.56))
     camera = scene.camera = bpy.context.object
-    camera.data.lens = 45 if 'bowl' in checks['assets'] else 61
+    low, high = checks['bounds_m']['board']
+    camera.data.lens = min(61, 22.5/max(high[0]-low[0], 1.3*(high[1]-low[1])))
     camera.data.clip_start = .005
     aim(camera, (-.005, 0, .745))
     for xyz, size, power, color in [

@@ -1,0 +1,174 @@
+{
+  "schema": "simscene.selected_assets.v2",
+  "assets": {
+    "box": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "abo-glb",
+        "asset_id": "B01DN8TB5U",
+        "revision": "c7c8293fed3b7ab122ef5d7896521a187e0962d7",
+        "variant_id": null
+      },
+      "profile_id": "rigid_prop_v1",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": true,
+        "collision_method": "convex_hull",
+        "dynamic_friction": 0.5,
+        "mass_kg": 0.12,
+        "mass_note": "Matched 0.12 kg experimental worktop drop; no manufacturer mass claim.",
+        "proxy_tolerance_m": 0.002,
+        "restitution": 0.05,
+        "scale_mode": "fit_longest",
+        "source_physics_policy": "reject_if_physics",
+        "static_friction": 0.6,
+        "target_longest_extent_m": 0.15
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "omni.kit.asset_converter",
+        "canonicalization": "explicit_Rx90_once",
+        "codec_policy_version": 2,
+        "predecoder": {
+          "backend": "gltf-transform-meshopt",
+          "core_version": "4.5.1",
+          "extensions_version": "4.5.1",
+          "max_decoded_bytes": 268435456,
+          "meshoptimizer_version": "1.3.0",
+          "node_modules_sha256": "3bfdef144f9a32d73ab5147f5be0dcd2e9e731a28b56f9ae7e521a46e590c302",
+          "node_version": "v22.23.2",
+          "package_lock_sha256": "bac0ab1332c821de5680b887f828014d86a71eb930b14d91fd938e36c45bdff0",
+          "script_sha256": "06af0eaf70d3cfda095cadef3de0afde388d1c9b4ba1e930d408e95c002602e4"
+        },
+        "usd_version": "0.25.11",
+        "version": "6.1.0"
+      },
+      "source_sha256": "67d61db31084d820ca9b1b0d2d3761662f6a5532944573afceee8f57c8151845",
+      "source_closure_sha256": "6dbe5eddcba3d8c26d5b3f27a0272a59420e565492957a3cbfef22753a87de9a",
+      "source_files": [
+        {
+          "path": "LICENSE-CC-BY-4.0.txt",
+          "size_bytes": 14527,
+          "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec"
+        },
+        {
+          "path": "objects/B01DN8TB5U/B01DN8TB5U.glb",
+          "size_bytes": 524720,
+          "sha256": "67d61db31084d820ca9b1b0d2d3761662f6a5532944573afceee8f57c8151845"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "d9f0baa9ced4b68fdaa5232b72cb89d420e605c498637e38adea276e2143e9cb",
+        "manifest_sha256": "6cdd6d93d8719181c156f3a3349f3a652dab57998af9c02b0986406781816086",
+        "source_manifest_sha256": "7d3ae44fb94faa434650be896d80eb6b2fdff835a276afdafff3bc077bd0fc6a",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "ref": {
+          "asset_id": "B01DN8TB5U",
+          "revision": "c7c8293fed3b7ab122ef5d7896521a187e0962d7",
+          "source_id": "abo-glb",
+          "variant_id": null
+        },
+        "title": "AmazonBasics Classic Blank Notebook, 240 Pages, Hardcover - Plain",
+        "format": "glb",
+        "entry_path": "objects/B01DN8TB5U/B01DN8TB5U.glb",
+        "license": {
+          "basis": "dataset_card",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "notices_required": true,
+          "status": "known"
+        },
+        "availability": {
+          "acquisition": {
+            "kind": "hf_single_glb",
+            "path": "objects/B01DN8TB5U/B01DN8TB5U.glb",
+            "repository": "codepawl/abo-glb",
+            "revision": "c7c8293fed3b7ab122ef5d7896521a187e0962d7"
+          },
+          "estimated_download_bytes": 524720,
+          "files_complete": null,
+          "granularity": "single_file",
+          "status": "declared"
+        },
+        "provenance": {
+          "coordinate_system": "Y-up",
+          "dimensions_evidence": "declared",
+          "license": "CC-BY-4.0",
+          "metadata_revision": "c7c8293fed3b7ab122ef5d7896521a187e0962d7",
+          "original_metadata": {
+            "amazon_item_ids": [
+              "B01DN8TB5U"
+            ],
+            "bounds_min": [
+              -0.0635,
+              0,
+              -0.0079
+            ],
+            "brand": "AmazonBasics",
+            "catalog_dimensions_cm": {
+              "height": 12.7,
+              "length": 21,
+              "width": 1.5
+            },
+            "catalog_weight_kg": null,
+            "color": "Black",
+            "domain": "amazon.com",
+            "file": "objects/B01DN8TB5U/B01DN8TB5U.glb",
+            "hull_volume_m3": 0.00041,
+            "id": "B01DN8TB5U",
+            "ktx2_bytes": 634804,
+            "ktx2_file": "objects_ktx2/B01DN8TB5U/B01DN8TB5U.glb",
+            "lods": [
+              {
+                "bytes": 182952,
+                "file": "lods/B01DN8TB5U/B01DN8TB5U_lod1.glb",
+                "texture_px": 1024,
+                "triangles": 786
+              },
+              {
+                "bytes": 50384,
+                "file": "lods/B01DN8TB5U/B01DN8TB5U_lod2.glb",
+                "texture_px": 512,
+                "triangles": 314
+              },
+              {
+                "bytes": 20140,
+                "file": "lods/B01DN8TB5U/B01DN8TB5U_lod3.glb",
+                "texture_px": 256,
+                "triangles": 220
+              }
+            ],
+            "material": null,
+            "materials": 1,
+            "name": "AmazonBasics Classic Blank Notebook, 240 Pages, Hardcover - Plain",
+            "pack_bytes": 524720,
+            "product_type": "paper product",
+            "size_metres": [
+              0.127,
+              0.2128,
+              0.0157
+            ],
+            "source_bytes": 14891808,
+            "source_texture_px": 4096,
+            "style": "Plain",
+            "texture_vram_mib_ktx2": 12,
+            "texture_vram_mib_webp": 64,
+            "triangles": 1574,
+            "vertices": 1164
+          },
+          "relationship": "community_conversion",
+          "repository": "codepawl/abo-glb",
+          "upstream_asset_id": "B01DN8TB5U",
+          "upstream_source": "amazon-berkeley-objects"
+        }
+      }
+    }
+  }
+}

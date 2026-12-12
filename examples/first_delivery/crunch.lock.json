@@ -1,0 +1,144 @@
+{
+  "schema": "simscene.selected_assets.v2",
+  "assets": {
+    "box": {
+      "provider": "prepared",
+      "source_ref": {
+        "source_id": "gso-glb",
+        "asset_id": "Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box",
+        "revision": "75e8895e4f4e854cddd7009a7e60f86812041012",
+        "variant_id": null
+      },
+      "profile_id": "rigid_prop_v1",
+      "profile_version": 1,
+      "parameters": {
+        "ccd": true,
+        "collision_method": "convex_hull",
+        "dynamic_friction": 0.5,
+        "mass_kg": 0.12,
+        "mass_note": "Matched 0.12 kg experimental worktop drop; no manufacturer mass claim.",
+        "proxy_tolerance_m": 0.002,
+        "restitution": 0.05,
+        "scale_mode": "fit_longest",
+        "source_physics_policy": "reject_if_physics",
+        "static_friction": 0.6,
+        "target_longest_extent_m": 0.12
+      },
+      "target": {
+        "engine": "physx",
+        "isaac_version": "6.2.0-rc.14+release.52805.02189a84.gl",
+        "platform": "linux-x86_64",
+        "usd_version": "0.25.11"
+      },
+      "toolchain": {
+        "backend": "omni.kit.asset_converter",
+        "canonicalization": "explicit_Rx90_once",
+        "codec_policy_version": 2,
+        "predecoder": {
+          "backend": "gltf-transform-meshopt",
+          "core_version": "4.5.1",
+          "extensions_version": "4.5.1",
+          "max_decoded_bytes": 268435456,
+          "meshoptimizer_version": "1.3.0",
+          "node_modules_sha256": "3bfdef144f9a32d73ab5147f5be0dcd2e9e731a28b56f9ae7e521a46e590c302",
+          "node_version": "v22.23.2",
+          "package_lock_sha256": "bac0ab1332c821de5680b887f828014d86a71eb930b14d91fd938e36c45bdff0",
+          "script_sha256": "06af0eaf70d3cfda095cadef3de0afde388d1c9b4ba1e930d408e95c002602e4"
+        },
+        "usd_version": "0.25.11",
+        "version": "6.1.0"
+      },
+      "source_sha256": "9b90e9d43ba10a81dbb0f5f8da258f1d58d45094269fa0263431ffb1306860c7",
+      "source_closure_sha256": "4fabc058e7eefdcfd8c5d779fb0ae2f788fec1e7b6c91c2a323f613ba97fdd20",
+      "source_files": [
+        {
+          "path": "README.md",
+          "size_bytes": 11624,
+          "sha256": "a283318ac5c8990a1fb49ddd5b2f2f91aaaddece678e3a97941e90b29deb8ad9"
+        },
+        {
+          "path": "objects/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box.glb",
+          "size_bytes": 505612,
+          "sha256": "9b90e9d43ba10a81dbb0f5f8da258f1d58d45094269fa0263431ffb1306860c7"
+        }
+      ],
+      "previous_preparation": {
+        "prepared_id": "08bbb230eddb594afc7e705b82b83fa364c789c5febf33371b8189150939539b",
+        "manifest_sha256": "670192b1557d68b836346d690c1d83c83f54d595eb56bcec90d8162792a41614",
+        "source_manifest_sha256": "f275bd49b34cdf3e972d7dbb9c1b169c3364c506919ad49378936707ddb479a3",
+        "scope": "informational; rebuild may change absolute provenance; no physics verdict reused"
+      },
+      "source_record": {
+        "ref": {
+          "asset_id": "Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box",
+          "revision": "75e8895e4f4e854cddd7009a7e60f86812041012",
+          "source_id": "gso-glb",
+          "variant_id": null
+        },
+        "title": "Crunch Girl Scouts Candy Bars, Peanut Butter Creme - 7.8 oz box",
+        "format": "glb",
+        "entry_path": "objects/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box.glb",
+        "license": {
+          "basis": "object_metadata_row",
+          "evidence": "declared",
+          "license": "CC-BY-4.0",
+          "notices_required": true,
+          "status": "known"
+        },
+        "availability": {
+          "acquisition": {
+            "additional_paths": [
+              "README.md"
+            ],
+            "kind": "hf_single_glb",
+            "path": "objects/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box.glb",
+            "repository": "codepawl/scanned-objects-glb",
+            "revision": "75e8895e4f4e854cddd7009a7e60f86812041012"
+          },
+          "estimated_download_bytes": 505612,
+          "files_complete": null,
+          "granularity": "single_file",
+          "status": "declared"
+        },
+        "provenance": {
+          "mass_estimate_note": "metadata estimates are not measured/manufacturer dynamics",
+          "metadata_revision": "75e8895e4f4e854cddd7009a7e60f86812041012",
+          "original_metadata": {
+            "brand": "Crunch",
+            "category": "food and drink",
+            "category_source": "name rule",
+            "file": "objects/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box.glb",
+            "file_name": "engine/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box.glb",
+            "id": "Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box",
+            "license": "CC-BY-4.0",
+            "mass_estimate_kg": 0.6838,
+            "mpn": null,
+            "name": "Crunch Girl Scouts Candy Bars, Peanut Butter Creme - 7.8 oz box",
+            "pack_bytes": 505612,
+            "pack_texture_px": 2048,
+            "size_metres": [
+              0.1386,
+              0.164,
+              0.0632
+            ],
+            "sku": "00028000907976",
+            "source": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box",
+            "source_bytes": 18193989,
+            "source_categories": [
+              "Consumer Goods"
+            ],
+            "source_texture_px": 4096,
+            "thumb": "thumbs/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box.webp",
+            "triangles": 3682,
+            "vertices": 2001
+          },
+          "relationship": "community_conversion",
+          "repository": "codepawl/scanned-objects-glb",
+          "selected_variant": "standard_objects_glb",
+          "upstream_source": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box",
+          "viewer_variant_not_selected": "engine/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box.glb"
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Two tabletop scenes on a CPU
+# Tabletop scenes on a CPU
 
 Put a peach to the left of a pear. Keep a muffin and a tomato behind them,
 align both rows and leave the rightmost 6 cm clear. Then change the board
@@ -52,6 +52,42 @@ They require no GPU, Isaac, external layout interpreter or model session.
   example in another directory initiates a new build.
 * Update the checks alongside a revised brief. For custom placements see
   the [layout API](../../docs/scene-layout.md).
+
+## Choose props from a short brief
+
+Use the same installation as above. The first command is offline. The
+second one builds a fresh scene and checks the exported geometry.
+
+```bash
+brief='muffin left of fruit, coffee mug behind muffin, mug behind fruit'
+simscene catalog tabletop "$brief" --width-m .19 --depth-m .26
+python examples/daily_tabletop/build.py ./small-result --brief "$brief" --xy .19 .26
+```
+
+On this board the pear would make the front row too wide. The selected
+peach leaves sufficient space. The selector compares complete combinations
+by declared package bytes and breaks ties by role name. `selection.json`
+records each cheaper rejection. `plan.json` is recomputed using real
+prepared geometry. In `checks.json` inspect the actual dimensions, spacing,
+relation checks and bytes transferred. The default board is 50 × 38 cm,
+clearance is 18 mm and `--budget-bytes` defaults to 16 million. Only a
+selection containing Daily props needs the CSV refresh.
+
+| Role | Accepted examples | Role | Accepted examples |
+| --- | --- | --- | --- |
+| pear | 梨, 梨子 | bowl | cereal bowl, 麦片碗, 装麦片的碗 |
+| peach | 桃子 | mug | coffee mug, 喝咖啡的杯子 |
+| muffin | 玛芬 | pastry | pretzel, 面包, 点心 |
+| tomato | 番茄 | block | yoga block, 瑜伽砖 |
+| fruit | 水果, pear or peach | snack | 零食, muffin or pastry |
+
+Use one role per item. Separate clauses with commas. Relations are `left of`,
+`right of`, `in front of` and `behind` in board coordinates. Use `leave right clear`
+for a 6 cm strip. For example, `面包在梨左边，杯子在梨后方，右边留空`.
+Unknown clauses are errors. `no_source`, `over_budget` and `infeasible`
+return no partial placements. A bounded search that runs out of nodes
+reports unknown feasibility. This small grammar has no automatic semantic
+inference beyond these terms. See the [recorded trials](../../docs/validation/tabletop-experiments.md).
 
 ## Optional preview
 

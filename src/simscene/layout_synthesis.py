@@ -139,7 +139,7 @@ def _external_proposal(request):
 
 
 def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_m=.01,
-                gap_m=0., avoid_ids=None, keepout_bounds=None, relations=None):
+                gap_m=0., avoid_ids=None, keepout_bounds=None, relations=None, motion_owners=None):
     """Return ordinary checked ``place_on`` edits without modifying *scene*.
 
     Support and object positions use metres and Z-up. The optional backend
@@ -184,6 +184,13 @@ def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_
                 any(a >= b for a, b in zip(box['min'], box['max']))):
             raise SceneError('invalid keepout bounds')
     related = [support, *ids, *avoid]
+    reservations = []
+    if motion_owners is not None:
+        from .recipes.motion_keepouts import layout_reservations
+        reservations = layout_reservations(scene, motion_owners, related)
+        keepouts = [*keepouts, *(box for report in reservations for box in report['keepout_bounds'])]
+        if len(keepouts) > 32:
+            raise SceneError('at most 32 combined motion and explicit keepout bounds')
     for child in objects.values():
         if isinstance(child, dict) and isinstance(child.get('rigid_attachment'), dict) and child['rigid_attachment'].get('body') in related:
             raise SceneError('layout of compounds with attached visuals is not supported; prepare a verified asset instead')
@@ -350,6 +357,8 @@ def plan_layout(scene, ids, support, *, support_surface=None, seed=0, clearance_
                'objects': {name: objects[name] for name in [support, *ids, *avoid]},
                'keepout_bounds': keepouts, 'request': request, 'backend': result['backend'],
                'placements': selected}
+    if reservations:
+        context['motion_reservations'] = extra['motion_reservations'] = reservations
     identity = hashlib.sha256(json.dumps(context, sort_keys=True, separators=(',', ':'),
                                          allow_nan=False).encode()).hexdigest()
     return {**extra, 'schema': 'simscene.layout_plan.v1', 'base_revision': revision, 'seed': seed,
