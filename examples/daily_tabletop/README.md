@@ -39,7 +39,11 @@ reopens the USD to remeasure the layout, check against the [case](case.json)
 and verify texture hashes by object. Both builds run zero simulation steps.
 They require no GPU, Isaac, external layout interpreter or model session.
 
-* Open `tabletop.usda` alongside its relative `assets-prepared-v1/` folder.
+* Open `tabletop-preview.usda` with standard OpenUSD bindings. Keep
+  `tabletop.usda` and the relative `assets-prepared-v1/` folder alongside it.
+  The preview checks every visible mesh for a bound UsdPreviewSurface and
+  deactivates optional MaterialX nodes in a separate layer. The full export
+  retains those shaders for readers with MaterialX node definitions.
   For editable `scene.json` and job recovery keep the original paths in place.
 * Inspect `plan.json` and `checks.json` for operations, measured bounds, job
   IDs, source notices and transfer sizes. See the [recorded observations](../../docs/validation/daily-tabletop-evidence.json).

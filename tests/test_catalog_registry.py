@@ -203,5 +203,28 @@ class CatalogRegistryTest(unittest.TestCase):
         self.assertEqual(SearchPage.from_dict(page.to_dict()), page)
 
 
+def test_repeated_registry_loads_share_only_parsing(tmp_path, monkeypatch):
+    from simscene.catalog import registry
+
+    path = tmp_path / 'sources.yaml'
+    data = registry.load_registry().to_dict()
+    path.write_text(json.dumps(data))
+    parsed = []
+    original = yaml.safe_load
+
+    def load_yaml(content):
+        parsed.append(content)
+        return original(content)
+
+    monkeypatch.setattr(yaml, 'safe_load', load_yaml)
+    first = registry.load_registry(path)
+    first.get('physicl-simready').license_policy.clear()
+    assert registry.load_registry(path).get('physicl-simready').license_policy['license'] == 'CC-BY-4.0'
+    assert len(parsed) == 1
+    path.write_text(path.read_text().replace('CC-BY-4.0', 'CC-BY-3.0'))
+    assert registry.load_registry(path).get('physicl-simready').license_policy['license'] == 'CC-BY-3.0'
+    assert len(parsed) == 2
+
+
 if __name__ == '__main__':
     unittest.main()

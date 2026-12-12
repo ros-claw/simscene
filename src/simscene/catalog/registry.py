@@ -1,5 +1,7 @@
 """Curated metadata-only source registry, loaded without network or CWD assumptions."""
+from copy import deepcopy
 from dataclasses import dataclass
+from functools import lru_cache
 from importlib import resources
 from pathlib import Path
 import yaml
@@ -106,6 +108,13 @@ def load_registry(path: Path | None = None) -> Registry:
         content = stream.read(MAX_REGISTRY_BYTES + 1)
     if len(content) > MAX_REGISTRY_BYTES:
         raise ValueError('catalog registry exceeds size limit')
+    # Key on the actual bytes even for custom registries edited in place.
+    # SourceRecord is frozen but its license and evidence mappings are mutable.
+    return deepcopy(_parse_registry(content))
+
+
+@lru_cache(maxsize=2)
+def _parse_registry(content: bytes) -> Registry:
     try:
         data = yaml.safe_load(content)
     except yaml.YAMLError as error:

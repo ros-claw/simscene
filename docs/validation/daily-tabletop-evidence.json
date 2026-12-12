@@ -272,7 +272,23 @@
           "max_axis_gap_m": 0.01800000000000001,
           "satisfied": true
         }
-      ]
+      ],
+      "preview_materials": {
+        "visible_meshes": 11,
+        "excluded_mtlx_nodes": 0
+      },
+      "openusd_validation": {
+        "tabletop.usda": {
+          "validators": 27,
+          "findings": 0,
+          "missing_mtlx_nodes": 0
+        },
+        "tabletop-preview.usda": {
+          "validators": 27,
+          "findings": 0,
+          "missing_mtlx_nodes": 0
+        }
+      }
     },
     "breakfast": {
       "index": {
@@ -467,7 +483,23 @@
           "max_axis_gap_m": 0.06837427321076392,
           "satisfied": true
         }
-      ]
+      ],
+      "preview_materials": {
+        "visible_meshes": 6,
+        "excluded_mtlx_nodes": 9
+      },
+      "openusd_validation": {
+        "tabletop.usda": {
+          "validators": 27,
+          "findings": 9,
+          "missing_mtlx_nodes": 9
+        },
+        "tabletop-preview.usda": {
+          "validators": 27,
+          "findings": 0,
+          "missing_mtlx_nodes": 0
+        }
+      }
     }
   }
 }

@@ -9,7 +9,7 @@ import sys
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from pxr import Usd, UsdGeom, UsdUtils
+from pxr import Usd, UsdGeom, UsdShade, UsdUtils
 
 HERE = Path(__file__).resolve().parent
 SCENE = 'daily_tabletop'
@@ -75,6 +75,39 @@ def inspect_export(path, case):
             or boxes[behind][0][1] - boxes[right][1][1] > y_limit + 1e-6):
         raise ValueError('Proximity check failed')
     return boxes
+
+
+def write_preview(path, destination):
+    """Keep the full export intact and compose a portable UsdPreviewSurface view."""
+    stage = Usd.Stage.Open(str(path))
+    visible, alternate, outputs = [], [], []
+    for prim in stage.Traverse():
+        if prim.IsA(UsdGeom.Mesh):
+            mesh = UsdGeom.Imageable(prim)
+            if mesh.ComputePurpose() not in ('default', 'render') or mesh.ComputeVisibility() == 'invisible':
+                continue
+            material, _ = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()
+            shader = material.ComputeSurfaceSource()[0] if material else None
+            if not shader or shader.GetIdAttr().Get() != 'UsdPreviewSurface':
+                raise ValueError('Missing UsdPreviewSurface on ' + str(prim.GetPath()))
+            visible.append(prim.GetPath())
+        if prim.IsA(UsdShade.Shader) and prim.GetName().startswith('mtlx_'):
+            alternate.append(prim.GetPath())
+        if prim.IsA(UsdShade.Material) and prim.HasAttribute('outputs:mtlx:surface'):
+            outputs.append(prim.GetPath())
+    if not visible:
+        raise ValueError('No visible meshes in tabletop export')
+    view = Usd.Stage.CreateNew(str(destination))
+    view.GetRootLayer().subLayerPaths = ['./' + path.name]
+    view.SetDefaultPrim(view.GetPrimAtPath(stage.GetDefaultPrim().GetPath()))
+    UsdGeom.SetStageUpAxis(view, UsdGeom.GetStageUpAxis(stage))
+    UsdGeom.SetStageMetersPerUnit(view, UsdGeom.GetStageMetersPerUnit(stage))
+    for prim_path in outputs:
+        view.GetPrimAtPath(prim_path).GetAttribute('outputs:mtlx:surface').SetConnections([])
+    for prim_path in alternate:
+        view.GetPrimAtPath(prim_path).SetActive(False)
+    view.GetRootLayer().Save()
+    return {'visible_meshes': len(visible), 'excluded_mtlx_nodes': len(alternate)}
 
 
 async def build(session, out, breakfast):
@@ -144,7 +177,12 @@ async def build(session, out, breakfast):
     path = out/'tabletop.usda'
     await call('scene_export', scene_id=SCENE, destination=str(path))
     boxes = inspect_export(path, case)
+    preview = out/'tabletop-preview.usda'
+    materials = write_preview(path, preview)
+    if inspect_export(preview, case) != boxes:
+        raise ValueError('Preview changed the exported layout')
     result = {'assets': receipts, 'bounds_m': boxes, 'relation_checks': plan['relation_checks'],
+              'preview_materials': materials,
               'physics_tested': False, 'scope': case['scope'], 'usd_version': list(Usd.GetVersion())}
     save(out/'checks.json', result)
     print(f"Verified {len(receipts)} visual props and {len(plan['relation_checks'])} relations in {path}")

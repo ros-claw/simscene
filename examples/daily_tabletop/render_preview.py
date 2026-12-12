@@ -39,7 +39,7 @@ def render(folder):
     sky = scene.world.node_tree.nodes['Background']
     sky.inputs['Color'].default_value = (.95, .97, 1, 1)
     sky.inputs['Strength'].default_value = .48
-    bpy.ops.wm.usd_import(filepath=str(folder / 'tabletop.usda'), import_materials=True,
+    bpy.ops.wm.usd_import(filepath=str(folder / 'tabletop-preview.usda'), import_materials=True,
                           import_guide=False, import_proxy=False, import_render=True, import_visible_only=True)
     # Blender imports displayColor on the Cube without assigning a shader.
     material(scene.objects['board'], (.40, .24, .12))

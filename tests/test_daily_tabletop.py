@@ -64,3 +64,33 @@ def test_recorded_tabletop_replays_with_current_pins_and_constraints(variant):
     assert len(checks) == len(build['relation_checks']) == 9
     assert all(c['satisfied'] for c in checks)
     assert evidence['physical_steps'] == 0
+
+
+def test_preview_layer_retains_original_and_requires_a_bound_preview_surface(tmp_path):
+    pytest.importorskip('pxr.Usd')
+    from pxr import Sdf, Usd, UsdGeom, UsdShade
+    from examples.daily_tabletop.build import write_preview
+    path = tmp_path/'tabletop.usda'
+    stage = Usd.Stage.CreateNew(str(path))
+    stage.SetDefaultPrim(stage.DefinePrim('/World', 'Xform'))
+    mesh = UsdGeom.Mesh.Define(stage, '/World/cup')
+    mat = UsdShade.Material.Define(stage, '/World/M')
+    UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(mat)
+    for context, name, shader_id in [('', 'previewShader', 'UsdPreviewSurface'),
+                                     ('mtlx', 'mtlx_OpenPBR', 'ND_open_pbr_surface_surfaceshader')]:
+        shader = UsdShade.Shader.Define(stage, '/World/M/' + name)
+        shader.CreateIdAttr(shader_id)
+        output = shader.CreateOutput('surface', Sdf.ValueTypeNames.Token)
+        mat.CreateSurfaceOutput(context).ConnectToSource(output)
+    stage.GetRootLayer().Save()
+    before = path.read_bytes()
+    preview = tmp_path/'preview.usda'
+    assert write_preview(path, preview) == {'visible_meshes': 1, 'excluded_mtlx_nodes': 1}
+    copy = Usd.Stage.Open(str(preview))
+    assert not copy.GetPrimAtPath('/World/M/mtlx_OpenPBR').IsActive()
+    assert not UsdShade.Material.Get(copy, '/World/M').GetSurfaceOutput('mtlx').HasConnectedSource()
+    assert path.read_bytes() == before and stage.GetPrimAtPath('/World/M/mtlx_OpenPBR').IsActive()
+    mat.GetSurfaceOutput().DisconnectSource()
+    stage.GetRootLayer().Save()
+    with pytest.raises(ValueError, match='UsdPreviewSurface'):
+        write_preview(path, tmp_path/'invalid.usda')
