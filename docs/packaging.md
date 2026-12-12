@@ -3,7 +3,7 @@
 ## Install the pinned source
 
 Use Git and Python 3.10 or later with venv and pip. The commands below install
-the catalog expansion from [one source commit](https://github.com/ros-claw/simscene/commit/69c75f372603bba891b5640edeb72aff9a6d5c9b)
+the catalog expansion from [one source commit](https://github.com/ros-claw/simscene/commit/1b0fc881dc6d607183c84ae7996f49cc272098b2)
 into a fresh virtual environment and keep its catalog, config, and caches in a
 new directory. The `amara` extra supplies the Parquet reader.
 
@@ -15,7 +15,7 @@ python3 -m venv .venv
 git clone --filter=blob:none --no-checkout https://github.com/ros-claw/simscene.git simscene-src
 git -C simscene-src sparse-checkout init --cone
 git -C simscene-src sparse-checkout set src examples/daily_tabletop
-git -C simscene-src checkout --detach 69c75f372603bba891b5640edeb72aff9a6d5c9b
+git -C simscene-src checkout --detach 1b0fc881dc6d607183c84ae7996f49cc272098b2
 python -m pip install './simscene-src[amara]'
 
 export XDG_CONFIG_HOME="$WORK/config"

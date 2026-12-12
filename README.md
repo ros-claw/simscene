@@ -132,7 +132,7 @@ python3 -m venv .venv
 git clone --filter=blob:none --no-checkout https://github.com/ros-claw/simscene.git simscene-src
 git -C simscene-src sparse-checkout init --cone
 git -C simscene-src sparse-checkout set src examples/daily_tabletop
-git -C simscene-src checkout --detach 69c75f372603bba891b5640edeb72aff9a6d5c9b
+git -C simscene-src checkout --detach 1b0fc881dc6d607183c84ae7996f49cc272098b2
 python -m pip install './simscene-src'
 
 simscene catalog validate
@@ -158,7 +158,8 @@ python -m pip install 'usd-core==26.5'
 python simscene-src/examples/daily_tabletop/build.py ./breakfast-result --breakfast
 ```
 
-Open `breakfast-result/tabletop.usda` and read `checks.json` in the same folder.
+Open `breakfast-result/tabletop-preview.usda` and read `checks.json` in the same
+folder. Keep the full `tabletop.usda` layer and its local assets beside the preview.
 The [optional preview](examples/daily_tabletop/README.md#optional-preview)
 uses a separate Blender environment. For other roles see the [catalog guide](docs/asset-catalog.md).
 
